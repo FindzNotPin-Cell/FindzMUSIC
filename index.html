@@ -156,6 +156,25 @@ input[type=range]{width:100%;accent-color:var(--amber);height:24px;background:no
 .ico{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 #player{position:absolute;inset:0;z-index:40;background:var(--bg);transform:translateY(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 22px calc(env(safe-area-inset-bottom) + 22px);overflow:hidden}
 #player.open{transform:none}
+/* ---------- Pemutar gaya baru: lirik di samping tombol, sampul penuh, bar Setelah ini, volume ---------- */
+#lyrBtn.on{color:var(--amber2)}
+#upn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:7px 8px 7px 7px;border-radius:99px;background:var(--card);border:1px solid var(--border)}
+#upn .u{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left}
+#upn .u[hidden]{display:none}
+#upn .cover{width:36px;height:36px;border-radius:50%;font-size:13px}
+#upn b{display:block;font-size:13px}
+#upn small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#upn .sp{flex:1}
+#upn .ico{width:38px;height:38px}
+#upn .on{color:var(--amber2)}
+.vol{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--muted)}
+.vol svg{width:16px;height:16px;flex:none}
+.vol .seek{flex:1;margin:0}
+#player.full:not(.yt):not(.lyr) .pbody{position:absolute;left:0;right:0;top:0;height:62%;padding:0;z-index:-1}
+#player.full:not(.yt) #art{max-width:none;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;transform:none!important;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+#player.full:not(.yt):not(.lyr) .ptop{position:relative;z-index:2;margin-bottom:auto;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+#player.full:not(.yt):not(.lyr) .pinfo{margin-top:auto}
+
 /* YouTube tetap jalan setelah pemutar ditutup: video disembunyikan total (transparan, tidak bisa disentuh) tapi tetap dirender 200x200 supaya audio terus berjalan di latar belakang */
 #player.yt.float:not(.open){transform:none;transition:none;background:none;pointer-events:none}
 #player.yt.float:not(.open)>:not(#ytw){visibility:hidden}
@@ -334,6 +353,31 @@ html.fx-noanim #aLy .n{animation:none}
 .pmi.on svg{color:var(--amber2);fill:var(--amber2)}
 
 /* ---------- Chat global & login ---------- */
+.pane{display:flex;flex-direction:column;flex:1;min-height:0}
+.pane[hidden]{display:none}
+#chTabs{margin-bottom:10px}
+.rm-it{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--border);text-align:left;flex:none}
+.rm-it .cover{width:46px;height:46px;border-radius:12px;font-size:16px}
+.rm-it b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-it small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-it .tag{flex:none;font-size:10.5px;font-weight:800;color:var(--amber2);background:var(--amber-dim);padding:4px 9px;border-radius:99px}
+.rm-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rm-top>div{flex:1;min-width:0}
+.rm-top b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-top small{color:var(--muted);font-size:11.5px;font-weight:600}
+.rm-np{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:linear-gradient(135deg,rgba(245,158,11,.16),var(--card));border:1px solid var(--border2);margin-bottom:10px;flex:none}
+.rm-np .cover{width:56px;height:56px;border-radius:14px;font-size:20px}
+.rm-np b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-np small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-np small.st{color:var(--amber2);font-weight:700;margin-top:2px}
+.rq{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--border);flex:none}
+.rq .cover{width:40px;height:40px;border-radius:10px;font-size:14px}
+.rq>div{flex:1;min-width:0}
+.rq b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq button{flex:none;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800;background:var(--amber);color:#0b0c0e}
+.rq button.g{background:var(--card2);color:var(--text)}
+
 .ch-av.ph{cursor:pointer;color:transparent}
 .ch-pv{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(4px);animation:ovIn .2s ease-out}
 .ch-pv i{width:min(72vw,280px);aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 4px rgba(245,158,11,.5)}
@@ -395,6 +439,8 @@ body.inchat #nav{display:none}
   <h2>Suasana</h2>
   <div class="chips" id="moods"></div>
   <div id="moodList"></div>
+  <h2 id="plhH" style="display:none">Playlist favoritmu</h2>
+  <div class="hscroll" id="plHome" style="display:none"></div>
   <h2 id="recH">Terakhir diputar</h2>
   <div class="hscroll" id="recents"></div>
   <h2>Pilihan untukmu</h2>
@@ -501,13 +547,35 @@ body.inchat #nav{display:none}
   <div id="chBox" hidden style="display:none;flex-direction:column;flex:1;min-height:0">
     <div class="ch-head">
       <button class="ch-ib" id="chBack" aria-label="Kembali" style="color:var(--text);background:var(--card2)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div><h1>Chat Global</h1><small><span class="ch-dot"></span><span id="chWho"></span></small></div>
+      <div><h1>Chat</h1><small><span class="ch-dot"></span><span id="chWho"></span></small></div>
       <button class="ch-ib" id="chRules" aria-label="Aturan chat"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 11v5M12 8h.01"/></svg></button>
     </div>
+    <div class="seg" id="chTabs"><button class="on" data-t="g">Chat Global</button><button data-t="r">Dengar Bersama</button></div>
+    <div class="pane" id="paneG">
     <div class="ch-list" id="chList"><div class="ch-empty">Memuat pesan…</div></div>
     <div class="ch-send">
       <input id="chIn" maxlength="300" autocomplete="off" placeholder="Tulis pesan…">
       <button id="chSend" aria-label="Kirim"><svg class="f" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button>
+    </div>
+    </div>
+    <div class="pane" id="paneR" hidden>
+      <div class="pane" id="rLobby">
+        <button class="btn pri" id="rNew" style="width:100%;flex:none">+ Buat Room</button>
+        <div class="ch-list" id="rRooms" style="margin-top:12px"><div class="ch-empty">Memuat room…</div></div>
+      </div>
+      <div class="pane" id="rRoom" hidden>
+        <div class="rm-top"><div><b id="rName"></b><small id="rRole"></small></div><button class="lnk" id="rLeave">Keluar</button></div>
+        <div class="rm-np"><div class="cover" id="rCov"></div><div style="min-width:0"><b id="rT">Belum ada lagu</b><small id="rA"></small><small class="st" id="rSt"></small></div></div>
+        <div class="seg" id="rTabs" style="margin-bottom:10px"><button class="on" data-r="c">Chat Room</button><button data-r="q">Request <span id="rQn"></span></button></div>
+        <div class="pane" id="rChat">
+          <div class="ch-list" id="rList"></div>
+          <div class="ch-send"><input id="rIn" maxlength="300" autocomplete="off" placeholder="Chat di room…"><button id="rSend" aria-label="Kirim"><svg class="f" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button></div>
+        </div>
+        <div class="pane" id="rReq" hidden>
+          <button class="btn pri" id="rReqBtn" style="width:100%;flex:none">Request lagu</button>
+          <div class="ch-list" id="rQList" style="margin-top:10px"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -555,7 +623,6 @@ body.inchat #nav{display:none}
     <button class="ico" id="pipBtn" aria-label="Jendela mini melayang"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" style="fill:currentColor;stroke:none"/></svg></button>
     <button class="ico" id="sleepBtn" aria-label="Sleep timer" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sleepLbl"></span></button>
   </div>
-  <div class="seg" id="ptab" style="width:130px;margin:10px auto 0"><button class="on" id="lyrBtn">Lirik</button></div>
   <div class="seg" id="ytmode"><button class="on" data-y="cover">Sampul</button><button data-y="video">Video</button></div>
   <div id="ytw"><div id="ytp"></div></div>
   <div class="pbody"><div class="cover" id="art"></div><div id="lyr"></div></div>
@@ -571,10 +638,17 @@ body.inchat #nav{display:none}
   <div class="seek"><input type="range" id="seek" min="0" max="1000" value="0"></div>
   <div class="times"><span id="tc">0:00</span><span id="td">0:00</span></div>
   <div class="pctl">
-    <button class="ico" id="shuf" aria-label="Acak"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+    <button class="ico" id="lyrBtn" aria-label="Lirik dan sampul penuh"><svg viewBox="0 0 24 24"><path d="M4 5h13a1 1 0 011 1v4M4 5v13a1 1 0 001 1h7M8 9h6M8 13h3"/><path d="M14 19l1-3.5 5-5 2.5 2.5-5 5z"/></svg></button>
     <button class="ico" id="prev" aria-label="Sebelumnya"><svg class="f" viewBox="0 0 24 24"><path d="M18 5l-10 7 10 7zM4 5h2v14H4z"/></svg></button>
     <button class="play" id="pPlay" aria-label="Putar atau jeda"></button>
     <button class="ico" id="next" aria-label="Berikutnya"><svg class="f" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7zM18 5h2v14h-2z"/></svg></button>
+    <button class="ico" id="qBtn" aria-label="Antrean"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h7M17 14v6l5-3z"/></svg></button>
+  </div>
+  <div class="vol"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/></svg><div class="seek"><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></div><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></div>
+  <div id="upn">
+    <div class="u" id="upBtn" role="button" tabindex="0"><div class="cover" id="upC"></div><div style="min-width:0"><b>Setelah ini</b><small id="upT"></small></div></div>
+    <span class="sp"></span>
+    <button class="ico" id="shuf" aria-label="Acak"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
     <button class="ico" id="rep" aria-label="Ulangi"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg></button>
   </div>
   <div id="amb"><div class="cover" id="aCover"></div><div style="min-width:0"><div class="t" id="aT"></div><div class="s" id="aA" style="margin-bottom:12px"></div><div id="aLine"><i id="aBar"></i></div><div id="aLy" aria-live="off"></div></div></div>
@@ -1153,6 +1227,7 @@ function openPlName(id,addT){
 
 /* detail playlist: putar, hapus lagu, tambah lagu, ganti nama, hapus playlist */
 function openPlDetail(id){
+  try{window.plVisit&&window.plVisit(id)}catch(e){}
   const old=$('#pldet');if(old)old.remove();
   const ov=document.createElement('div');ov.id='pldet';ov.className='plov';ov.dataset.id=id;
   ov.onclick=plDetailClick;
@@ -1168,7 +1243,7 @@ function paintPlDetail(){
     <div class="plhd"><b>${esc(p.name)}</b><button class="btn" id="pdx" style="padding:8px 14px">Tutup</button></div>
     <div class="s" style="color:var(--muted);font-size:12px">${p.tracks.length} lagu</div>
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pdPlay" style="flex:1;background:var(--amber);color:#0b0c0e;border-color:transparent">Putar</button><button class="btn" id="pdAdd" style="flex:1">+ Tambah lagu</button></div>
-    <div style="display:flex;justify-content:space-between;margin-top:8px"><button class="lnk" id="pdRen">Ganti nama</button><button class="lnk" id="pdDel" style="color:#f87171">Hapus playlist</button></div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px"><button class="lnk" id="pdRen">Ganti nama</button><button class="lnk" id="pdShare" style="color:var(--amber2)">Bagikan</button><button class="lnk" id="pdDel" style="color:#f87171">Hapus playlist</button></div>
     <div class="plbody">${p.tracks.length?p.tracks.map((t,i)=>`<div class="plr"><button class="row ${cur()&&cur().id===t.id?'cur':''}" data-pi="${i}"><div class="cover" style="${coverStyle(t)}">${coverTxt(t)}</div><div class="meta"><div class="t">${esc(t.title)}</div><div class="s">${sub(t)}</div></div></button><button class="plx" data-rm="${i}" aria-label="Hapus ${esc(t.title)} dari playlist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join(''):'<div class="empty"><b>Playlist masih kosong</b>Ketuk “Tambah lagu” untuk mengisinya.</div>'}</div>
   </div>`;
   ov.querySelector('.plbody').scrollTop=sc;
@@ -1187,6 +1262,7 @@ function plDetailClick(e){
   }
   if(e.target.closest('#pdAdd')){openPlPicker(p.id);return}
   if(e.target.closest('#pdRen')){openPlName(p.id);return}
+  if(e.target.closest('#pdShare')){if(window.plShare)window.plShare(p);else toast('Fitur berbagi belum siap, coba lagi');return}
   const d=e.target.closest('#pdDel');
   if(d){
     if(d.dataset.arm){ /* ketukan kedua = konfirmasi (tanpa confirm() supaya jalan di semua browser) */
@@ -1431,7 +1507,7 @@ function load(i,list){
   const lt=++loadTok;
   $('#player').classList.toggle('yt',isYt());
   if(!isYt()&&yp&&ytOk)yp.stopVideo();
-  if(isYt()){au.pause();au.removeAttribute('src');paintTrack();$('#seek').value=0;$('#tc').textContent=$('#td').textContent='0:00';$('#mBar').style.width='0';play()}
+  if(isYt()){au.pause();au.removeAttribute('src');paintTrack();$('#seek').value=0;$('#tc').textContent='0:00';$('#td').textContent='-0:00';$('#mBar').style.width='0';play()}
   else if(MusicAPI.stale(t)){ /* URL preview Deezer lama: minta yang baru dulu */
     au.pause();au.removeAttribute('src');playing=true;paintTrack();paintState();
     MusicAPI.refresh(t).finally(()=>{if(lt!==loadTok)return;if(t.src)au.src=t.src;if(playing)play()});
@@ -1453,7 +1529,8 @@ function paintTrack(){
   $('#aCover').setAttribute('style',coverStyle(t,480));$('#aCover').textContent=t.cover?'':t.title[0];
   $('#aT').textContent=t.title;$('#aA').textContent=t.artist;$('#aBar').style.width='0';
   $('#pAlbum').textContent=t.album+(t.pv?' • Cuplikan 30 dtk':'');
-  $('#td').textContent=fmt(t.duration);
+  $('#td').textContent='-'+fmt(t.duration);
+  upNext();
   $('#pLike').innerHTML=likes.includes(t.id)?IC.heartOn:IC.heart;
   renderLists();
   msMeta();
@@ -1479,12 +1556,12 @@ function tick(){
   if(isYt()){
     if(!ytOk||ytId()!==ytLoaded)return;
     const d=yp.getDuration()||0,p=yp.getCurrentTime()||0;if(!d)return;
-    $('#tc').textContent=fmt(p);$('#td').textContent=fmt(d);$('#seek').value=p/d*1000;$('#mBar').style.width=$('#aBar').style.width=(p/d*100)+'%';msPos(p,d);lyTick(p);return;
+    $('#tc').textContent=fmt(p);$('#td').textContent='-'+fmt(Math.max(0,d-p));$('#seek').value=p/d*1000;$('#mBar').style.width=$('#aBar').style.width=(p/d*100)+'%';msPos(p,d);lyTick(p);return;
   }
   const d=au.src&&isFinite(au.duration)&&t.src?au.duration:t.duration;
   const p=t.src?au.currentTime:pos;
   if(p>=d-.1){end();return}
-  $('#tc').textContent=fmt(p);$('#td').textContent=fmt(d);
+  $('#tc').textContent=fmt(p);$('#td').textContent='-'+fmt(Math.max(0,d-p));
   $('#seek').value=p/d*1000;$('#mBar').style.width=$('#aBar').style.width=(p/d*100)+'%';
   msPos(p,d);
   lyTick(p);
@@ -1859,14 +1936,44 @@ $('#pLike').onclick=()=>{
 };
 $('#mOpen').onclick=()=>{$('#player').classList.remove('float');$('#player').classList.add('open')};
 $('#pClose').onclick=()=>{const p=$('#player');p.classList.toggle('float',isYt()&&playing);p.classList.remove('open')};
+
+/* ---------- Setelah ini, antrean, volume ---------- */
+function upNext(){
+  const n=queue.length,t=n>1?queue[(idx+1)%n]:null,u=$('#upBtn');
+  u.hidden=!t;if(!t)return;
+  $('#upC').setAttribute('style',coverStyle(t,100));$('#upC').textContent=t.cover?'':t.title[0];
+  $('#upT').textContent=t.title;
+}
+$('#upBtn').onclick=()=>step(1);
+$('#qBtn').onclick=()=>{
+  if(!queue.length)return;
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;z-index:93;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px';
+  ov.innerHTML='<div class="plbox" style="width:100%;max-width:420px"><b style="font-size:16px">Antrean</b><div id="qList" style="margin-top:10px;max-height:58vh;overflow-y:auto">'+queue.slice(0,150).map((t,i)=>
+    '<button data-q="'+i+'" style="display:flex;align-items:center;gap:12px;width:100%;padding:8px;border-radius:12px;text-align:left;'+(i===idx?'background:var(--amber-dim)':'')+'"><div class="cover" style="width:42px;height:42px;font-size:15px;'+coverStyle(t,100)+'">'+(t.cover?'':esc(t.title[0]))+'</div><div style="min-width:0"><div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(t.title)+'</div><div class="s" style="font-size:12.5px">'+esc(t.artist)+'</div></div></button>').join('')+
+    '</div><button class="btn" data-x style="width:100%;margin-top:12px;justify-content:center">Tutup</button></div>';
+  ov.onclick=e=>{
+    const b=e.target.closest('[data-q]');
+    if(b){load(+b.dataset.q);ov.remove();return}
+    if(e.target===ov||e.target.closest('[data-x]'))ov.remove();
+  };
+  document.body.appendChild(ov);
+  const c=ov.querySelector('[data-q="'+idx+'"]');if(c)c.scrollIntoView({block:'center'});
+};
+$('#vol').oninput=e=>{
+  const v=e.target.value/100;au.volume=v;
+  try{if(ytOk&&yp&&yp.setVolume)yp.setVolume(v*100)}catch(_){}
+};
+
 /* satu tombol: sampul tersedot ke arah tombol lalu jadi lirik, dan sebaliknya */
 let lyBusy=false;
 $('#lyrBtn').onclick=async()=>{
   if(lyBusy)return;lyBusy=true;
-  const p=$('#player'),toLy=!p.classList.contains('lyr'),yt=isYt(),still=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('fx-noanim')||!p.animate;
+  const p=$('#player'),yt=isYt(),fromLy=p.classList.contains('lyr'),fromFull=p.classList.contains('full'),
+    nx=fromLy?(yt?'cover':'full'):fromFull?'cover':'lyr',toLy=nx==='lyr',still=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('fx-noanim')||!p.animate;
   const small='translateY(-45%) scale(.12,.2)',spring='cubic-bezier(.32,1.25,.42,1)',pull='cubic-bezier(.55,0,.8,.3)';
   const run=(el,k,ms,ease)=>still?null:el.animate(k,{duration:ms,easing:ease,fill:'forwards'});
-  const swap=()=>{p.classList.toggle('lyr',toLy);$('#lyrBtn').textContent=toLy?'Sampul':'Lirik';if(toLy)lyScroll(true)};
+  const swap=()=>{p.classList.toggle('lyr',toLy);p.classList.toggle('full',nx==='full');$('#lyrBtn').classList.toggle('on',toLy);if(toLy)lyScroll(true)};
   try{
     if(yt){ /* video YouTube harus tetap terlihat: cukup mengecil/membesar */
       const w=$('#ytw'),a=w.offsetWidth;swap();const b=w.offsetWidth;
@@ -1874,10 +1981,10 @@ $('#lyrBtn').onclick=async()=>{
       const y=toLy&&run($('#lyr'),[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],420,'ease-out');
       if(x)await x.finished;x&&x.cancel();y&&y.cancel();
     }else{
-      const from=toLy?$('#art'):$('#lyr'),to=toLy?$('#lyr'):$('#art');
-      const out=run(from,[{opacity:1,transform:'none'},{opacity:0,transform:toLy?small:'scale(.92)'}],toLy?300:180,toLy?pull:'ease-in');
+      const from=toLy||!fromLy?$('#art'):$('#lyr'),to=toLy?$('#lyr'):$('#art');
+      const out=run(from,[{opacity:1,transform:'none'},{opacity:0,transform:toLy?small:'scale(.92)'}],toLy?300:180,toLy?pull:'ease-in');/* sampul penuh -> sampul kartu: memudar saja */
       if(out)await out.finished;swap();out&&out.cancel();
-      const inn=run(to,[{opacity:0,transform:toLy?'translateY(48px) scale(.94)':small},{opacity:1,transform:'none'}],460,spring);
+      const inn=run(to,[{opacity:0,transform:toLy?'translateY(48px) scale(.94)':(fromLy?small:'scale(1.06)')},{opacity:1,transform:'none'}],460,spring);
       if(inn){await inn.finished;inn.cancel()}
     }
   }catch(e){console.warn('[lirik-anim]',e);p.classList.toggle('lyr',toLy)}
@@ -3587,7 +3694,7 @@ draw();setInterval(draw,3000);
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getDoc, setDoc, doc, runTransaction, serverTimestamp, collection, addDoc, query, orderBy, limitToLast, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getDoc, setDoc, updateDoc, deleteDoc, limit, doc, runTransaction, serverTimestamp, collection, addDoc, query, orderBy, limitToLast, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBDR8ICmTSHWpW6twroGV9nsVBbpTBzzz0",
@@ -3665,9 +3772,9 @@ function paintPh(av){
   if(p){ av.style.backgroundImage = 'url("' + p + '")'; av.classList.add('ph') }
   else { av.style.backgroundImage = ''; av.classList.remove('ph') }
 }
-function paintAll(){ document.querySelectorAll('#chList .ch-av').forEach(paintPh) }
+function paintAll(){ document.querySelectorAll('.ch-list .ch-av').forEach(paintPh) }
 async function loadPhotos(){
-  const need = [...new Set([...document.querySelectorAll('#chList .ch-av')].map(a => a.dataset.u))].filter(u => !photos.has(u) && !pend.has(u));
+  const need = [...new Set([...document.querySelectorAll('.ch-list .ch-av')].map(a => a.dataset.u))].filter(u => !photos.has(u) && !pend.has(u));
   need.forEach(u => pend.add(u));
   await Promise.all(need.map(async u => {
     try{ const d = await getDoc(doc(db, 'usernames', u)); photos.set(u, d.exists() ? (d.data().photo || '') : '') }catch(e){}
@@ -3762,6 +3869,305 @@ q('#chOut').onclick = () => { if(confirm('Keluar dari akun chat?')){ localStorag
 const dk = document.querySelector('.dock'), fit = () => { const a = q('#app').getBoundingClientRect(); q('#v-chat').style.setProperty('--dk', Math.round(a.bottom - dk.getBoundingClientRect().top + 8) + 'px') };
 new ResizeObserver(fit).observe(dk); addEventListener('resize', fit); fit();
 q('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if(b && b.dataset.v === 'chat') show(); });
+
+/* ================= DENGAR BERSAMA (room) ================= */
+let room = null, rUn = [], rTimer = null, lobUn = null;
+const clean = o => JSON.parse(JSON.stringify(o));
+const curPos = () => { const t = cur(); if(!t) return 0; if(isYt()) return (ytOk && yp.getCurrentTime && yp.getCurrentTime()) || 0; return t.src ? au.currentTime : pos };
+function seekTo(t){
+  const c = cur(); if(!c) return;
+  if(isYt()){ if(ytOk && yp.seekTo) yp.seekTo(t, true); return }
+  if(c.src) au.currentTime = Math.max(0, t); else pos = t;
+}
+function ask(title, ph, ok, okTxt){
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:93;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px';
+  ov.innerHTML = '<div class="plbox" style="width:100%;max-width:380px"><b style="font-size:16px"></b><input maxlength="120" style="width:100%;margin-top:12px;padding:13px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border2);outline:0" placeholder=""><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-x style="flex:1;justify-content:center">Batal</button><button class="btn pri" data-ok style="flex:1;justify-content:center">Buat</button></div></div>';
+  ov.querySelector('b').textContent = title; ov.querySelector('[data-ok]').textContent = okTxt || 'Buat'; const inp = ov.querySelector('input'); inp.placeholder = ph;
+  const go = () => { const v = inp.value.trim(); if(!v) return; ov.remove(); ok(v) };
+  ov.onclick = e => { if(e.target === ov || e.target.closest('[data-x]')) ov.remove(); if(e.target.closest('[data-ok]')) go() };
+  inp.onkeydown = e => { if(e.key === 'Enter') go() };
+  document.body.appendChild(ov); inp.focus();
+}
+function paintChat(list, snap, empty){
+  const near = list.scrollHeight - list.scrollTop - list.clientHeight < 120;
+  list.innerHTML = '';
+  if(snap.empty){ list.innerHTML = '<div class="ch-empty">' + empty + '</div>'; return }
+  snap.forEach(d => list.appendChild(bubble(d.data())));
+  if(near || !list.dataset.init){ list.scrollTop = list.scrollHeight; list.dataset.init = 1 }
+  loadPhotos();
+}
+const covSet = (el, t) => { el.setAttribute('style', t && t.cover ? coverStyle(t, 100) : ''); el.textContent = t && !t.cover ? (t.title || '?')[0] : '' };
+
+/* --- lobi: daftar room aktif --- */
+function startLobby(){
+  if(lobUn) return;
+  const L = q('#rRooms');
+  lobUn = onSnapshot(query(collection(db, 'rooms'), orderBy('createdAt', 'desc'), limit(30)), snap => {
+    L.innerHTML = ''; let n = 0;
+    snap.forEach(d => {
+      const r = d.data(), hb = r.hb && r.hb.toMillis ? r.hb.toMillis() : Date.now();
+      if(r.closed || Date.now() - hb > 180000) return;
+      n++;
+      const mine = r.ownerUid === me.uid, b = document.createElement('button'); b.className = 'rm-it';
+      b.innerHTML = '<div class="cover"></div><div style="flex:1;min-width:0"><b></b><small class="o"></small><small class="n"></small></div><span class="tag"></span>';
+      covSet(b.querySelector('.cover'), r.track);
+      b.querySelector('b').textContent = r.name;
+      b.querySelector('.o').textContent = 'Owner: ' + r.ownerName;
+      b.querySelector('.n').textContent = r.track ? (r.playing ? 'Memutar: ' : 'Dijeda: ') + r.track.title : 'Belum memutar lagu';
+      b.querySelector('.tag').textContent = mine ? 'MILIKMU' : 'GABUNG';
+      b.onclick = () => enterRoom(d.id, mine ? 'owner' : 'guest', r.name);
+      L.appendChild(b);
+    });
+    if(!n) L.innerHTML = '<div class="ch-empty">Belum ada room aktif.<br>Buat room dan ajak teman dengar bareng</div>';
+  }, e => { console.error(e); L.innerHTML = '<div class="ch-empty">Gagal memuat room.<br>Cek aturan Firestore.</div>' });
+}
+function stopLobby(){ if(lobUn){ lobUn(); lobUn = null } }
+
+/* --- masuk / keluar room --- */
+function enterRoom(id, role, name){
+  leaveRoom(true);
+  room = { id, role, name, prev: null, last: null };
+  q('#rLobby').hidden = true; q('#rRoom').hidden = false; stopLobby();
+  q('#rName').textContent = name;
+  q('#rRole').textContent = role === 'owner' ? 'Kamu owner · lagu yang kamu putar disiarkan ke semua' : 'Pendengar · hanya owner yang bisa ganti lagu';
+  q('#rLeave').textContent = role === 'owner' ? 'Tutup' : 'Keluar';
+  q('#rReqBtn').hidden = role === 'owner';
+  q('#rList').dataset.init = ''; q('#rList').innerHTML = ''; q('#rQList').innerHTML = '';
+  rUn.push(onSnapshot(doc(db, 'rooms', id), s => {
+    if(!room || room.id !== id) return;
+    if(!s.exists()){ say('Room sudah tidak ada'); leaveRoom(); return }
+    const d = s.data();
+    if(d.closed && role === 'guest'){ say('Room ditutup oleh owner'); leaveRoom(); return }
+    if(role === 'guest') applyRoom(d);
+  }));
+  rUn.push(onSnapshot(query(collection(db, 'rooms', id, 'chat'), orderBy('createdAt', 'asc'), limitToLast(80)),
+    snap => paintChat(q('#rList'), snap, 'Belum ada obrolan di room ini')));
+  rUn.push(onSnapshot(query(collection(db, 'rooms', id, 'requests'), orderBy('createdAt', 'asc')), snap => paintReq(snap)));
+  if(role === 'owner'){ rTimer = setInterval(ownerTick, 2000); ownerTick(true); paintNP(cur(), playing) }
+}
+function leaveRoom(quiet){
+  rUn.forEach(u => u()); rUn = []; clearInterval(rTimer); rTimer = null;
+  if(room && room.role === 'guest' && playing) pause();
+  room = null;
+  q('#rRoom').hidden = true; q('#rLobby').hidden = false;
+  if(!quiet && !q('#paneR').hidden) startLobby();
+}
+
+/* --- owner: siarkan lagu & posisi (hanya saat ada perubahan, plus detak tiap 30 dtk) --- */
+function ownerTick(force){
+  if(!room || room.role !== 'owner') return;
+  const t = cur(), tr = t ? clean(mini(t)) : null, p = curPos(), now = Date.now(), l = room.last;
+  paintNP(t, playing);
+  const exp = l ? l.pos + (l.playing ? (now - l.at) / 1000 : 0) : 0;
+  const changed = force === true || !l || (tr && tr.id) !== l.id || playing !== l.playing || Math.abs(p - exp) > 2.5;
+  if(!changed && now - l.hbAt < 30000) return;
+  room.last = { id: tr && tr.id, playing, pos: p, at: now, hbAt: now };
+  updateDoc(doc(db, 'rooms', room.id), { track: tr, playing, pos: p, updatedAt: serverTimestamp(), hb: serverTimestamp() }).catch(e => console.warn('[room]', e));
+}
+
+/* --- pendengar: ikuti owner --- */
+function applyRoom(d){
+  const tr = d.track, prev = room.prev; room.prev = d;
+  paintNP(tr, d.playing);
+  if(!tr){ if(playing) pause(); return }
+  const ms = d.updatedAt && d.updatedAt.toMillis ? d.updatedAt.toMillis() : Date.now();
+  const target = d.playing ? d.pos + Math.max(0, Date.now() - ms) / 1000 : d.pos, c = cur();
+  if(!c || c.id !== tr.id){
+    queue = [tr]; load(0);
+    setTimeout(() => { if(!room) return; seekTo(target); if(!d.playing) pause() }, 1500);
+    return;
+  }
+  const flip = !prev || prev.playing !== d.playing;
+  if(playing && Math.abs(curPos() - target) > 3) seekTo(target);
+  if(d.playing && !playing && flip) play();
+  if(!d.playing && playing) pause();
+}
+function paintNP(t, pl){
+  covSet(q('#rCov'), t);
+  q('#rT').textContent = t ? t.title : 'Belum ada lagu';
+  q('#rA').textContent = t ? t.artist : (room && room.role === 'owner' ? 'Putar lagu dari Beranda atau Pustaka' : 'Menunggu owner memutar lagu');
+  q('#rSt').textContent = !t ? '' : room && room.role === 'owner' ? (pl ? 'Sedang disiarkan' : 'Dijeda') : (pl ? 'Tersinkron dengan owner' : 'Owner menjeda');
+}
+
+/* --- chat room --- */
+async function sendRoom(){
+  const inp = q('#rIn'), text = inp.value.trim();
+  if(!text || !room) return;
+  if(Date.now() - last < 800) return say('Pelan-pelan ya');
+  last = Date.now(); inp.value = '';
+  try{ await addDoc(collection(db, 'rooms', room.id, 'chat'), { uid: me.uid, username: me.user, name: me.name, text: text.slice(0, 300), createdAt: serverTimestamp() }) }
+  catch(e){ inp.value = text; say('Pesan gagal terkirim') }
+}
+
+/* --- request lagu --- */
+function paintReq(snap){
+  const L = q('#rQList'); L.innerHTML = ''; q('#rQn').textContent = snap.size ? '(' + snap.size + ')' : '';
+  if(snap.empty){ L.innerHTML = '<div class="ch-empty">Belum ada request lagu.<br>' + (room.role === 'owner' ? 'Request dari pendengar muncul di sini' : 'Tekan Request lagu untuk mengusulkan') + '</div>'; return }
+  snap.forEach(d => {
+    const r = d.data(), t = r.track, row = document.createElement('div'); row.className = 'rq';
+    row.innerHTML = '<div class="cover"></div><div><b></b><small></small></div>';
+    covSet(row.querySelector('.cover'), t);
+    row.querySelector('b').textContent = t.title;
+    row.querySelector('small').textContent = t.artist + ' · oleh ' + r.name;
+    const ref = doc(db, 'rooms', room.id, 'requests', d.id), add = (txt, cls, fn) => { const b = document.createElement('button'); b.textContent = txt; if(cls) b.className = cls; b.onclick = fn; row.appendChild(b) };
+    if(room.role === 'owner'){
+      add('Putar', '', () => { queue = [t]; load(0); deleteDoc(ref).catch(() => {}) });
+      add('Next', 'g', () => { queue.splice(idx + 1, 0, t); deleteDoc(ref).catch(() => {}); say('Masuk antrean berikutnya') });
+      add('✕', 'g', () => deleteDoc(ref).catch(() => {}));
+    }else if(r.uid === me.uid) add('Batal', 'g', () => deleteDoc(ref).catch(() => {}));
+    L.appendChild(row);
+  });
+}
+function openRequest(){
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:93;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px';
+  ov.innerHTML = '<div class="plbox" style="width:100%;max-width:420px"><b style="font-size:16px">Request lagu</b><div style="display:flex;gap:8px;margin-top:10px"><input style="flex:1;min-width:0;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border2);outline:0" placeholder="Cari judul atau artis"><button class="btn pri" data-s>Cari</button></div><div id="rqRes" style="margin-top:10px;max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div><button class="btn" data-x style="width:100%;margin-top:12px;justify-content:center">Tutup</button></div>';
+  const inp = ov.querySelector('input'), box = ov.querySelector('#rqRes'); let res = [];
+  const go = async () => {
+    const v = inp.value.trim(); if(!v) return; box.innerHTML = '<div class="ch-empty">Mencari…</div>';
+    try{ res = ((await MusicAPI.search(v)) || []).slice(0, 12) }catch(e){ res = [] }
+    box.innerHTML = res.length ? '' : '<div class="ch-empty">Tidak ada hasil</div>';
+    res.forEach((t, i) => {
+      const row = document.createElement('div'); row.className = 'rq'; row.innerHTML = '<div class="cover"></div><div><b></b><small></small></div><button data-i="' + i + '">Request</button>';
+      covSet(row.querySelector('.cover'), t); row.querySelector('b').textContent = t.title; row.querySelector('small').textContent = t.artist; box.appendChild(row);
+    });
+  };
+  ov.onclick = async e => {
+    if(e.target === ov || e.target.closest('[data-x]')) return ov.remove();
+    if(e.target.closest('[data-s]')) return go();
+    const b = e.target.closest('[data-i]'); if(!b || !room) return;
+    b.disabled = true;
+    try{ await addDoc(collection(db, 'rooms', room.id, 'requests'), { uid: me.uid, user: me.user, name: me.name, track: clean(mini(res[+b.dataset.i])), createdAt: serverTimestamp() }); b.textContent = 'Terkirim'; say('Request terkirim ke owner') }
+    catch(err){ b.disabled = false; say('Request gagal') }
+  };
+  inp.onkeydown = e => { if(e.key === 'Enter') go() };
+  document.body.appendChild(ov); inp.focus();
+}
+
+/* --- penjaga: pendengar tidak boleh mengganti lagu / menggeser waktu --- */
+const guest = () => room && room.role === 'guest';
+const osp = window.step;
+window.step = function(n){ if(guest()) return; return osp(n) };
+['#next', '#mNext', '#prev', '#mPrev', '#aNext', '#aPrev', '#upBtn', '#qBtn'].forEach(sel => {
+  const el = q(sel); if(el) el.addEventListener('click', e => { if(guest()){ e.stopImmediatePropagation(); e.preventDefault(); say('Hanya owner room yang bisa ganti lagu') } }, true);
+});
+q('#seek').addEventListener('input', e => { if(guest()) e.stopImmediatePropagation() }, true);
+document.addEventListener('click', e => {
+  if(guest() && e.target.closest('[data-play]')){ e.stopPropagation(); e.preventDefault(); say('Keluar dari room dulu untuk memutar lagu sendiri') }
+}, true);
+
+/* --- tab & tombol --- */
+q('#chTabs').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const r = b.dataset.t === 'r';
+  q('#chTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  q('#paneG').hidden = r; q('#paneR').hidden = !r;
+  if(r && !room) startLobby(); else stopLobby();
+};
+q('#rTabs').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  q('#rTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  q('#rChat').hidden = b.dataset.r !== 'c'; q('#rReq').hidden = b.dataset.r !== 'q';
+};
+q('#rNew').onclick = () => ask('Buat room', 'Nama room, mis. Santai Malam', async name => {
+  name = name.slice(0, 30);
+  try{
+    const ref = await addDoc(collection(db, 'rooms'), { name, ownerUid: me.uid, ownerUser: me.user, ownerName: me.name, closed: false, track: null, playing: false, pos: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), hb: serverTimestamp() });
+    enterRoom(ref.id, 'owner', name); say('Room dibuat');
+  }catch(e){ console.error(e); say('Gagal membuat room. Cek aturan Firestore.') }
+});
+q('#rLeave').onclick = async () => {
+  if(!room) return;
+  if(room.role === 'owner'){
+    if(!confirm('Tutup room? Semua pendengar akan keluar.')) return;
+    try{ await updateDoc(doc(db, 'rooms', room.id), { closed: true }) }catch(e){}
+  }
+  leaveRoom();
+};
+q('#rReqBtn').onclick = openRequest;
+q('#rSend').onclick = sendRoom;
+q('#rIn').onkeydown = e => { if(e.key === 'Enter') sendRoom() };
+
+
+/* ================= BERBAGI PLAYLIST + PLAYLIST FAVORIT ================= */
+const PLV = 'fm_plv', PLS = 'fm_plshare';
+const lsGet = (k, d) => { try{ return JSON.parse(localStorage.getItem(k)) || d }catch(e){ return d } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} };
+
+/* hitung kunjungan: dibuka atau diputar dari kartu */
+window.plVisit = id => { const v = lsGet(PLV, {}); v[id] = (v[id] || 0) + 1; lsSet(PLV, v); renderPlHome() };
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-list^="pl:"]');
+  if(g && g.dataset.play != null && !e.target.closest('#pldet')) window.plVisit(g.dataset.list.slice(3));
+}, true);
+
+function renderPlHome(){
+  const H = q('#plhH'), B = q('#plHome'); if(!H || !B) return;
+  const v = lsGet(PLV, {});
+  const top = playlists.filter(p => p.tracks.length && v[p.id] > 0).sort((a, b) => v[b.id] - v[a.id]).slice(0, 6);
+  H.style.display = B.style.display = top.length ? '' : 'none';
+  B.innerHTML = top.map(p => `<button class="tile" data-plh="${esc(p.id)}"><div class="cover" style="${coverStyle(p.tracks[0], 300)}">${coverTxt(p.tracks[0])}</div><div class="t">${esc(p.name)}</div><div class="s">${p.tracks.length} lagu · ${v[p.id]}x dibuka</div></button>`).join('');
+}
+q('#plHome').onclick = e => { const b = e.target.closest('[data-plh]'); if(b) openPlDetail(b.dataset.plh) };
+const orl = window.renderLib;
+window.renderLib = function(){ const r = orl.apply(this, arguments); try{ renderPlHome() }catch(e){} return r };
+renderPlHome();
+
+/* ---------- bagikan ---------- */
+const CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newCode = () => Array.from({ length: 6 }, () => CH[Math.floor(Math.random() * CH.length)]).join('');
+const linkOf = c => location.origin + location.pathname + '?pl=' + c;
+function sheet(html){
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:93;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px';
+  ov.innerHTML = '<div class="plbox" style="width:100%;max-width:400px">' + html + '</div>';
+  ov.onclick = e => { if(e.target === ov || e.target.closest('[data-x]')) ov.remove() };
+  document.body.appendChild(ov); return ov;
+}
+window.plShare = async p => {
+  if(!p.tracks.length) return say('Playlist masih kosong');
+  say('Menyiapkan tautan…');
+  try{
+    await authReady;
+    const uid = auth.currentUser && auth.currentUser.uid; if(!uid) throw new Error('auth');
+    const map = lsGet(PLS, {}), data = { name: p.name, tracks: clean(p.tracks.slice(0, 300).map(mini)), count: Math.min(p.tracks.length, 300), ownerUid: uid, ownerName: (me && me.name) || uname || 'Seseorang', updatedAt: serverTimestamp() };
+    let code = map[p.id], done = false;
+    if(code){ try{ await updateDoc(doc(db, 'shared_playlists', code), data); done = true }catch(e){ code = null } }
+    if(!done){ code = newCode(); await setDoc(doc(db, 'shared_playlists', code), { ...data, createdAt: serverTimestamp() }); map[p.id] = code; lsSet(PLS, map) }
+    const link = linkOf(code), text = 'Dengar playlist “' + p.name + '” di Findz Music: ' + link + ' (kode: ' + code + ')';
+    const ov = sheet('<b style="font-size:16px">Bagikan playlist</b><div class="s" style="margin-top:4px">“' + esc(p.name) + '” · ' + data.count + ' lagu</div><div style="margin:16px 0 4px;text-align:center;font-size:34px;font-weight:800;letter-spacing:.18em;color:var(--amber2)">' + code + '</div><div class="s" style="text-align:center;font-size:12px;word-break:break-all">' + esc(link) + '</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-copy style="flex:1;justify-content:center">Salin link</button><button class="btn pri" data-send style="flex:1;justify-content:center">Kirim</button></div><button class="lnk" data-x style="width:100%;margin-top:8px">Tutup</button><div class="s" style="font-size:11.5px;margin-top:8px;text-align:center">Perubahan di playlist ikut terbarui saat kamu membagikan lagi dengan kode yang sama.</div>');
+    ov.querySelector('[data-copy]').onclick = async () => { try{ await navigator.clipboard.writeText(link); say('Link disalin') }catch(e){ say('Salin manual: ' + code) } };
+    ov.querySelector('[data-send]').onclick = async () => {
+      if(navigator.share){ try{ await navigator.share({ title: p.name, text, url: link }); return }catch(e){ if(e && e.name === 'AbortError') return } }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    };
+  }catch(e){ console.error(e); say('Gagal membagikan. Cek aturan Firestore & koneksi.') }
+};
+
+/* ---------- impor dari kode / link ---------- */
+async function plPreview(raw){
+  const m = String(raw).toUpperCase().match(/[A-Z0-9]{6}(?![A-Z0-9])/g), code = m && m[m.length - 1];
+  if(!code) return say('Kode tidak valid');
+  try{
+    const d = await getDoc(doc(db, 'shared_playlists', code));
+    if(!d.exists()) return say('Playlist tidak ditemukan');
+    const r = d.data(), n = (r.tracks || []).length, f = (r.tracks || [])[0];
+    const ov = sheet('<div style="display:flex;gap:12px;align-items:center"><div class="cover" style="width:64px;height:64px;border-radius:14px;font-size:22px;' + (f && f.cover ? coverStyle(f, 150) : '') + '">' + (f && !f.cover ? esc((f.title || '?')[0]) : '') + '</div><div style="min-width:0"><b style="font-size:16px;display:block">' + esc(r.name) + '</b><div class="s">' + n + ' lagu · dari ' + esc(r.ownerName || 'seseorang') + '</div></div></div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-x style="flex:1;justify-content:center">Batal</button><button class="btn pri" data-save style="flex:1;justify-content:center">Simpan ke Pustaka</button></div>');
+    ov.querySelector('[data-save]').onclick = () => {
+      const np = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: r.name, tracks: (r.tracks || []).filter(t => t && t.id != null && t.title) };
+      playlists = [np, ...playlists]; plSave(); renderLib(); ov.remove(); openPlDetail(np.id); say('Playlist disimpan');
+    };
+  }catch(e){ console.error(e); say('Gagal membuka playlist') }
+}
+(() => {
+  const b = document.createElement('button'); b.className = 'btn'; b.style.padding = '8px 14px'; b.textContent = 'Kode';
+  b.onclick = () => ask('Masukkan kode playlist', 'Kode 6 huruf atau tempel link', plPreview, 'Cari');
+  const imp = q('#plImp'); if(imp) imp.before(b);
+  const c = new URLSearchParams(location.search).get('pl');
+  if(c){ history.replaceState(null, '', location.pathname); setTimeout(() => plPreview(c), 600) }
+})();
+
 /* di menu Chat, menu bawah disembunyikan; tombol Kembali memunculkannya lagi */
 let prevV = 'home';
 const og = window.go;
