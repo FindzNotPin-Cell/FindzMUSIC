@@ -379,6 +379,32 @@ html.fx-noanim #aLy .n{animation:none}
 .rg-s{inset:calc(-9px - var(--rw,3px));animation:rSpin 9s linear infinite reverse;background:radial-gradient(circle at 50% 0,#fff 0 1.4px,transparent 2.6px),radial-gradient(circle at 100% 50%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 50% 100%,#fff 0 1.4px,transparent 2.6px),radial-gradient(circle at 0 50%,var(--rh) 0 1.2px,transparent 2.4px);filter:drop-shadow(0 0 3px var(--r2))}
 .rg-s.e8{background-image:radial-gradient(circle at 50% 0,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 100% 50%,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 50% 100%,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 0 50%,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 15% 15%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 85% 15%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 85% 85%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 15% 85%,var(--rh) 0 1.2px,transparent 2.4px)}
 @keyframes rSpin{to{transform:rotate(360deg)}}
+/* ===== Rank ===== */
+.rk-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:12px 16px;margin-bottom:14px;color:inherit;font:inherit;cursor:pointer}
+.rk-tx{flex:1;min-width:0}.rk-tx small{color:var(--muted);font-size:12.5px;display:block}
+.rk-n,.rk-row b,.rk-pf b{display:block;font-size:19px;font-weight:800;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rk-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin:6px 0;overflow:hidden}
+.rk-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--rc1),var(--rc2))}
+.rk-go{font-style:normal;color:var(--muted);font-size:24px}
+.rk-b{flex:none;filter:drop-shadow(0 2px 6px var(--rc))}
+.rk-imm{animation:rkHue 6s linear infinite;filter:drop-shadow(0 0 9px var(--rc))}
+@keyframes rkHue{to{filter:hue-rotate(360deg) drop-shadow(0 0 9px var(--rc))}}
+.rk-nimm{background-image:linear-gradient(90deg,#7df9ff,#b98cff,#ff6bd6,#ffd36b,#7df9ff)!important;background-size:250% 100%;animation:rkShine 4s linear infinite}
+@keyframes rkShine{to{background-position:250% 0}}
+.rk-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);text-align:left}
+.rk-row:last-child{border:0}.rk-row>div{flex:1;min-width:0}.rk-row small{color:var(--muted);font-size:12.5px}
+.rk-row>span{font-size:12.5px;color:var(--muted);text-align:right}
+.rk-row.now>span{color:var(--amber2);font-weight:700}
+.rk-row.lock{opacity:.45;filter:grayscale(.55)}
+.rk-pf{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 2px}
+.rk-pf b{display:inline-block}
+.rk-c{display:inline-flex;align-items:center;gap:3px;align-self:center;padding:1px 7px 1px 3px;border-radius:99px;background:rgba(255,255,255,.08);line-height:1;flex:none}
+.rk-c:empty{display:none}
+.rk-c .rk-b{filter:none}.rk-c .rk-imm{animation:none}
+.rk-c .rl{font-size:10px;font-weight:800;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap}
+.rv-m .rk-c.ic{position:absolute;top:24px;right:-1px;padding:0;background:none}
+.rv-m .rk-c.ic .rl{display:none}
+.rv-m .rk-c.ic .rk-b{filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
 /* ===== Efek per tingkat ===== */
 .rg-fx{inset:0;z-index:2}
 .rg-fx>i{position:absolute;left:var(--x0);top:var(--y0);transform:translate(-50%,-50%);pointer-events:none;opacity:0}
@@ -1575,7 +1601,7 @@ $('#bkFile').onchange=async e=>{
 };
 function renderMe(){
   const sec=stats.days[dkey()]||0,tot=Object.values(stats.days).reduce((a,b)=>a+b,0);
-  paintAv($('#meAv'));$('#meName').textContent=uname;window.fmRing&&fmRing($('#meAv'),fmR('streak')!=null?fmR('streak'):streak(),myPick());
+  paintAv($('#meAv'));$('#meName').textContent=uname;window.fmRing&&fmRing($('#meAv'),fmR('streak')!=null?fmR('streak'):streak(),myPick());window.rankDraw&&rankDraw();
   const sc=(b,l)=>`<div class="sc"><b>${b}</b><span>${l}</span></div>`;
   $('#stats').innerHTML=sc(Math.floor(sec/60),'menit hari ini')+sc(fmR('streak')!=null?fmR('streak'):streak(),'hari beruntun')+sc((tot/3600).toFixed(1),'jam total');
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([d,stats.days[dkey(d)]||0])}
@@ -3770,6 +3796,58 @@ function openRingPicker(){
   ov.querySelectorAll('.rp-a').forEach(el=>{const k=el.dataset.n;if(k==='auto')fmRing(el,n,null);else if(k==='-1')fmRing(el,0,null);else fmRing(el,T[+k][0],+k)});
 }
 document.addEventListener('click',e=>{if(e.target.id==='ringEdit')openRingPicker()});
+
+/* ===== Sistem Rank (berdasarkan total jam mendengarkan, tidak pernah turun) ===== */
+function rankTiers(){return [
+  {n:'Bronze',h:0,a:'#d08a4e',b:'#6b3c17'},{n:'Silver',h:3,a:'#e4e9f0',b:'#7d8794'},{n:'Gold',h:10,a:'#ffe066',b:'#c78a00'},
+  {n:'Platinum',h:25,a:'#6bf0dc',b:'#17878a'},{n:'Diamond',h:60,a:'#8ccdff',b:'#2a64e0'},{n:'Master',h:120,a:'#dc9bff',b:'#7a2bd1'},
+  {n:'Grandmaster',h:250,a:'#ff7d9a',b:'#b3123f'},{n:'Legend',h:500,a:'#ffc15c',b:'#e8531a'},{n:'Immortal',h:1000,a:'#7df9ff',b:'#d24bff'}]}
+function rankTotalH(){let t=0;try{t=Object.values(stats.days).reduce((x,y)=>x+(+y||0),0)}catch(e){}return t/3600}
+function rankOf(h){
+  const T=rankTiers();h=+h||0;let i=0;T.forEach((t,k)=>{if(h>=t.h)i=k});
+  const nx=T[i+1],t=T[i];let part=1,div='';
+  if(nx){part=(h-t.h)/(nx.h-t.h);div=part<1/3?'III':part<2/3?'II':'I'}
+  return {i,t,nx,part:Math.min(1,part),div,h,label:t.n+(div?' '+div:'')}
+}
+function rankBadge(i,w){
+  const T=rankTiers(),t=T[Math.max(0,Math.min(8,i))];w=w||52;
+  const id='rk'+(window.__rkn=(window.__rkn||0)+1),W='#fff';
+  let e='';
+  if(i<=2){for(let k=0;k<=i;k++){const y=25-i*3+k*6;e+=`<path d="M16 ${y} L24 ${y+6} L32 ${y}" fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`}}
+  else if(i===3)e=`<polygon points="24,19 31,26 24,37 17,26" fill="${W}"/><path d="M17 26H31M24 19V37" stroke="${t.b}" stroke-width="1" opacity=".5"/>`;
+  else if(i===4)e=`<polygon points="24,16 34,25 24,40 14,25" fill="${W}"/><path d="M14 25H34M24 16L19.5 25L24 40L28.5 25Z" fill="none" stroke="${t.b}" stroke-width="1.2" opacity=".55"/>`;
+  else{
+    const star=(r,ri,cy)=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?ri:r;p+=(24+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)+' '}return p};
+    if(i===5)e=`<polygon points="${star(10,4.4,29)}" fill="${W}"/>`;
+    else if(i===6)e=`<polygon points="${star(12,5,29)}" fill="${W}"/><circle cx="24" cy="29" r="2.4" fill="${t.b}" opacity=".6"/>`;
+    else e=`<path d="M14 36 L14 21 L19.5 27 L24 17 L28.5 27 L34 21 L34 36 Z" fill="${W}"/><circle cx="24" cy="17" r="1.8" fill="${W}"/>`+(i===8?`<circle cx="14" cy="21" r="1.6" fill="${W}"/><circle cx="34" cy="21" r="1.6" fill="${W}"/>`:'');
+  }
+  const wings=i===8?`<path d="M6 18C-6 14-12 28-4 42C2 36 8 34 11 29Z" fill="url(#${id}w)" opacity=".92"/><path d="M42 18C54 14 60 28 52 42C46 36 40 34 37 29Z" fill="url(#${id}w)" opacity=".92"/>`:'';
+  return `<svg class="rk-b${i===8?' rk-imm':''}" viewBox="-12 0 72 58" width="${w*72/58}" height="${w}" style="--rc:${t.a}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.a}"/><stop offset="1" stop-color="${t.b}"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.a}"/><stop offset="1" stop-color="${t.b}"/></linearGradient></defs>${wings}<path d="M24 2L44 10V28C44 42 34 51 24 54C14 51 4 42 4 28V10Z" fill="url(#${id})" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/><path d="M24 6L40 12.5V28C40 39 32 46 24 49C16 46 8 39 8 28V12.5Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>${e}</svg>`;
+}
+function rankNameStyle(i){const t=rankTiers()[i];return i===8?'':`background-image:linear-gradient(90deg,${t.a},${t.b})`}
+function rankDraw(){
+  const c=document.getElementById('rkCard');if(!c)return;
+  const r=rankOf(rankTotalH()),left=r.nx?Math.max(0,r.nx.h-r.h):0,fmt=v=>v<10?v.toFixed(1):Math.round(v);
+  c.style.setProperty('--rc1',r.t.a);c.style.setProperty('--rc2',r.t.b);
+  c.innerHTML=rankBadge(r.i,54)+`<div class="rk-tx"><small>Rank kamu</small><b class="rk-n${r.i===8?' rk-nimm':''}" style="${rankNameStyle(r.i)}">${r.label}</b><div class="rk-bar"><i style="width:${(r.part*100).toFixed(0)}%"></i></div><small>${r.nx?fmt(left)+' jam lagi ke '+r.nx.n:'Rank tertinggi tercapai · '+fmt(r.h)+' jam'}</small></div><i class="rk-go">›</i>`;
+}
+(function(){const pr=document.querySelector('#v-me .prof');if(pr&&!document.getElementById('rkCard')){const c=document.createElement('button');c.id='rkCard';c.className='rk-card';pr.after(c);c.onclick=openRankSheet;rankDraw()}})();
+function openRankSheet(){
+  const T=rankTiers(),r=rankOf(rankTotalH()),ov=document.createElement('div');ov.className='pf-ov';
+  let h='<div class="pf"><div class="pf-gr"></div><h2 style="font-size:22px">Tingkat rank</h2><p style="color:var(--muted);font-size:13px;margin:6px 0 14px">Rank naik seiring total jam kamu mendengarkan musik, dan tidak pernah turun</p><div class="pf-card" style="padding:0 14px">';
+  T.slice().reverse().forEach((t,q)=>{const k=8-q,done=k<r.i,now=k===r.i,lock=k>r.i;
+    h+=`<div class="rk-row${now?' now':''}${lock?' lock':''}" style="--rc1:${t.a};--rc2:${t.b}">${rankBadge(k,44)}<div><b class="${k===8?'rk-nimm':''}" style="${rankNameStyle(k)}">${t.n}</b><small>${t.h} jam mendengarkan</small></div><span>${now?'Rank kamu · '+r.label:done?'Terlewati':(t.h-r.h<10?(t.h-r.h).toFixed(1):Math.round(t.h-r.h))+' jam lagi'}</span></div>`});
+  h+='</div></div>';ov.innerHTML=h;
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('.pf-gr'))ov.remove()};
+  document.body.appendChild(ov);
+}
+function rkLine(d){
+  const T=rankTiers();let r=null;
+  if(d&&d.rankHr!=null)r=rankOf(d.rankHr);else if(d&&d.rank!=null&&T[d.rank])r={i:+d.rank,t:T[+d.rank],label:T[+d.rank].n};
+  if(!r)return '';
+  return `<div class="rk-pf">${rankBadge(r.i,34)}<b class="${r.i===8?'rk-nimm':''}" style="${rankNameStyle(r.i)}">${r.label}</b></div>`;
+}
 function setAv(data){
   store.set('fm_avatar',data);
   if(store.get('fm_avatar','')!==data){toast('Penyimpanan penuh, foto gagal disimpan');return}
@@ -4069,6 +4147,7 @@ async function login(){
 /* ---------- foto profil pengguna lain ---------- */
 const names = new Map();   // username -> display name terbaru
 const photos = new Map();   // username -> dataURL ('' = tanpa foto)
+const ranks = new Map();    // username -> {i, l} rank terbaru
 const rpicks = new Map();   // username -> border yang dipilih
 const streaks = new Map();   // username -> streak terbaru
 const pend = new Set();
@@ -4080,7 +4159,15 @@ function paintPh(av){
   const u = av.dataset.u, sn = (me && me.user === u) ? (fmR('streak') != null ? fmR('streak') : streak()) : streaks.get(u);
   fmRing(av, sn, (me && me.user === u) ? myPick() : rpicks.get(u));
 }
+function paintRk(e){
+  const u = e.dataset.u, ic = e.classList.contains('ic'); let r;
+  if(me && me.user === u){ const o = rankOf(rankTotalH()); r = { i: o.i, l: o.label } } else r = ranks.get(u);
+  if(!r){ e.innerHTML = ''; e.dataset.sg = ''; return }
+  const sg = r.i + r.l; if(e.dataset.sg === sg) return; e.dataset.sg = sg;
+  e.innerHTML = rankBadge(r.i, ic ? 17 : 15) + '<span class="rl' + (r.i === 8 ? ' rk-nimm' : '') + '" style="' + rankNameStyle(r.i) + '">' + r.l + '</span>'; e.title = r.l;
+}
 function paintAll(){
+  document.querySelectorAll('.ch-list .rk-c, .rv-mem .rk-c').forEach(paintRk);
   document.querySelectorAll('.ch-list .ch-av, .rv-mem .ch-av').forEach(paintPh);
   document.querySelectorAll('.ch-list .nm').forEach(e => { const v = names.get(e.dataset.u); if(v) e.textContent = v });
 }
@@ -4088,7 +4175,7 @@ async function loadPhotos(){
   const need = [...new Set([...document.querySelectorAll('.ch-list .ch-av, .rv-mem .ch-av')].map(a => a.dataset.u))].filter(u => !photos.has(u) && !pend.has(u));
   need.forEach(u => pend.add(u));
   await Promise.all(need.map(async u => {
-    try{ const d = await getDoc(doc(db, 'usernames', u)); photos.set(u, d.exists() ? (d.data().photo || '') : ''); if(d.exists() && d.data().streak != null) streaks.set(u, d.data().streak); if(d.exists()) rpicks.set(u, d.data().ringTier); if(d.exists() && d.data().name) names.set(u, d.data().name) }catch(e){}
+    try{ const d = await getDoc(doc(db, 'usernames', u)); photos.set(u, d.exists() ? (d.data().photo || '') : ''); if(d.exists() && d.data().streak != null) streaks.set(u, d.data().streak); if(d.exists()) rpicks.set(u, d.data().ringTier); if(d.exists()){ const dd = d.data(), RT = rankTiers(); if(dd.rankHr != null){ const rr = rankOf(dd.rankHr); ranks.set(u, { i: rr.i, l: rr.label }) } else if(dd.rank != null && RT[dd.rank]) ranks.set(u, { i: +dd.rank, l: RT[dd.rank].n }) } if(d.exists() && d.data().name) names.set(u, d.data().name) }catch(e){}
     pend.delete(u);
   }));
   if(need.length) paintAll();
@@ -4105,7 +4192,8 @@ function myStats(){
   let sec = 0; const d = new Date();
   for(let i = 0; i < 30; i++){ sec += stats.days[dkey(d)] || 0; d.setDate(d.getDate() - 1) }
   const arr = Object.values(stats.plays).filter(x => x && x.t).sort((a, b) => b.n - a.n), sn = streak();
-  return { streak: sn, tier: TIERS.filter(t => sn >= t[1]).pop()[0], month: Math.round(sec / 60), plays: arr.reduce((a, x) => a + x.n, 0),
+  const rh = rankTotalH();
+  return { rank: rankOf(rh).i, rankHr: Math.round(rh * 10) / 10, streak: sn, tier: TIERS.filter(t => sn >= t[1]).pop()[0], month: Math.round(sec / 60), plays: arr.reduce((a, x) => a + x.n, 0),
     top: arr.slice(0, 5).map(x => ({ title: x.t.title || '', artist: x.t.artist || '', cover: x.t.cover || '' })) };
 }
 async function syncPhoto(){
@@ -4137,7 +4225,7 @@ async function openProfile(u, nm){
   const joined = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : '';
   const hasSt = d.streak != null, top = d.top || [];
   const FL = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:var(--amber2)"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>';
-  ov.querySelector('.pf').innerHTML = '<div class="pf-gr"></div><div class="pf-av"></div><h2></h2><div class="pf-u"></div>' + (joined ? '<div class="pf-j">Bergabung ' + joined + '</div>' : '<div class="pf-j"></div>') +
+  ov.querySelector('.pf').innerHTML = '<div class="pf-gr"></div><div class="pf-av"></div><h2></h2><div class="pf-u"></div>' + (joined ? '<div class="pf-j">Bergabung ' + joined + '</div>' : '<div class="pf-j"></div>') + rkLine(d) +
     (hasSt ? '<div class="pf-card"><div class="pf-r"><div><span>Streak</span><small>' + esc(d.tier || '') + '</small></div><b>' + FL + d.streak + ' <em>hari</em></b></div><div class="pf-r"><span>Sebulan terakhir</span><b>' + (d.month || 0) + ' <em>menit</em></b></div><div class="pf-r"><span>Diputar</span><b>' + (d.plays || 0) + ' <em>kali</em></b></div></div>'
       : '<div class="ch-empty" style="margin:10px 0 24px">Statistik belum dibagikan pengguna ini</div>') +
     (top.length ? '<div class="pf-h"><b>Lagu andalan</b><small>Sepanjang waktu</small></div><div class="pf-card" style="padding:0 14px">' + top.map((t, i) => '<div class="pf-t"><i>' + (i + 1) + '</i><div class="cover" style="' + (t.cover ? coverStyle(t, 150) : '') + '">' + (t.cover ? '' : esc((t.title || '?')[0])) + '</div><div><b>' + esc(t.title) + '</b><small>' + esc(t.artist) + '</small></div></div>').join('') + '</div>' : '');
@@ -4163,7 +4251,7 @@ function bubble(m){
   const b = document.createElement('div'); b.className = 'ch-b';
   if(!mine){
     const n = document.createElement('div'); n.className = 'ch-n';
-    const nm = document.createElement('span'); nm.className = 'nm'; nm.dataset.u = m.username; nm.textContent = names.get(m.username) || m.name; n.appendChild(nm); const u = document.createElement('i'); u.textContent = '@' + m.username; n.appendChild(u); b.appendChild(n);
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.dataset.u = m.username; nm.textContent = names.get(m.username) || m.name; n.appendChild(nm); const rc = document.createElement('span'); rc.className = 'rk-c'; rc.dataset.u = m.username; n.appendChild(rc); paintRk(rc); const u = document.createElement('i'); u.textContent = '@' + m.username; n.appendChild(u); b.appendChild(n);
   }
   if(m.reply){ const rq = document.createElement('div'); rq.className = 'ch-q'; const rb = document.createElement('b'); rb.textContent = m.reply.name || ''; const rs = document.createElement('span'); rs.textContent = m.reply.text || ''; rq.appendChild(rb); rq.appendChild(rs); b.appendChild(rq); }
   const x = document.createElement('div'); x.className = 'ch-t'; x.textContent = m.text; b.appendChild(x);
@@ -4420,6 +4508,7 @@ function memEl(m, isOwner){
   const av = document.createElement('div'); av.className = 'ch-av'; av.dataset.u = m.user; av.dataset.n = m.name;
   av.style.backgroundColor = colorOf(m.user || '?'); av.textContent = (m.name || '?')[0].toUpperCase();
   paintPh(av); el.appendChild(av);
+  const rc = document.createElement('span'); rc.className = 'rk-c ic'; rc.dataset.u = m.user; el.appendChild(rc); paintRk(rc);
   const nm = document.createElement('span'); nm.textContent = names.get(m.user) || m.name; el.appendChild(nm);
   if(isOwner) el.insertAdjacentHTML('beforeend', '<svg class="cr f" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>');
   return el;
