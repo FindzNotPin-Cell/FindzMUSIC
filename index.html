@@ -353,13 +353,45 @@ html.fx-noanim #aLy .n{animation:none}
 .pmi.on svg{color:var(--amber2);fill:var(--amber2)}
 
 /* ---------- Chat global & login ---------- */
+.ch-head>div{text-align:center}
+.ch-head h1{font-size:17px!important;font-weight:700}
+.ch-head small{display:none!important}
+.bb{height:54px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;width:100%;margin-bottom:12px;flex:none}
+.bb svg{width:20px;height:20px}
+.bb.lt{background:var(--text);color:#0b0c0e}
+.bb.dk{background:var(--card2);border:1px solid var(--border2)}
+.rm-lb{font-size:13px;font-weight:700;color:var(--muted);margin:10px 2px 4px;flex:none}
+.pillb{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;border:1px solid var(--border2);background:var(--card);font-weight:700;font-size:14px;margin-bottom:16px}
+.pillb svg{width:18px;height:18px}
+.pf-ov{position:fixed;inset:0;z-index:94;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:ovIn .2s ease-out}
+.pf{width:100%;max-width:560px;height:92%;overflow-y:auto;background:var(--surface);border:1px solid var(--border2);border-radius:30px 30px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 24px);animation:sheetUp .38s var(--ease);text-align:center}
+.pf-gr{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin:0 auto 18px;cursor:pointer}
+.pf-av{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#0b0c0e}
+.pf h2{margin:0;font-size:27px}
+.pf-u{color:var(--muted);font-size:15px;margin-top:3px}
+.pf-j{color:var(--muted2);font-size:13px;margin:14px 0 18px}
+.pf-card{background:var(--card);border-radius:20px;padding:4px 16px;text-align:left;margin-bottom:22px}
+.pf-r{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border)}
+.pf-r:last-child{border:0}
+.pf-r span{font-size:16px}.pf-r small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pf-r b{font-size:18px}.pf-r em{font-style:normal;color:var(--muted);font-size:15px}
+.pf-h{display:flex;justify-content:space-between;align-items:baseline;text-align:left;margin:0 4px 10px}
+.pf-h b{font-size:20px}.pf-h small{color:var(--muted);font-size:13px}
+.pf-t{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--border);text-align:left}
+.pf-t:last-child{border:0}
+.pf-t>i{width:22px;text-align:center;color:var(--muted);font-style:normal;font-size:15px;font-weight:700}
+.pf-t .cover{width:58px;height:58px;border-radius:10px;font-size:20px}
+.pf-t div{min-width:0}
+.pf-t b{display:block;font-size:16px;line-height:1.25}
+.pf-t small{color:var(--muted);font-size:13.5px}
+
 .pane{display:flex;flex-direction:column;flex:1;min-height:0}
 .pane[hidden]{display:none}
 #chTabs{margin-bottom:10px}
-.rm-it{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--border);text-align:left;flex:none}
-.rm-it .cover{width:46px;height:46px;border-radius:12px;font-size:16px}
-.rm-it b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rm-it small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-it{display:flex;align-items:center;gap:14px;width:100%;padding:8px 2px;background:none;border:0;text-align:left;flex:none}
+.rm-it .cover{width:58px;height:58px;border-radius:9px;font-size:18px}
+.rm-it b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-it small{display:block;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rm-it .tag{flex:none;font-size:10.5px;font-weight:800;color:var(--amber2);background:var(--amber-dim);padding:4px 9px;border-radius:99px}
 .rm-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .rm-top>div{flex:1;min-width:0}
@@ -517,7 +549,8 @@ body.inchat #nav{display:none}
   <h2>Riwayat putar</h2><div id="hist"></div>
 </section>
 <section class="view" id="v-me">
-  <div class="prof"><div class="av big" id="meAv"></div><div><h1 id="meName" style="margin:0"></h1><button class="lnk" id="rename">Ubah nama</button> <button class="lnk" id="avEdit">Ganti foto</button><input type="file" id="avFile" accept="image/*" hidden></div></div>
+  <div class="prof"><div class="av big" id="meAv"></div><div><h1 id="meName" style="margin:0"></h1><div id="meUser" style="color:var(--muted);font-size:14px;margin-bottom:2px"></div><button class="lnk" id="rename">Ubah nama</button> <button class="lnk" id="avEdit">Ganti foto</button><input type="file" id="avFile" accept="image/*" hidden></div></div>
+  <button class="pillb" id="goTogether"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"/></svg>Dengar Bersama</button>
   <div class="stats" id="stats"></div>
   <h2>Tujuh hari terakhir</h2><div class="week" id="week"></div>
   <h2>Pola dengar</h2><div id="pattern"></div>
@@ -547,21 +580,23 @@ body.inchat #nav{display:none}
   <div id="chBox" hidden style="display:none;flex-direction:column;flex:1;min-height:0">
     <div class="ch-head">
       <button class="ch-ib" id="chBack" aria-label="Kembali" style="color:var(--text);background:var(--card2)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div><h1>Chat</h1><small><span class="ch-dot"></span><span id="chWho"></span></small></div>
+      <div><h1>Dengar Bersama</h1><small><span class="ch-dot"></span><span id="chWho"></span></small></div>
       <button class="ch-ib" id="chRules" aria-label="Aturan chat"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 11v5M12 8h.01"/></svg></button>
     </div>
-    <div class="seg" id="chTabs"><button class="on" data-t="g">Chat Global</button><button data-t="r">Dengar Bersama</button></div>
-    <div class="pane" id="paneG">
+    <div class="seg" id="chTabs"><button class="on" data-t="r">Ruang</button><button data-t="g">Obrolan umum</button></div>
+    <div class="pane" id="paneG" hidden>
     <div class="ch-list" id="chList"><div class="ch-empty">Memuat pesan…</div></div>
     <div class="ch-send">
       <input id="chIn" maxlength="300" autocomplete="off" placeholder="Tulis pesan…">
       <button id="chSend" aria-label="Kirim"><svg class="f" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button>
     </div>
     </div>
-    <div class="pane" id="paneR" hidden>
+    <div class="pane" id="paneR">
       <div class="pane" id="rLobby">
-        <button class="btn pri" id="rNew" style="width:100%;flex:none">+ Buat Room</button>
-        <div class="ch-list" id="rRooms" style="margin-top:12px"><div class="ch-empty">Memuat room…</div></div>
+        <button class="bb lt" id="rNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Buka ruang</button>
+        <button class="bb dk" id="rJoin"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v1M14 21h1M18 21h3v-3"/></svg>Gabung dengan kode</button>
+        <div class="rm-lb">Ruang aktif</div>
+        <div class="ch-list" id="rRooms"><div class="ch-empty">Memuat ruang…</div></div>
       </div>
       <div class="pane" id="rRoom" hidden>
         <div class="rm-top"><div><b id="rName"></b><small id="rRole"></small></div><button class="lnk" id="rLeave">Keluar</button></div>
@@ -609,7 +644,6 @@ body.inchat #nav{display:none}
     <button class="on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Beranda</button>
     <button data-v="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Cari</button>
     <button data-v="lib"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V8l7-1v9"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="14.5" cy="16" r="1.5"/></svg>Pustaka</button>
-    <button data-v="chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Chat</button>
     <button data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Kamu</button>
   </nav>
 </div>
@@ -3694,7 +3728,7 @@ draw();setInterval(draw,3000);
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getDoc, setDoc, updateDoc, deleteDoc, limit, doc, runTransaction, serverTimestamp, collection, addDoc, query, orderBy, limitToLast, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, limit, doc, runTransaction, serverTimestamp, collection, addDoc, query, orderBy, limitToLast, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBDR8ICmTSHWpW6twroGV9nsVBbpTBzzz0",
@@ -3734,8 +3768,9 @@ function show(){
   const on = !!me;
   q('#lgBox').hidden = on; q('#lgBox').style.display = on ? 'none' : '';
   const b = q('#chBox'); b.hidden = !on; b.style.display = on ? 'flex' : 'none';
-  q('#chOut').hidden = !on; q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
-  if(on){ photos.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else stop();
+  q('#chOut').hidden = !on; q('#meUser').textContent = me ? '@' + me.user : '';
+  if(on && curV === 'chat' && !room && !q('#paneR').hidden) startLobby(); q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
+  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else stop();
 }
 function stop(){ if(unsub){ unsub(); unsub = null } }
 
@@ -3748,12 +3783,14 @@ async function login(){
   try{
     const usr = (await authReady) || await signInAnonymously(auth);
     const uid = (usr.user || usr).uid, ref = doc(db, 'usernames', user);
+    let finalName = name;
     await runTransaction(db, async tx => {
       const d = await tx.get(ref);
       if(d.exists() && d.data().uid !== uid) throw new Error('taken');
-      tx.set(ref, { uid, name, updatedAt: serverTimestamp() });
+      if(d.exists()){ finalName = d.data().name || name; tx.update(ref, { updatedAt: serverTimestamp() }); }
+      else tx.set(ref, { uid, name, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
     });
-    me = { user, name, uid };
+    me = { user, name: finalName, uid };
     localStorage.setItem(KEY, JSON.stringify(me));
     syncName(); show(); say('Selamat datang, ' + name);
   }catch(e){
@@ -3765,19 +3802,24 @@ async function login(){
 }
 
 /* ---------- foto profil pengguna lain ---------- */
+const names = new Map();   // username -> display name terbaru
 const photos = new Map();   // username -> dataURL ('' = tanpa foto)
 const pend = new Set();
 function paintPh(av){
+  const nn = names.get(av.dataset.u); if(nn){ av.dataset.n = nn; if(!av.classList.contains('ph')) av.textContent = nn[0].toUpperCase() }
   const p = photos.get(av.dataset.u);
   if(p){ av.style.backgroundImage = 'url("' + p + '")'; av.classList.add('ph') }
   else { av.style.backgroundImage = ''; av.classList.remove('ph') }
 }
-function paintAll(){ document.querySelectorAll('.ch-list .ch-av').forEach(paintPh) }
+function paintAll(){
+  document.querySelectorAll('.ch-list .ch-av').forEach(paintPh);
+  document.querySelectorAll('.ch-list .nm').forEach(e => { const v = names.get(e.dataset.u); if(v) e.textContent = v });
+}
 async function loadPhotos(){
   const need = [...new Set([...document.querySelectorAll('.ch-list .ch-av')].map(a => a.dataset.u))].filter(u => !photos.has(u) && !pend.has(u));
   need.forEach(u => pend.add(u));
   await Promise.all(need.map(async u => {
-    try{ const d = await getDoc(doc(db, 'usernames', u)); photos.set(u, d.exists() ? (d.data().photo || '') : '') }catch(e){}
+    try{ const d = await getDoc(doc(db, 'usernames', u)); photos.set(u, d.exists() ? (d.data().photo || '') : ''); if(d.exists() && d.data().name) names.set(u, d.data().name) }catch(e){}
     pend.delete(u);
   }));
   if(need.length) paintAll();
@@ -3789,22 +3831,44 @@ function shrink(src, n){
     im.onerror = () => res(''); im.src = src;
   });
 }
+const TIERS = [['Belum menyala', 0], ['Intro', 1], ['Ketukan', 7], ['Irama', 14], ['Reff Membara', 30], ['Nada Neon', 61], ['Bass Biru', 91], ['Gema Kosmik', 183], ['Piringan Emas', 365], ['Legenda Findz', 730]];
+function myStats(){
+  let sec = 0; const d = new Date();
+  for(let i = 0; i < 30; i++){ sec += stats.days[dkey(d)] || 0; d.setDate(d.getDate() - 1) }
+  const arr = Object.values(stats.plays).filter(x => x && x.t).sort((a, b) => b.n - a.n), sn = streak();
+  return { streak: sn, tier: TIERS.filter(t => sn >= t[1]).pop()[0], month: Math.round(sec / 60), plays: arr.reduce((a, x) => a + x.n, 0),
+    top: arr.slice(0, 5).map(x => ({ title: x.t.title || '', artist: x.t.artist || '', cover: x.t.cover || '' })) };
+}
 async function syncPhoto(){
   if(!me) return;
   let a = ''; try{ a = JSON.parse(localStorage.getItem('fm_avatar')) || '' }catch(e){}
-  const photo = a ? await shrink(a, 96) : '';
-  try{ await authReady; await setDoc(doc(db, 'usernames', me.user), { photo, name: me.name }, { merge: true }); photos.set(me.user, photo); paintAll() }catch(e){ console.warn('[foto]', e) }
+  const photo = a ? await shrink(a, 96) : '', photoL = a ? await shrink(a, 220) : '';
+  try{ await authReady; await setDoc(doc(db, 'usernames', me.user), { photo, photoL, name: me.name, ...myStats() }, { merge: true }); photos.set(me.user, photo); names.set(me.user, me.name); paintAll() }catch(e){ console.warn('[foto]', e) }
 }
 const osa = window.setAv;
 if(osa) window.setAv = function(d){ osa(d); syncPhoto() };
-document.addEventListener('click', e => {
-  const a = e.target.closest('.ch-av.ph'); if(!a) return;
-  const ov = document.createElement('div'); ov.className = 'ch-pv';
-  ov.innerHTML = '<i></i><b></b><span></span>';
-  ov.querySelector('i').style.backgroundImage = 'url("' + photos.get(a.dataset.u) + '")';
-  ov.querySelector('b').textContent = a.dataset.n; ov.querySelector('span').textContent = '@' + a.dataset.u;
-  ov.onclick = () => ov.remove(); document.body.appendChild(ov);
-});
+document.addEventListener('click', e => { const a = e.target.closest('.ch-av'); if(a) openProfile(a.dataset.u, a.dataset.n) });
+async function openProfile(u, nm){
+  const own = me && me.user === u; let d = {};
+  const ov = document.createElement('div'); ov.className = 'pf-ov';
+  ov.innerHTML = '<div class="pf"><div class="pf-gr"></div><div class="ch-empty" style="margin:60px 0">Memuat profil…</div></div>';
+  ov.onclick = e => { if(e.target === ov || e.target.closest('.pf-gr')) ov.remove() };
+  document.body.appendChild(ov);
+  try{ const sn = await getDoc(doc(db, 'usernames', u)); if(sn.exists()) d = sn.data() }catch(e){}
+  if(own){ Object.assign(d, myStats()); try{ const av = JSON.parse(localStorage.getItem('fm_avatar')); if(av) d.photoL = av }catch(e){} }
+  const name = d.name || nm || u, img = d.photoL || d.photo || '';
+  const joined = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : '';
+  const hasSt = d.streak != null, top = d.top || [];
+  const FL = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-4px;margin-right:6px;color:var(--amber2)"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>';
+  ov.querySelector('.pf').innerHTML = '<div class="pf-gr"></div><div class="pf-av"></div><h2></h2><div class="pf-u"></div>' + (joined ? '<div class="pf-j">Bergabung ' + joined + '</div>' : '<div class="pf-j"></div>') +
+    (hasSt ? '<div class="pf-card"><div class="pf-r"><div><span>Streak</span><small>' + esc(d.tier || '') + '</small></div><b>' + FL + d.streak + ' <em>hari</em></b></div><div class="pf-r"><span>Sebulan terakhir</span><b>' + (d.month || 0) + ' <em>menit</em></b></div><div class="pf-r"><span>Diputar</span><b>' + (d.plays || 0) + ' <em>kali</em></b></div></div>'
+      : '<div class="ch-empty" style="margin:10px 0 24px">Statistik belum dibagikan pengguna ini</div>') +
+    (top.length ? '<div class="pf-h"><b>Lagu andalan</b><small>Sepanjang waktu</small></div><div class="pf-card" style="padding:0 14px">' + top.map((t, i) => '<div class="pf-t"><i>' + (i + 1) + '</i><div class="cover" style="' + (t.cover ? coverStyle(t, 150) : '') + '">' + (t.cover ? '' : esc((t.title || '?')[0])) + '</div><div><b>' + esc(t.title) + '</b><small>' + esc(t.artist) + '</small></div></div>').join('') + '</div>' : '');
+  const av = ov.querySelector('.pf-av');
+  if(img) av.style.backgroundImage = 'url("' + img + '")'; else { av.style.background = colorOf(u); av.textContent = name[0].toUpperCase() }
+  ov.querySelector('h2').textContent = name; ov.querySelector('.pf-u').textContent = '@' + u;
+}
+setInterval(() => { if(me) syncPhoto() }, 300000);
 function bubble(m){
   const mine = m.username === me.user, el = document.createElement('div');
   el.className = 'ch-m' + (mine ? ' me' : '');
@@ -3816,7 +3880,7 @@ function bubble(m){
   const b = document.createElement('div'); b.className = 'ch-b';
   if(!mine){
     const n = document.createElement('div'); n.className = 'ch-n';
-    n.textContent = m.name; const u = document.createElement('i'); u.textContent = '@' + m.username; n.appendChild(u); b.appendChild(n);
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.dataset.u = m.username; nm.textContent = names.get(m.username) || m.name; n.appendChild(nm); const u = document.createElement('i'); u.textContent = '@' + m.username; n.appendChild(u); b.appendChild(n);
   }
   const x = document.createElement('div'); x.className = 'ch-t'; x.textContent = m.text; b.appendChild(x);
   const tm = document.createElement('div'); tm.className = 'ch-tm'; tm.textContent = hm; b.appendChild(tm);
@@ -3868,7 +3932,25 @@ q('#chOut').onclick = () => { if(confirm('Keluar dari akun chat?')){ localStorag
 /* jarak kolom pesan mengikuti tinggi dock (mini player + menu) */
 const dk = document.querySelector('.dock'), fit = () => { const a = q('#app').getBoundingClientRect(); q('#v-chat').style.setProperty('--dk', Math.round(a.bottom - dk.getBoundingClientRect().top + 8) + 'px') };
 new ResizeObserver(fit).observe(dk); addEventListener('resize', fit); fit();
-q('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if(b && b.dataset.v === 'chat') show(); });
+q('#goTogether').onclick = () => go('chat');
+
+/* ---------- ganti nama tampilan: tersinkron ke semua orang, dibatasi 7 hari ---------- */
+const NK = 'fm_namets', WEEK = 7 * 864e5;
+q('#rename').onclick = async () => {
+  let lastAt = +localStorage.getItem(NK) || 0;
+  if(me){ try{ const sn = await getDoc(doc(db, 'usernames', me.user)); const t = sn.exists() && sn.data().nameAt; if(t && t.toMillis) lastAt = Math.max(lastAt, t.toMillis()) }catch(e){} }
+  const left = lastAt + WEEK - Date.now();
+  if(left > 0) return say('Nama bisa diganti lagi dalam ' + Math.ceil(left / 864e5) + ' hari');
+  ask('Ubah nama tampilan', 'Nama baru (maks 20 karakter)', async v => {
+    const n = v.trim().slice(0, 20); if(!n || n === uname) return;
+    uname = n; store.set('fm_name', n); localStorage.setItem(NK, Date.now()); renderHome(); renderMe();
+    if(me){
+      me.name = n; try{ localStorage.setItem(KEY, JSON.stringify(me)) }catch(e){}
+      try{ await authReady; await setDoc(doc(db, 'usernames', me.user), { name: n, nameAt: serverTimestamp() }, { merge: true }); names.set(me.user, n); paintAll() }catch(e){ console.warn('[nama]', e) }
+    }
+    say('Nama diganti. Bisa diganti lagi 7 hari lagi');
+  }, 'Simpan');
+};
 
 /* ================= DENGAR BERSAMA (room) ================= */
 let room = null, rUn = [], rTimer = null, lobUn = null;
@@ -3910,44 +3992,51 @@ function startLobby(){
       if(r.closed || Date.now() - hb > 180000) return;
       n++;
       const mine = r.ownerUid === me.uid, b = document.createElement('button'); b.className = 'rm-it';
-      b.innerHTML = '<div class="cover"></div><div style="flex:1;min-width:0"><b></b><small class="o"></small><small class="n"></small></div><span class="tag"></span>';
+      b.innerHTML = '<div class="cover"></div><div style="flex:1;min-width:0"><b></b><small class="o"></small></div>';
       covSet(b.querySelector('.cover'), r.track);
       b.querySelector('b').textContent = r.name;
-      b.querySelector('.o').textContent = 'Owner: ' + r.ownerName;
-      b.querySelector('.n').textContent = r.track ? (r.playing ? 'Memutar: ' : 'Dijeda: ') + r.track.title : 'Belum memutar lagu';
-      b.querySelector('.tag').textContent = mine ? 'MILIKMU' : 'GABUNG';
-      b.onclick = () => enterRoom(d.id, mine ? 'owner' : 'guest', r.name);
+      b.querySelector('.o').textContent = '@' + (r.ownerUser || '?') + ' · ' + (r.listeners || 0) + ' pendengar';
+      b.onclick = () => enterRoom(d.id, mine ? 'owner' : 'guest', r.name, r.code);
       L.appendChild(b);
     });
-    if(!n) L.innerHTML = '<div class="ch-empty">Belum ada room aktif.<br>Buat room dan ajak teman dengar bareng</div>';
-  }, e => { console.error(e); L.innerHTML = '<div class="ch-empty">Gagal memuat room.<br>Cek aturan Firestore.</div>' });
+    if(!n) L.innerHTML = '<div class="ch-empty">Belum ada ruang aktif.<br>Buka ruang dan ajak teman dengar bareng</div>';
+  }, e => { console.error(e); L.innerHTML = '<div class="ch-empty">Gagal memuat ruang.<br>Cek aturan Firestore.</div>' });
 }
 function stopLobby(){ if(lobUn){ lobUn(); lobUn = null } }
 
 /* --- masuk / keluar room --- */
-function enterRoom(id, role, name){
+function enterRoom(id, role, name, code){
   leaveRoom(true);
-  room = { id, role, name, prev: null, last: null };
+  room = { id, role, name, code, prev: null, last: null, mem: [] };
   q('#rLobby').hidden = true; q('#rRoom').hidden = false; stopLobby();
   q('#rName').textContent = name;
-  q('#rRole').textContent = role === 'owner' ? 'Kamu owner · lagu yang kamu putar disiarkan ke semua' : 'Pendengar · hanya owner yang bisa ganti lagu';
+  rInfo({});
   q('#rLeave').textContent = role === 'owner' ? 'Tutup' : 'Keluar';
   q('#rReqBtn').hidden = role === 'owner';
   q('#rList').dataset.init = ''; q('#rList').innerHTML = ''; q('#rQList').innerHTML = '';
   rUn.push(onSnapshot(doc(db, 'rooms', id), s => {
     if(!room || room.id !== id) return;
-    if(!s.exists()){ say('Room sudah tidak ada'); leaveRoom(); return }
+    if(!s.exists()){ say('Ruang sudah tidak ada'); leaveRoom(); return }
     const d = s.data();
-    if(d.closed && role === 'guest'){ say('Room ditutup oleh owner'); leaveRoom(); return }
+    if(d.closed && role === 'guest'){ say('Ruang ditutup oleh owner'); leaveRoom(); return }
+    if(d.code) room.code = d.code; rInfo(d);
     if(role === 'guest') applyRoom(d);
   }));
   rUn.push(onSnapshot(query(collection(db, 'rooms', id, 'chat'), orderBy('createdAt', 'asc'), limitToLast(80)),
     snap => paintChat(q('#rList'), snap, 'Belum ada obrolan di room ini')));
   rUn.push(onSnapshot(query(collection(db, 'rooms', id, 'requests'), orderBy('createdAt', 'asc')), snap => paintReq(snap)));
-  if(role === 'owner'){ rTimer = setInterval(ownerTick, 2000); ownerTick(true); paintNP(cur(), playing) }
+  if(role === 'owner'){
+    rUn.push(onSnapshot(collection(db, 'rooms', id, 'members'), snap => { room.mem = snap.docs.map(x => x.data()); recount() }));
+    rTimer = setInterval(ownerTick, 2000); ownerTick(true); paintNP(cur(), playing);
+  }else{
+    room.memRef = doc(db, 'rooms', id, 'members', me.uid);
+    const beat = () => setDoc(room.memRef, { user: me.user, name: me.name, at: serverTimestamp() }).catch(() => {});
+    beat(); room.beat = setInterval(beat, 30000);
+  }
 }
 function leaveRoom(quiet){
   rUn.forEach(u => u()); rUn = []; clearInterval(rTimer); rTimer = null;
+  if(room && room.beat){ clearInterval(room.beat); deleteDoc(room.memRef).catch(() => {}) }
   if(room && room.role === 'guest' && playing) pause();
   room = null;
   q('#rRoom').hidden = true; q('#rLobby').hidden = false;
@@ -3955,8 +4044,18 @@ function leaveRoom(quiet){
 }
 
 /* --- owner: siarkan lagu & posisi (hanya saat ada perubahan, plus detak tiap 30 dtk) --- */
+function rInfo(d){
+  if(!room) return;
+  q('#rRole').textContent = (room.code ? 'Kode ' + room.code + ' · ' : '') + (d.listeners || 0) + ' pendengar' + (room.role === 'owner' ? ' · kamu owner' : '');
+}
+function recount(){
+  if(!room || room.role !== 'owner') return;
+  const n = (room.mem || []).filter(m => !m.at || !m.at.toMillis || Date.now() - m.at.toMillis() < 90000).length;
+  if(room.lastN !== n){ room.lastN = n; updateDoc(doc(db, 'rooms', room.id), { listeners: n }).catch(() => {}) }
+}
 function ownerTick(force){
   if(!room || room.role !== 'owner') return;
+  recount();
   const t = cur(), tr = t ? clean(mini(t)) : null, p = curPos(), now = Date.now(), l = room.last;
   paintNP(t, playing);
   const exp = l ? l.pos + (l.playing ? (now - l.at) / 1000 : 0) : 0;
@@ -4070,17 +4169,27 @@ q('#rTabs').onclick = e => {
   q('#rTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   q('#rChat').hidden = b.dataset.r !== 'c'; q('#rReq').hidden = b.dataset.r !== 'q';
 };
-q('#rNew').onclick = () => ask('Buat room', 'Nama room, mis. Santai Malam', async name => {
+q('#rNew').onclick = () => ask('Buka ruang', 'Nama ruang, mis. Santai Malam', async name => {
   name = name.slice(0, 30);
   try{
-    const ref = await addDoc(collection(db, 'rooms'), { name, ownerUid: me.uid, ownerUser: me.user, ownerName: me.name, closed: false, track: null, playing: false, pos: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), hb: serverTimestamp() });
-    enterRoom(ref.id, 'owner', name); say('Room dibuat');
-  }catch(e){ console.error(e); say('Gagal membuat room. Cek aturan Firestore.') }
-});
+    const ref = await addDoc(collection(db, 'rooms'), { name, ownerUid: me.uid, ownerUser: me.user, ownerName: me.name, closed: false, code: newCode(), listeners: 0, track: null, playing: false, pos: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), hb: serverTimestamp() });
+    const cd = (await getDoc(ref)).data().code;
+    enterRoom(ref.id, 'owner', name, cd); say('Ruang dibuka');
+  }catch(e){ console.error(e); say('Gagal membuka ruang. Cek aturan Firestore.') }
+}, 'Buka');
+q('#rJoin').onclick = () => ask('Gabung dengan kode', 'Masukkan kode ruang', async v => {
+  const c = (v.toUpperCase().match(/[A-Z0-9]{6}/) || [])[0]; if(!c) return say('Kode tidak valid');
+  try{
+    const sn = await getDocs(query(collection(db, 'rooms'), where('code', '==', c), limit(1)));
+    if(sn.empty) return say('Ruang tidak ditemukan');
+    const d = sn.docs[0], x = d.data(); if(x.closed) return say('Ruang sudah ditutup');
+    enterRoom(d.id, x.ownerUid === me.uid ? 'owner' : 'guest', x.name, x.code);
+  }catch(e){ console.error(e); say('Gagal bergabung') }
+}, 'Gabung');
 q('#rLeave').onclick = async () => {
   if(!room) return;
   if(room.role === 'owner'){
-    if(!confirm('Tutup room? Semua pendengar akan keluar.')) return;
+    if(!confirm('Tutup ruang? Semua pendengar akan keluar.')) return;
     try{ await updateDoc(doc(db, 'rooms', room.id), { closed: true }) }catch(e){}
   }
   leaveRoom();
@@ -4175,9 +4284,10 @@ window.go = function(v){
   if(v === 'chat' && curV !== 'chat') prevV = curV || 'home';
   og(v);
   document.body.classList.toggle('inchat', v === 'chat');
+  if(v === 'chat') show(); else stopLobby();
 };
 q('#chBack').onclick = q('#lgBack').onclick = () => go(prevV === 'chat' ? 'home' : prevV);
-show(); stop();
+show(); stop(); stopLobby();
 </script>
 </body>
 </html>
