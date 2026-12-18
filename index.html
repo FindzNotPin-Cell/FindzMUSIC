@@ -460,65 +460,84 @@ body.inchat #nav{display:none}
 .lg input:focus{border-color:var(--amber)}
 .lg .err{color:#f87171;font-size:12.5px;min-height:18px;margin:-4px 0 8px}
 
-/* ---------- Room Dengar Bersama (tampilan baru) ---------- */
-#chBox.inroom>.ch-head{display:none}
-.rv-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative;flex:none}
+/* ---------- Room Dengar Bersama (tampilan baru, ukuran ringkas seperti contoh) ---------- */
+#chBox.inroom>.ch-head,#chBox.inroom>#chTabs{display:none}
+#rRoom{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#rRoom::-webkit-scrollbar{display:none}
+.rv-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:relative;flex:none}
 .rv-tt{flex:1;min-width:0;text-align:center}
-.rv-tt h1{margin:0;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-tt small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-ib{width:46px;height:46px;border-radius:50%;background:var(--card2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex:none}
-.rv-ib svg{width:22px;height:22px}
-.rv-menu{position:absolute;right:0;top:54px;z-index:6;min-width:220px;background:var(--card2);border:1px solid var(--border2);border-radius:22px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:vin .18s var(--ease)}
+.rv-tt h1{margin:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-tt small{display:block;color:var(--muted);font-size:10.5px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-ib{width:42px;height:42px;border-radius:50%;background:var(--card2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex:none}
+.rv-ib svg{width:20px;height:20px}
+.rv-menu{position:absolute;right:0;top:48px;z-index:6;min-width:200px;background:var(--card2);border:1px solid var(--border2);border-radius:20px;padding:5px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:vin .18s var(--ease)}
 .rv-menu[hidden]{display:none}
-.rv-menu button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:16px;color:#f87171;font-size:16px;font-weight:600}
-.rv-menu svg{width:22px;height:22px}
-.rv-np{display:flex;gap:14px;align-items:flex-start;flex:none;margin-bottom:14px}
-.rv-np .cover{width:96px;height:96px;border-radius:18px;font-size:30px}
+.rv-menu button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-radius:15px;color:#f87171;font-size:15px;font-weight:600}
+.rv-menu svg{width:20px;height:20px}
+.rv-np{display:flex;gap:12px;align-items:flex-start;flex:none;margin-bottom:12px}
+.rv-np .cover{width:68px;height:68px;border-radius:13px;font-size:22px}
 .rv-in{flex:1;min-width:0}
-.rv-in h2{margin:0;font-size:19px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-ar{color:var(--muted);font-size:17px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-by{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--muted);font-size:13.5px}
+.rv-in h2{margin:0;font-size:16px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-ar{color:var(--muted);font-size:14px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-by{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--muted);font-size:12.5px}
 .rv-by span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-bd{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);flex:none}
-.rv-bar{height:4px;border-radius:9px;background:rgba(255,255,255,.2);margin:10px 0 6px;overflow:hidden}
+.rv-bd{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);flex:none}
+.rv-bar{height:3px;border-radius:9px;background:rgba(255,255,255,.2);margin:7px 0 4px;overflow:hidden}
 .rv-bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .5s linear}
-.rv-tm{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;font-weight:600}
-.rv-st{display:block;color:var(--amber2);font-size:11.5px;font-weight:700;margin-top:4px}
-.rv-mem{display:flex;gap:14px;overflow-x:auto;flex:none;padding:2px 0 14px;scrollbar-width:none}
+.rv-tm{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:600}
+.rv-st{display:none}
+.rv-mem{display:flex;gap:4px;overflow-x:auto;flex:none;padding:6px 0 8px;scrollbar-width:none}
 .rv-mem::-webkit-scrollbar{display:none}
-.rv-m{flex:none;width:62px;text-align:center;position:relative;background:none;border:0;padding:0}
-.rv-m .ch-av{width:58px;height:58px;margin:0 auto 6px;font-size:20px;cursor:pointer}
-.rv-m span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-m .cr{position:absolute;top:-8px;right:-2px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-.rv-more i{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:var(--card2);font-style:normal;font-weight:800;font-size:16px}
-.rv-act{display:flex;justify-content:space-around;flex:none;padding:6px 0 14px}
-.rv-a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:84px}
+.rv-m{flex:none;width:52px;text-align:center;position:relative;background:none;border:0;padding:0}
+#rRoom .rv-m .ch-av{width:42px;height:42px;margin:0 auto 4px;font-size:15px;cursor:pointer}
+.rv-m span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-m .cr{position:absolute;top:-7px;right:1px;width:16px;height:16px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.rv-more i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:0 auto 4px;border-radius:50%;background:var(--card2);font-style:normal;font-weight:800;font-size:14px}
+.rv-act{display:flex;justify-content:space-around;flex:none;padding:2px 0 10px}
+.rv-a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;min-width:76px}
 .rv-a[hidden]{display:none}
-.rv-a i{width:68px;height:68px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center}
-.rv-a i svg{width:26px;height:26px}
+.rv-a i{width:48px;height:48px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center}
+.rv-a i svg{width:21px;height:21px}
 .rv-a em{font-style:normal;color:var(--amber2)}
-.rv-pin{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-left:3px solid #fff;margin:0 -2px 4px;flex:none}
+.rv-pin{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-left:3px solid #fff;margin:0 -2px 2px;flex:none}
 .rv-pin[hidden]{display:none}
-.rv-pin svg{width:16px;height:16px;color:var(--muted);flex:none}
+.rv-pin svg{width:14px;height:14px;color:var(--muted);flex:none}
 .rv-pin div{min-width:0}
-.rv-pin b{display:block;font-size:13px;font-weight:600;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-pin span{display:block;font-size:14px;line-height:1.3;word-break:break-word}
-.rv-ch{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 2px;border-top:1px solid var(--border);font-weight:700;font-size:17px;flex:none;text-align:left}
-.rv-ch svg{width:22px;height:22px;color:var(--muted);transition:transform .25s var(--ease)}
+.rv-pin b{display:block;font-size:11.5px;font-weight:600;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-pin span{display:block;font-size:13px;line-height:1.3;word-break:break-word}
+.rv-ch{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 2px;border-top:1px solid var(--border);font-weight:700;font-size:15px;flex:none;text-align:left}
+.rv-ch svg{width:20px;height:20px;color:var(--muted);transition:transform .25s var(--ease)}
 .rv-ch svg.c{transform:rotate(-180deg)}
-.rv-rp{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:6px;background:var(--card);border-left:3px solid var(--amber);border-radius:12px;flex:none}
+#rChat{min-height:min(230px,36vh)}
+#rRoom .ch-list{gap:8px;padding:4px 2px 8px}
+#rRoom .ch-m{max-width:92%;gap:7px;cursor:pointer}
+#rRoom .ch-m>.ch-av{width:28px;height:28px;font-size:11px}
+#rRoom .ch-b{padding:6px 10px}
+#rRoom .ch-t{font-size:13.5px}
+.rv-rp{display:flex;align-items:center;gap:10px;padding:7px 12px;margin-bottom:6px;background:var(--card);border-left:3px solid var(--amber);border-radius:12px;flex:none}
 .rv-rp[hidden]{display:none}
 .rv-rp div{flex:1;min-width:0}
-.rv-rp b{display:block;font-size:12.5px;color:var(--amber2)}
-.rv-rp span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rv-rp button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.rv-rp button svg{width:18px;height:18px}
+.rv-rp b{display:block;font-size:12px;color:var(--amber2)}
+.rv-rp span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-rp button{width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.rv-rp button svg{width:17px;height:17px}
 .ch-q{border-left:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.22);border-radius:8px;padding:4px 8px;margin-bottom:5px;max-width:100%}
 .ch-q b{display:block;font-size:12px;font-weight:800}
 .ch-q span{display:block;font-size:12.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .me .ch-q{border-left-color:rgba(0,0,0,.5);background:rgba(0,0,0,.12)}
-#rRoom .ch-m{cursor:pointer}
-#rRoom.typing .rv-mem,#rRoom.typing .rv-act{display:none}
+/* saat mengetik: bagian atas dilipat, mini player disembunyikan, kolom ketik naik di atas keyboard */
+#rRoom.typing .rv-np,#rRoom.typing .rv-mem,#rRoom.typing .rv-act{display:none}
+/* menu tahan lama pada pesan room */
+#rRoom .ch-m{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cm-ov{position:fixed;inset:0;z-index:96;background:rgba(6,7,9,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:ovIn .18s ease-out}
+.cm-pv{position:absolute;max-width:min(86vw,340px);padding:10px 16px;border-radius:22px;background:var(--card2);border:1px solid var(--border);font-size:15px;line-height:1.35;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;animation:vin .2s var(--ease)}
+.cm-pv.me{background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0c0e;border:0}
+.cm-mn{position:absolute;min-width:232px;max-width:86vw;background:var(--card2);border:1px solid var(--border2);border-radius:26px;padding:6px 0;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:vin .22s var(--ease)}
+.cm-mn button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px 24px;font-size:16px;font-weight:500;text-align:left}
+.cm-mn button svg{width:20px;height:20px;flex:none}
+.cm-mn button.rd{color:#f87171}
+body.typing .dock{display:none}
+body.typing #v-chat.on{padding-bottom:calc(var(--kbh,0px) + 10px)}
 </style>
 </head>
 <body>
@@ -643,6 +662,7 @@ body.inchat #nav{display:none}
       <div><h1>Dengar Bersama</h1><small><span class="ch-dot"></span><span id="chWho"></span></small></div>
       <button class="ch-ib" id="chRules" aria-label="Aturan chat"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 11v5M12 8h.01"/></svg></button>
     </div>
+    <div class="seg" id="chTabs"><button class="on" data-t="r">Ruang</button><button data-t="g">Obrolan umum</button></div>
     <div class="pane" id="paneG" hidden>
     <div class="ch-list" id="chList"><div class="ch-empty">Memuat pesan…</div></div>
     <div class="ch-send">
@@ -3857,7 +3877,7 @@ function show(){
   const b = q('#chBox'); b.hidden = !on; b.style.display = on ? 'flex' : 'none';
   q('#chOut').hidden = !on; q('#meUser').textContent = me ? '@' + me.user : '';
   if(on && curV === 'chat' && (!room || room.bg) && !q('#paneR').hidden) startLobby(); q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
-  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; } else stop();
+  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else stop();
 }
 function stop(){ if(unsub){ unsub(); unsub = null } }
 
@@ -3954,11 +3974,17 @@ async function openProfile(u, nm){
   const av = ov.querySelector('.pf-av');
   if(img) av.style.backgroundImage = 'url("' + img + '")'; else { av.style.background = colorOf(u); av.textContent = name[0].toUpperCase() }
   ov.querySelector('h2').textContent = name; ov.querySelector('.pf-u').textContent = '@' + u;
+  if(!own){
+    const bb = document.createElement('button'); bb.className = 'btn'; bb.style.cssText = 'width:100%;margin-top:6px;justify-content:center;color:#f87171';
+    const sync = () => { bb.textContent = blkGet().includes(u) ? 'Buka blokir @' + u : 'Blokir @' + u }; sync();
+    bb.onclick = () => { const on = blkToggle(u); say(on ? '@' + u + ' diblokir' : 'Blokir @' + u + ' dibuka'); sync() };
+    ov.querySelector('.pf').appendChild(bb);
+  }
 }
 setInterval(() => { if(me) syncPhoto() }, 300000);
 function bubble(m){
   const mine = m.username === me.user, el = document.createElement('div');
-  el.className = 'ch-m' + (mine ? ' me' : ''); el.dataset.mu = m.username || ''; el.dataset.mn = m.name || ''; el.dataset.mt = (m.text || '').slice(0, 100);
+  el.className = 'ch-m' + (mine ? ' me' : ''); el.dataset.mu = m.username || ''; el.dataset.mn = m.name || ''; el.dataset.mt = (m.text || '').slice(0, 100); el.dataset.mf = (m.text || '').slice(0, 300);
   const t = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate() : new Date();
   const hm = t.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
   const av = document.createElement('div'); av.className = 'ch-av'; av.dataset.u = m.username; av.dataset.n = m.name;
@@ -4135,7 +4161,7 @@ function enterRoom(id, role, name, code){
   q('#rLobby').hidden = true; q('#rRoom').hidden = false; q('#chBox').classList.add('inroom'); stopLobby();
   q('#rName').textContent = name;
   rInfo({});
-  q('#rReqBtn').hidden = role === 'owner';
+  q('#rReqBtn').hidden = false;
   q('#rList').dataset.init = ''; q('#rList').innerHTML = ''; q('#rQList').innerHTML = ''; q('#rMem').innerHTML = '';
   q('#rChat').hidden = false; q('#rChev').classList.remove('c'); q('#rMenu').hidden = true; q('#rQSheet').classList.remove('on');
   setReply(null); paintPin(null); paintProg(0, 0); paintNP(null, false);
@@ -4315,23 +4341,57 @@ function paintReq(snap){
 function openRequest(){
   const ov = document.createElement('div');
   ov.style.cssText = 'position:fixed;inset:0;z-index:93;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px';
-  ov.innerHTML = '<div class="plbox" style="width:100%;max-width:420px"><b style="font-size:16px">Request lagu</b><div style="display:flex;gap:8px;margin-top:10px"><input style="flex:1;min-width:0;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border2);outline:0" placeholder="Cari judul atau artis"><button class="btn pri" data-s>Cari</button></div><div id="rqRes" style="margin-top:10px;max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div><button class="btn" data-x style="width:100%;margin-top:12px;justify-content:center">Tutup</button></div>';
-  const inp = ov.querySelector('input'), box = ov.querySelector('#rqRes'); let res = [];
-  const go = async () => {
-    const v = inp.value.trim(); if(!v) return; box.innerHTML = '<div class="ch-empty">Mencari…</div>';
-    try{ res = ((await MusicAPI.search(v)) || []).slice(0, 12) }catch(e){ res = [] }
-    box.innerHTML = res.length ? '' : '<div class="ch-empty">Tidak ada hasil</div>';
-    res.forEach((t, i) => {
+  ov.innerHTML = '<div class="plbox" style="width:100%;max-width:420px"><b style="font-size:16px">Minta lagu</b><div class="seg" style="margin:10px 0"><button class="on" data-m="s">Cari</button><button data-m="p">Playlist</button></div><div data-sr style="display:flex;gap:8px"><input style="flex:1;min-width:0;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border2);outline:0" placeholder="Cari judul atau artis"><button class="btn pri" data-s style="width:auto">Cari</button></div><div id="rqRes" style="margin-top:10px;max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div><button class="btn" data-x style="width:100%;margin-top:12px;justify-content:center">Tutup</button></div>';
+  const inp = ov.querySelector('input'), box = ov.querySelector('#rqRes'), sr = ov.querySelector('[data-sr]'); let res = [], mode = 's';
+  const draw = (list, emptyTxt) => {
+    res = list; box.innerHTML = list.length ? '' : '<div class="ch-empty">' + (emptyTxt || 'Tidak ada hasil') + '</div>';
+    list.forEach((t, i) => {
       const row = document.createElement('div'); row.className = 'rq'; row.innerHTML = '<div class="cover"></div><div><b></b><small></small></div><button data-i="' + i + '">Request</button>';
       covSet(row.querySelector('.cover'), t); row.querySelector('b').textContent = t.title; row.querySelector('small').textContent = t.artist; box.appendChild(row);
     });
   };
+  const go = async () => {
+    const v = inp.value.trim(); if(!v) return; box.innerHTML = '<div class="ch-empty">Mencari…</div>';
+    let list = []; try{ list = ((await MusicAPI.search(v)) || []).slice(0, 12) }catch(e){}
+    draw(list);
+  };
+  /* playlist milik pengguna: buatan sendiri, hasil impor, maupun dari kode bagikan, ditambah lagu disukai */
+  const sets = () => {
+    const out = playlists.filter(p => p.tracks.length).map(p => ({ name: p.name, tracks: p.tracks }));
+    const lk = (likes || []).map(id => likedData && likedData[id]).filter(t => t && t.id != null && t.title);
+    if(lk.length) out.unshift({ name: 'Lagu disukai', tracks: lk });
+    return out;
+  };
+  const showPls = () => {
+    res = []; const L = sets();
+    box.innerHTML = L.length ? '' : '<div class="ch-empty">Belum ada playlist berisi lagu.<br>Buat atau impor playlist di Pustaka</div>';
+    L.forEach((p, i) => {
+      const b = document.createElement('button'); b.className = 'rm-it'; b.dataset.pl = i;
+      b.innerHTML = '<div class="cover"></div><div style="flex:1;min-width:0"><b></b><small></small></div>';
+      covSet(b.querySelector('.cover'), p.tracks[0]); b.querySelector('b').textContent = p.name; b.querySelector('small').textContent = p.tracks.length + ' lagu';
+      box.appendChild(b);
+    });
+  };
+  const showPl = p => {
+    draw(p.tracks.slice(0, 300));
+    const bk = document.createElement('button'); bk.className = 'lnk'; bk.dataset.back = '1'; bk.style.cssText = 'text-align:left;margin:0 0 4px'; bk.textContent = 'Kembali ke daftar playlist · ' + p.name;
+    box.prepend(bk);
+  };
   ov.onclick = async e => {
     if(e.target === ov || e.target.closest('[data-x]')) return ov.remove();
+    const m = e.target.closest('[data-m]');
+    if(m){
+      mode = m.dataset.m; ov.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === m));
+      sr.style.display = mode === 's' ? 'flex' : 'none';
+      if(mode === 's') draw([], 'Cari lagu yang ingin kamu minta'); else showPls();
+      return;
+    }
     if(e.target.closest('[data-s]')) return go();
+    if(e.target.closest('[data-back]')) return showPls();
+    const pb = e.target.closest('[data-pl]'); if(pb) return showPl(sets()[+pb.dataset.pl]);
     const b = e.target.closest('[data-i]'); if(!b || !room) return;
     b.disabled = true;
-    try{ await addDoc(collection(db, 'rooms', room.id, 'requests'), { uid: me.uid, user: me.user, name: me.name, track: clean(mini(res[+b.dataset.i])), createdAt: serverTimestamp() }); b.textContent = 'Terkirim'; say('Request terkirim ke owner') }
+    try{ await addDoc(collection(db, 'rooms', room.id, 'requests'), { uid: me.uid, user: me.user, name: me.name, track: clean(mini(res[+b.dataset.i])), createdAt: serverTimestamp() }); b.textContent = 'Terkirim'; say(room.role === 'owner' ? 'Masuk daftar Berikutnya' : 'Request terkirim ke owner') }
     catch(err){ b.disabled = false; say('Request gagal') }
   };
   inp.onkeydown = e => { if(e.key === 'Enter') go() };
@@ -4351,6 +4411,13 @@ document.addEventListener('click', e => {
 }, true);
 
 /* --- tombol --- */
+q('#chTabs').onclick = e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const r = b.dataset.t === 'r';
+  q('#chTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  q('#paneG').hidden = r; q('#paneR').hidden = !r;
+  if(r && (!room || room.bg)) startLobby(); else stopLobby();
+};
 q('#rBack').onclick = hideRoomView;
 q('#rMore').onclick = e => { e.stopPropagation(); const m = q('#rMenu'); m.hidden = !m.hidden };
 document.addEventListener('click', e => { if(!e.target.closest('#rMenu, #rMore')) q('#rMenu').hidden = true });
@@ -4373,15 +4440,74 @@ q('#rInv').onclick = () => {
 /* ketuk pesan = balas; tahan lama (owner) = sematkan; ketuk sematan (owner) = lepas */
 const rl = q('#rList');
 rl.addEventListener('pointerdown', () => { rHold = false }, true);
+/* --- blokir (disimpan di perangkat): pesan pengguna yang diblokir disembunyikan di semua obrolan --- */
+const BLK = 'fm_blocked';
+const blkGet = () => { try{ return JSON.parse(localStorage.getItem(BLK)) || [] }catch(e){ return [] } };
+const blkApply = () => {
+  let st = document.getElementById('blkCss'); if(!st){ st = document.createElement('style'); st.id = 'blkCss'; document.head.appendChild(st) }
+  st.textContent = blkGet().filter(u => /^[a-z0-9_]{1,20}$/.test(u)).map(u => '.ch-m[data-mu="' + u + '"]{display:none!important}').join('\n');
+};
+const blkToggle = u => { const l = blkGet(), i = l.indexOf(u); if(i >= 0) l.splice(i, 1); else l.push(u); try{ localStorage.setItem(BLK, JSON.stringify(l)) }catch(e){} blkApply(); return i < 0 };
+blkApply();
+
+/* --- menu tahan lama pada pesan room --- */
+const MI = {
+  reply: '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 016 6v3"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 6 3 3H7l3-3z"/></svg>',
+  warn: '<svg viewBox="0 0 24 24"><path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17h.01"/></svg>',
+  hide: '<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0112 6c5 0 8.5 4 9.5 6-.5 1-1.6 2.6-3.2 3.9M6.6 7.6C4.5 9 3.1 11 2.5 12c1 2 4.5 6 9.5 6 1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 004.2 4.2"/></svg>'
+};
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); say('Pesan disalin') }
+  catch(e){ try{ const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); say('Pesan disalin') }catch(err){ say('Gagal menyalin') } }
+}
+async function reportMsg(el){
+  if(!confirm('Laporkan pesan ini ke admin?')) return;
+  try{
+    await addDoc(collection(db, 'reports'), { reporter: me.uid, reporterUser: me.user, target: el.dataset.mu, targetName: el.dataset.mn, text: (el.dataset.mf || '').slice(0, 300), roomId: room ? room.id : '', createdAt: serverTimestamp() });
+    say('Laporan terkirim. Terima kasih');
+  }catch(e){ console.error(e); say('Laporan gagal dikirim. Cek aturan Firestore') }
+}
+function msgMenu(el){
+  const u = el.dataset.mu, nm = names.get(u) || el.dataset.mn, full = el.dataset.mf || el.dataset.mt, mine = !!me && u === me.user;
+  const bub = el.querySelector('.ch-b'); if(!bub) return;
+  const b = bub.getBoundingClientRect();
+  try{ navigator.vibrate && navigator.vibrate(15) }catch(e){}
+  const ov = document.createElement('div'); ov.className = 'cm-ov';
+  const pv = document.createElement('div'); pv.className = 'cm-pv' + (mine ? ' me' : ''); pv.textContent = full;
+  const mn = document.createElement('div'); mn.className = 'cm-mn';
+  const items = [
+    ['Balas', MI.reply, () => setReply({ user: u, name: nm, text: el.dataset.mt })],
+    ['Salin', MI.copy, () => copyText(full)]
+  ];
+  if(room && room.role === 'owner') items.push(['Sematkan', MI.pin, async () => {
+    try{ await updateDoc(doc(db, 'rooms', room.id), { pin: { name: nm, text: el.dataset.mt } }); say('Pesan disematkan') }catch(err){ say('Gagal menyematkan pesan') }
+  }]);
+  if(!mine){
+    items.push(['Laporkan', MI.warn, () => reportMsg(el)]);
+    items.push(['Blokir @' + u, MI.hide, () => { if(confirm('Blokir @' + u + '? Pesannya tidak akan tampil lagi. Buka blokir lewat profilnya.')){ blkToggle(u); say('@' + u + ' diblokir') } }, true]);
+  }
+  items.forEach(([label, ico, fn, red]) => {
+    const bt = document.createElement('button'); if(red) bt.className = 'rd';
+    bt.innerHTML = '<span></span>' + ico; bt.firstChild.textContent = label;
+    bt.onclick = () => { ov.remove(); fn() }; mn.appendChild(bt);
+  });
+  ov.onclick = e => { if(!e.target.closest('.cm-mn')) ov.remove() };
+  ov.appendChild(pv); ov.appendChild(mn); document.body.appendChild(ov);
+  const W = window.innerWidth, H = window.innerHeight, side = mine ? 'right' : 'left', edge = Math.max(12, mine ? W - b.right : b.left);
+  pv.style[side] = mn.style[side] = edge + 'px';
+  let top = Math.max(56, Math.min(b.top, H - 120)); pv.style.top = top + 'px';
+  const ph = pv.offsetHeight, mh = mn.offsetHeight; let mt = top + ph + 10;
+  if(mt + mh > H - 16){ top = Math.max(48, top - (mt + mh - (H - 16))); pv.style.top = top + 'px'; mt = top + ph + 10 }
+  mn.style.top = mt + 'px';
+}
+rl.addEventListener('contextmenu', e => e.preventDefault());
 rl.addEventListener('pointerdown', e => {
-  if(!room || room.role !== 'owner') return;
+  if(!room) return;
   const m = e.target.closest('.ch-m'); if(!m || !m.dataset.mu) return;
   clearTimeout(rHT);
-  rHT = setTimeout(async () => {
-    rHold = true;
-    if(!room || !confirm('Sematkan pesan ini di atas ruang?')) return;
-    try{ await updateDoc(doc(db, 'rooms', room.id), { pin: { name: names.get(m.dataset.mu) || m.dataset.mn, text: m.dataset.mt } }) }catch(err){ say('Gagal menyematkan pesan') }
-  }, 600);
+  rHT = setTimeout(() => { rHold = true; msgMenu(m) }, 450);
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => rl.addEventListener(ev, () => clearTimeout(rHT)));
 rl.addEventListener('click', e => {
@@ -4395,8 +4521,20 @@ q('#rPin').onclick = async () => {
   if(!room || room.role !== 'owner' || !confirm('Lepas pesan sematan?')) return;
   try{ await updateDoc(doc(db, 'rooms', room.id), { pin: null }) }catch(e){ say('Gagal melepas sematan') }
 };
-q('#rIn').addEventListener('focus', () => q('#rRoom').classList.add('typing'));
-q('#rIn').addEventListener('blur', () => setTimeout(() => q('#rRoom').classList.remove('typing'), 150));
+/* ruang ketik: layout naik di atas keyboard, bagian atas room dilipat, mini player disembunyikan */
+const vvp = window.visualViewport;
+const kbSync = () => {
+  const a = document.activeElement, typing = !!a && (a.id === 'rIn' || a.id === 'chIn');
+  document.body.classList.toggle('typing', typing); q('#rRoom').classList.toggle('typing', typing);
+  const kb = vvp ? Math.max(0, Math.round(window.innerHeight - vvp.height - vvp.offsetTop)) : 0;
+  q('#v-chat').style.setProperty('--kbh', (typing && kb > 80 ? kb : 0) + 'px');
+  if(typing){ if(vvp && vvp.offsetTop > 0) window.scrollTo(0, 0); const l = q('#rIn') === a ? q('#rList') : q('#chList'); l.scrollTop = l.scrollHeight }
+};
+document.addEventListener('focusin', () => { kbSync(); setTimeout(kbSync, 350) });
+document.addEventListener('focusout', () => setTimeout(kbSync, 60));
+if(vvp){ vvp.addEventListener('resize', kbSync); vvp.addEventListener('scroll', kbSync) }
+/* tombol kirim tidak mencuri fokus, jadi keyboard tidak menutup tiap kirim pesan */
+['#rSend', '#chSend'].forEach(sel => { const b = q(sel); if(b) b.addEventListener('mousedown', e => e.preventDefault()) });
 q('#rNew').onclick = () => ask('Buka ruang', 'Nama ruang, mis. Santai Malam', async name => {
   name = name.slice(0, 30);
   if(!(await switchOk())) return;
