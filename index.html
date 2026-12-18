@@ -635,6 +635,7 @@ body.typing #v-chat.on{padding-bottom:calc(var(--kbh,0px) + 10px)}
   <h2>Pola dengar</h2><div id="pattern"></div>
   <button class="btn pri" data-go="poster" style="margin-top:18px">Buat poster lagu</button>
   <button class="btn" id="chOut" hidden style="width:100%;margin-top:18px;color:#f87171">Keluar dari akun chat</button>
+  <button class="btn" id="chDel" hidden style="width:100%;margin-top:8px;color:#f87171">Hapus akun chat</button>
   <h2>Cadangan data</h2>
   <p style="color:var(--muted);font-size:13px;margin:0 0 10px">Simpan nama, foto, lagu disukai, playlist, statistik, dan pengaturan ke file JSON.</p>
   <button class="btn" id="bkSave" style="width:100%">Unduh cadangan</button>
@@ -733,7 +734,7 @@ body.typing #v-chat.on{padding-bottom:calc(var(--kbh,0px) + 10px)}
 <div class="ch-ro" id="rQSheet" role="dialog" aria-label="Antrean lagu">
   <div class="ch-rb">
     <h2>Berikutnya</h2>
-    <p>Lagu yang diminta pendengar. Owner bisa memutar langsung atau memasukkan ke antrean berikutnya.</p>
+    <p>Request pendengar. Owner menekan Acc agar lagu masuk antrian putar sesuai urutan Acc.</p>
     <div class="ch-list" id="rQList" style="overflow:visible;margin-bottom:14px"></div>
     <button class="btn pri" id="rQX">Tutup</button>
   </div>
@@ -3834,7 +3835,7 @@ draw();setInterval(draw,3000);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, signInAnonymously, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, limit, doc, runTransaction, serverTimestamp, collection, addDoc, query, orderBy, limitToLast, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -3852,7 +3853,7 @@ let db;
 try{ db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }) }
 catch(e){ db = initializeFirestore(app, {}) }
 /* login anonim disiapkan di latar belakang sejak halaman dibuka, jadi saat menekan Masuk sudah siap */
-const authReady = auth.authStateReady().then(() => auth.currentUser || signInAnonymously(auth)).catch(() => null);
+let authReady = auth.authStateReady().then(() => auth.currentUser || signInAnonymously(auth)).catch(() => null);
 /* analytics dimuat belakangan agar tidak memperlambat */
 (window.requestIdleCallback || (f => setTimeout(f, 3000)))(() => {
   import("https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js").then(m => m.getAnalytics(app)).catch(() => {});
@@ -3875,7 +3876,7 @@ function show(){
   const on = !!me;
   q('#lgBox').hidden = on; q('#lgBox').style.display = on ? 'none' : '';
   const b = q('#chBox'); b.hidden = !on; b.style.display = on ? 'flex' : 'none';
-  q('#chOut').hidden = !on; q('#meUser').textContent = me ? '@' + me.user : '';
+  q('#chOut').hidden = !on; q('#chDel').hidden = !on; q('#meUser').textContent = me ? '@' + me.user : '';
   if(on && curV === 'chat' && (!room || room.bg) && !q('#paneR').hidden) startLobby(); q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
   if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else stop();
 }
@@ -3950,7 +3951,14 @@ async function syncPhoto(){
   if(!me) return;
   let a = ''; try{ a = JSON.parse(localStorage.getItem('fm_avatar')) || '' }catch(e){}
   const photo = a ? await shrink(a, 96) : '', photoL = a ? await shrink(a, 220) : '';
-  try{ await authReady; await setDoc(doc(db, 'usernames', me.user), { photo, photoL, name: me.name, ...myStats() }, { merge: true }); photos.set(me.user, photo); names.set(me.user, me.name); paintAll() }catch(e){ console.warn('[foto]', e) }
+  try{
+    await authReady;
+    const ref = doc(db, 'usernames', me.user);
+    /* jika dokumen punya field manual:true (diatur lewat Firebase Console), statistik tidak ditimpa dari data lokal */
+    let manual = false; try{ const cur0 = await getDoc(ref); manual = cur0.exists() && cur0.data().manual === true }catch(e){}
+    await setDoc(ref, manual ? { photo, photoL, name: me.name } : { photo, photoL, name: me.name, ...myStats() }, { merge: true });
+    photos.set(me.user, photo); names.set(me.user, me.name); paintAll();
+  }catch(e){ console.warn('[foto]', e) }
 }
 const osa = window.setAv;
 if(osa) window.setAv = function(d){ osa(d); syncPhoto() };
@@ -4043,6 +4051,31 @@ q('#lgName').onkeydown = q('#lgUser').onkeydown = e => { if(e.key === 'Enter') l
 q('#chSend').onclick = send;
 q('#chIn').onkeydown = e => { if(e.key === 'Enter') send() };
 q('#chOut').onclick = () => { if(confirm('Keluar dari akun chat?')){ localStorage.removeItem(KEY); me = null; q('#chList').dataset.init = ''; show(); say('Berhasil keluar'); } };
+/* hapus akun chat: username, pesan umum, ruang & playlist bagikan milik sendiri, lalu akun anonim */
+q('#chDel').onclick = () => {
+  if(!me) return;
+  const u = me.user;
+  if(!confirm('Hapus akun @' + u + ' secara permanen? Username, foto, statistik, pesan obrolan umum, ruang, dan playlist yang kamu bagikan akan dihapus. Tidak bisa dibatalkan.')) return;
+  ask('Hapus akun permanen', 'Ketik username kamu: ' + u, async v => {
+    if(v.toLowerCase() !== u) return say('Username tidak cocok, penghapusan dibatalkan');
+    const btn = q('#chDel'); btn.disabled = true; btn.textContent = 'Menghapus…';
+    try{
+      await authReady;
+      const uid = auth.currentUser ? auth.currentUser.uid : me.uid;
+      if(room) await exitRoom(true);
+      await deleteDoc(doc(db, 'usernames', u));
+      const wipe = async (col, field) => {
+        try{ const sn = await getDocs(query(collection(db, col), where(field, '==', uid))); await Promise.all(sn.docs.map(d => deleteDoc(d.ref).catch(() => {}))) }
+        catch(e){ console.warn('[hapus-akun]', col, e) }
+      };
+      await wipe('global_chat', 'uid'); await wipe('rooms', 'ownerUid'); await wipe('shared_playlists', 'ownerUid');
+      try{ if(auth.currentUser) await deleteUser(auth.currentUser) }catch(e){ console.warn('[hapus-auth]', e) }
+      authReady = signInAnonymously(auth).catch(() => null);
+      localStorage.removeItem(KEY); me = null; q('#chList').dataset.init = ''; show(); say('Akun berhasil dihapus');
+    }catch(err){ console.error(err); say('Gagal menghapus akun. Coba lagi') }
+    btn.disabled = false; btn.textContent = 'Hapus akun chat';
+  }, 'Hapus');
+};
 /* jarak kolom pesan mengikuti tinggi dock (mini player + menu) */
 const dk = document.querySelector('.dock'), fit = () => { const a = q('#app').getBoundingClientRect(); q('#v-chat').style.setProperty('--dk', Math.round(a.bottom - dk.getBoundingClientRect().top + 8) + 'px') };
 new ResizeObserver(fit).observe(dk); addEventListener('resize', fit); fit();
@@ -4271,6 +4304,7 @@ function ownerTick(force){
   recount();
   const t = cur(), tr = t ? clean(mini(t)) : null, p = curPos(), now = Date.now(), l = room.last;
   if(tr && reqBy[tr.id]) tr.by = reqBy[tr.id];
+  if(t && room.accMap) for(const [aid, w] of room.accMap) if(w === t){ room.accMap.delete(aid); deleteDoc(doc(db, 'rooms', room.id, 'requests', aid)).catch(() => {}); break }
   paintNP(t, playing);
   const exp = l ? l.pos + (l.playing ? (now - l.at) / 1000 : 0) : 0;
   const changed = force === true || !l || (tr && tr.id) !== l.id || playing !== l.playing || Math.abs(p - exp) > 2.5;
@@ -4320,23 +4354,46 @@ async function sendRoom(){
 }
 
 /* --- request lagu --- */
+/* Antrian: request yang di-Acc owner (status 'acc') masuk antrian putar owner sesuai urutan Acc */
+function syncAcc(acc){
+  const m = room.accMap || (room.accMap = new Map()), ids = new Set(acc.map(x => x.id));
+  for(const [id, w] of [...m]){
+    if(ids.has(id)) continue;
+    m.delete(id);
+    const i = queue.indexOf(w); if(i >= 0 && i !== idx){ queue.splice(i, 1); if(i < idx) idx-- }
+  }
+  acc.forEach(x => {
+    const w0 = m.get(x.id); if(w0 && queue.includes(w0)) return;
+    const w = Object.assign({}, x.r.track); reqBy[w.id] = x.r.name; m.set(x.id, w);
+    const set = new Set(m.values()); let ins = idx + 1; while(queue[ins] && set.has(queue[ins])) ins++;
+    queue.splice(ins, 0, w);
+  });
+}
 function paintReq(snap){
   const L = q('#rQList'); L.innerHTML = ''; q('#rQn').textContent = snap.size ? '(' + snap.size + ')' : '';
-  if(snap.empty){ L.innerHTML = '<div class="ch-empty">Belum ada request lagu.<br>' + (room.role === 'owner' ? 'Request dari pendengar muncul di sini' : 'Tekan Minta lagu untuk mengusulkan') + '</div>'; return }
-  snap.forEach(d => {
-    const r = d.data(), t = r.track, row = document.createElement('div'); row.className = 'rq';
+  const own = room.role === 'owner', ms = x => x && x.toMillis ? x.toMillis() : Date.now();
+  const all = snap.docs.map(d => ({ id: d.id, r: d.data({ serverTimestamps: 'estimate' }) }));
+  const acc = all.filter(x => x.r.status === 'acc').sort((a, b) => ms(a.r.accAt) - ms(b.r.accAt));
+  const pend = all.filter(x => x.r.status !== 'acc');
+  if(own) syncAcc(acc);
+  if(!all.length){ L.innerHTML = '<div class="ch-empty">Belum ada request lagu.<br>' + (own ? 'Request dari pendengar muncul di sini' : 'Tekan Minta lagu untuk mengusulkan') + '</div>'; return }
+  const head = (txt, n) => { const h = document.createElement('div'); h.className = 's'; h.style.cssText = 'margin:6px 2px 2px;font-weight:800'; h.textContent = txt + ' (' + n + ')'; L.appendChild(h) };
+  const rowOf = (x, no) => {
+    const r = x.r, t = r.track, isAcc = no > 0, row = document.createElement('div'); row.className = 'rq';
     row.innerHTML = '<div class="cover"></div><div><b></b><small></small></div>';
     covSet(row.querySelector('.cover'), t);
-    row.querySelector('b').textContent = t.title;
-    row.querySelector('small').textContent = t.artist + ' · oleh ' + r.name;
-    const ref = doc(db, 'rooms', room.id, 'requests', d.id), add = (txt, cls, fn) => { const b = document.createElement('button'); b.textContent = txt; if(cls) b.className = cls; b.onclick = fn; row.appendChild(b) };
-    if(room.role === 'owner'){
-      add('Putar', '', () => { reqBy[t.id] = r.name; queue = [t]; load(0); deleteDoc(ref).catch(() => {}) });
-      add('Next', 'g', () => { reqBy[t.id] = r.name; queue.splice(idx + 1, 0, t); deleteDoc(ref).catch(() => {}); say('Masuk antrean berikutnya') });
+    row.querySelector('b').textContent = (isAcc ? no + '. ' : '') + t.title;
+    row.querySelector('small').textContent = t.artist + ' · oleh ' + r.name + (isAcc ? '' : ' · menunggu Acc');
+    const ref = doc(db, 'rooms', room.id, 'requests', x.id), add = (txt, cls, fn) => { const b = document.createElement('button'); b.textContent = txt; if(cls) b.className = cls; b.onclick = fn; row.appendChild(b) };
+    if(own){
+      if(!isAcc) add('Acc', '', () => updateDoc(ref, { status: 'acc', accAt: serverTimestamp() }).then(() => say('Di-Acc, masuk antrian')).catch(() => say('Gagal Acc. Cek aturan Firestore')));
+      add('Putar', isAcc ? '' : 'g', () => { reqBy[t.id] = r.name; if(room.accMap) room.accMap.delete(x.id); queue = [t]; load(0); deleteDoc(ref).catch(() => {}) });
       add('✕', 'g', () => deleteDoc(ref).catch(() => {}));
     }else if(r.uid === me.uid) add('Batal', 'g', () => deleteDoc(ref).catch(() => {}));
     L.appendChild(row);
-  });
+  };
+  if(acc.length){ head('Antrian', acc.length); acc.forEach((x, i) => rowOf(x, i + 1)) }
+  if(pend.length){ head('Menunggu Acc', pend.length); pend.forEach(x => rowOf(x, 0)) }
 }
 function openRequest(){
   const ov = document.createElement('div');
@@ -4391,7 +4448,7 @@ function openRequest(){
     const pb = e.target.closest('[data-pl]'); if(pb) return showPl(sets()[+pb.dataset.pl]);
     const b = e.target.closest('[data-i]'); if(!b || !room) return;
     b.disabled = true;
-    try{ await addDoc(collection(db, 'rooms', room.id, 'requests'), { uid: me.uid, user: me.user, name: me.name, track: clean(mini(res[+b.dataset.i])), createdAt: serverTimestamp() }); b.textContent = 'Terkirim'; say(room.role === 'owner' ? 'Masuk daftar Berikutnya' : 'Request terkirim ke owner') }
+    try{ await addDoc(collection(db, 'rooms', room.id, 'requests'), Object.assign({ uid: me.uid, user: me.user, name: me.name, track: clean(mini(res[+b.dataset.i])), createdAt: serverTimestamp(), status: room.role === 'owner' ? 'acc' : 'pending' }, room.role === 'owner' ? { accAt: serverTimestamp() } : {})); b.textContent = 'Terkirim'; say(room.role === 'owner' ? 'Masuk antrian' : 'Request terkirim, menunggu Acc owner') }
     catch(err){ b.disabled = false; say('Request gagal') }
   };
   inp.onkeydown = e => { if(e.key === 'Enter') go() };
