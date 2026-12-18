@@ -3704,7 +3704,7 @@ function ringTiers(){return [[1,'#d98b00','#ffc21a','Intro'],[7,'#e66a00','#ffa6
 function rgMix(a,b,t){const p=h=>[1,3,5].map(k=>parseInt(h.substr(k,2),16)),x=p(a),y=p(b);return '#'+x.map((v,k)=>Math.round(v+(y[k]-v)*t).toString(16).padStart(2,'0')).join('')}
 /* pilihan border yang dipakai: null = otomatis (tertinggi), -1 = tanpa border, 0..8 = tingkat tertentu (harus sudah terbuka) */
 function myPick(){const v=store.get('fm_ring',null);return v==null?null:+v}
-const rgR=(a,b)=>a+Math.random()*(b-a);
+function rgR(a,b){return a+Math.random()*(b-a)}
 function rgFx(el,i,sz){
   const f=document.createElement('i');f.className='rg-x rg-fx fx-'+i+' '+sz;
   const C={sm:{n:1,m:1,c:1,l:0},md:{n:4,m:2,c:1,l:1},bg:{n:8,m:4,c:2,l:3}}[sz];
