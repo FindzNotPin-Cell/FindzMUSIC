@@ -1233,6 +1233,7 @@ const mini=t=>({id:t.id,title:t.title,artist:t.artist,album:t.album,duration:t.d
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const vis=v=>$('#v-'+v).classList.contains('on');
+const fmR=k=>(window.fmRemote&&window.fmRemote[k]!=null)?window.fmRemote[k]:null;
 function streak(){let n=0,d=new Date();if((stats.days[dkey(d)]||0)<GOAL&&!(stats.rec||{})[dkey(d)])d.setDate(d.getDate()-1);while((stats.days[dkey(d)]||0)>=GOAL||(stats.rec||{})[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 setInterval(()=>{
   if(!playing)return;
@@ -1264,7 +1265,7 @@ function tickRitme(){
   const sec=stats.days[dkey()]||0;
   $('#rp').style.strokeDashoffset=213.6*(1-Math.min(1,sec/GOAL));
   $('#rm').textContent=Math.floor(sec/60);
-  $('#rs').textContent=streak()+' hari beruntun';
+  $('#rs').textContent=(fmR('streak')!=null?fmR('streak'):streak())+' hari beruntun';
   $('#rmsg').textContent=!sec?'Putar satu lagu untuk memulai ritme.':sec<GOAL?'Tinggal '+Math.ceil((GOAL-sec)/60)+' menit lagi untuk menjaga ritme.':'Target 10 menit hari ini tercapai.';
 }
 function renderMoods(){
@@ -1491,7 +1492,7 @@ function renderMe(){
   const sec=stats.days[dkey()]||0,tot=Object.values(stats.days).reduce((a,b)=>a+b,0);
   paintAv($('#meAv'));$('#meName').textContent=uname;
   const sc=(b,l)=>`<div class="sc"><b>${b}</b><span>${l}</span></div>`;
-  $('#stats').innerHTML=sc(Math.floor(sec/60),'menit hari ini')+sc(streak(),'hari beruntun')+sc((tot/3600).toFixed(1),'jam total');
+  $('#stats').innerHTML=sc(Math.floor(sec/60),'menit hari ini')+sc(fmR('streak')!=null?fmR('streak'):streak(),'hari beruntun')+sc((tot/3600).toFixed(1),'jam total');
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([d,stats.days[dkey(d)]||0])}
   const mx=Math.max(GOAL,...days.map(x=>x[1]));
   $('#week').innerHTML=days.map(([d,v])=>`<div class="wd ${v>=GOAL?'hit':''}"><div class="wb" style="height:${Math.max(6,Math.round(v/mx*70))}px"></div><span>${'MSSRKJS'[d.getDay()]}</span></div>`).join('');
@@ -3878,7 +3879,7 @@ function show(){
   const b = q('#chBox'); b.hidden = !on; b.style.display = on ? 'flex' : 'none';
   q('#chOut').hidden = !on; q('#chDel').hidden = !on; q('#meUser').textContent = me ? '@' + me.user : '';
   if(on && curV === 'chat' && (!room || room.bg) && !q('#paneR').hidden) startLobby(); q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
-  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else stop();
+  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else { stop(); window.fmRemote = null }
 }
 function stop(){ if(unsub){ unsub(); unsub = null } }
 
@@ -3955,7 +3956,7 @@ async function syncPhoto(){
     await authReady;
     const ref = doc(db, 'usernames', me.user);
     /* jika dokumen punya field manual:true (diatur lewat Firebase Console), statistik tidak ditimpa dari data lokal */
-    let manual = false; try{ const cur0 = await getDoc(ref); manual = cur0.exists() && cur0.data().manual === true }catch(e){}
+    let manual = false; try{ const cur0 = await getDoc(ref); manual = cur0.exists() && cur0.data().manual === true; window.fmRemote = manual ? cur0.data() : null; try{ renderMe(); tickRitme() }catch(e){} }catch(e){}
     await setDoc(ref, manual ? { photo, photoL, name: me.name } : { photo, photoL, name: me.name, ...myStats() }, { merge: true });
     photos.set(me.user, photo); names.set(me.user, me.name); paintAll();
   }catch(e){ console.warn('[foto]', e) }
@@ -3970,7 +3971,7 @@ async function openProfile(u, nm){
   ov.onclick = e => { if(e.target === ov || e.target.closest('.pf-gr')) ov.remove() };
   document.body.appendChild(ov);
   try{ const sn = await getDoc(doc(db, 'usernames', u)); if(sn.exists()) d = sn.data() }catch(e){}
-  if(own){ Object.assign(d, myStats()); try{ const av = JSON.parse(localStorage.getItem('fm_avatar')); if(av) d.photoL = av }catch(e){} }
+  if(own){ if(d.manual !== true) Object.assign(d, myStats()); try{ const av = JSON.parse(localStorage.getItem('fm_avatar')); if(av) d.photoL = av }catch(e){} }
   const name = d.name || nm || u, img = d.photoL || d.photo || '';
   const joined = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : '';
   const hasSt = d.streak != null, top = d.top || [];
