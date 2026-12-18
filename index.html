@@ -3806,7 +3806,7 @@ const used=()=>Object.keys(stats.rec||{}).filter(k=>stats.rec[k].slice(0,7)===dk
 function longest(){let m=0,n=0,p=0;[...new Set([...Object.keys(stats.days),...Object.keys(stats.rec||{})])].filter(ok).sort().forEach(k=>{const v=Date.parse(k);n=v-p===864e5?n+1:1;p=v;m=Math.max(m,n)});return m}
 function prefs(){const on=store.get('fm_fshow',true),an=store.get('fm_fanim',true);card.style.display=on?'flex':'none';$('#fShow').checked=on;$('#fAnim').checked=an;card.classList.toggle('off',!an);sh.classList.toggle('off',!an)}
 function draw(){
-  const n=streak(),today=ok(dkey()),key=[n,today,dkey(),used()].join();if(key===last)return;last=key;
+  const rmt=fmR('streak')!=null,n=rmt?fmR('streak'):streak(),today=ok(dkey()),key=[n,today,dkey(),used(),fmR('musicDays')].join();if(key===last)return;last=key;
   const i=T.filter(t=>n>=t[1]).length-1,t=T[i]||['Belum menyala',0,'#666','#999'],nx=T[i+1];
   card.innerHTML=fire(t[2],t[3])+`<span><b>${n} hari beruntun</b><small>${t[0]}${nx?` · ${nx[1]-n} hari lagi ke ${nx[0]}`:''}</small></span><i>i</i>`;
   if(!today)card.querySelector('.fl').classList.add('cold');
@@ -3815,7 +3815,7 @@ function draw(){
   $('#fMsg').textContent=today?'Api hari ini sudah aman':'Dengarkan musik 10 menit hari ini agar api tidak padam';
   $('#fNext').textContent=nx?`${nx[1]-n} hari lagi menuju ${nx[0]}`:'Level tertinggi tercapai';
   $('#fBar i').style.width=(nx?(n-t[1])/(nx[1]-t[1])*100:100)+'%';
-  $('#fStat').innerHTML=[[longest(),'Terpanjang'],[Object.values(stats.days).filter(v=>v>0).length,'Hari bermusik'],[(4-used())+'/4','Pemulihan']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('');
+  $('#fStat').innerHTML=[[rmt?Math.max(longest(),n):longest(),'Terpanjang'],[fmR('musicDays')!=null?fmR('musicDays'):Object.values(stats.days).filter(v=>v>0).length,'Hari bermusik'],[(4-used())+'/4','Pemulihan']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('');
   $('#fRec').hidden=!(!ok(ago(1))&&ok(ago(2))&&used()<4);
   $('#fGrid').innerHTML=T.map((x,k)=>`<div class="fT ${k===i?'now':n<x[1]?'lock':''}">${fire(x[2],x[3])}<b style="display:block">${x[0]}</b><small>${x[1]} hari</small><small>${k===i?'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Api kamu sekarang':n>=x[1]?'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Terbuka':'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> '+(x[1]-n)+' hari lagi'}</small></div>`).join('');
 }
@@ -3825,7 +3825,7 @@ document.addEventListener('click',e=>{if(e.target.id==='rs')open(true)});
 sh.onclick=e=>{
   if(e.target===sh||e.target.id==='fX')sh.classList.remove('on');
   else if(e.target.id==='fInfo')sh.classList.remove('det');
-  else if(e.target.id==='fShare'){const x=`Streak gw di Findz Music: ${streak()} hari beruntun ${location.origin+location.pathname}`;if(navigator.share)navigator.share({text:x}).catch(()=>{});else navigator.clipboard.writeText(x).then(()=>toast('Disalin'))}
+  else if(e.target.id==='fShare'){const x=`Streak gw di Findz Music: ${fmR('streak')!=null?fmR('streak'):streak()} hari beruntun ${location.origin+location.pathname}`;if(navigator.share)navigator.share({text:x}).catch(()=>{});else navigator.clipboard.writeText(x).then(()=>toast('Disalin'))}
   else if(e.target.id==='fRec'){(stats.rec=stats.rec||{})[ago(1)]=dkey();store.set('fm_stats',stats);last='';draw();tickRitme()}
 };
 $('#fShow').onchange=e=>{store.set('fm_fshow',e.target.checked);prefs()};
