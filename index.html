@@ -459,6 +459,66 @@ body.inchat #nav{display:none}
 .lg input{width:100%;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--border2);font-size:15px;margin-bottom:14px;outline:0}
 .lg input:focus{border-color:var(--amber)}
 .lg .err{color:#f87171;font-size:12.5px;min-height:18px;margin:-4px 0 8px}
+
+/* ---------- Room Dengar Bersama (tampilan baru) ---------- */
+#chBox.inroom>.ch-head{display:none}
+.rv-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative;flex:none}
+.rv-tt{flex:1;min-width:0;text-align:center}
+.rv-tt h1{margin:0;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-tt small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-ib{width:46px;height:46px;border-radius:50%;background:var(--card2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex:none}
+.rv-ib svg{width:22px;height:22px}
+.rv-menu{position:absolute;right:0;top:54px;z-index:6;min-width:220px;background:var(--card2);border:1px solid var(--border2);border-radius:22px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:vin .18s var(--ease)}
+.rv-menu[hidden]{display:none}
+.rv-menu button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:16px;color:#f87171;font-size:16px;font-weight:600}
+.rv-menu svg{width:22px;height:22px}
+.rv-np{display:flex;gap:14px;align-items:flex-start;flex:none;margin-bottom:14px}
+.rv-np .cover{width:96px;height:96px;border-radius:18px;font-size:30px}
+.rv-in{flex:1;min-width:0}
+.rv-in h2{margin:0;font-size:19px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-ar{color:var(--muted);font-size:17px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-by{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--muted);font-size:13.5px}
+.rv-by span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-bd{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);flex:none}
+.rv-bar{height:4px;border-radius:9px;background:rgba(255,255,255,.2);margin:10px 0 6px;overflow:hidden}
+.rv-bar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .5s linear}
+.rv-tm{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;font-weight:600}
+.rv-st{display:block;color:var(--amber2);font-size:11.5px;font-weight:700;margin-top:4px}
+.rv-mem{display:flex;gap:14px;overflow-x:auto;flex:none;padding:2px 0 14px;scrollbar-width:none}
+.rv-mem::-webkit-scrollbar{display:none}
+.rv-m{flex:none;width:62px;text-align:center;position:relative;background:none;border:0;padding:0}
+.rv-m .ch-av{width:58px;height:58px;margin:0 auto 6px;font-size:20px;cursor:pointer}
+.rv-m span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-m .cr{position:absolute;top:-8px;right:-2px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.rv-more i{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:var(--card2);font-style:normal;font-weight:800;font-size:16px}
+.rv-act{display:flex;justify-content:space-around;flex:none;padding:6px 0 14px}
+.rv-a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:84px}
+.rv-a[hidden]{display:none}
+.rv-a i{width:68px;height:68px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center}
+.rv-a i svg{width:26px;height:26px}
+.rv-a em{font-style:normal;color:var(--amber2)}
+.rv-pin{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-left:3px solid #fff;margin:0 -2px 4px;flex:none}
+.rv-pin[hidden]{display:none}
+.rv-pin svg{width:16px;height:16px;color:var(--muted);flex:none}
+.rv-pin div{min-width:0}
+.rv-pin b{display:block;font-size:13px;font-weight:600;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-pin span{display:block;font-size:14px;line-height:1.3;word-break:break-word}
+.rv-ch{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 2px;border-top:1px solid var(--border);font-weight:700;font-size:17px;flex:none;text-align:left}
+.rv-ch svg{width:22px;height:22px;color:var(--muted);transition:transform .25s var(--ease)}
+.rv-ch svg.c{transform:rotate(-180deg)}
+.rv-rp{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:6px;background:var(--card);border-left:3px solid var(--amber);border-radius:12px;flex:none}
+.rv-rp[hidden]{display:none}
+.rv-rp div{flex:1;min-width:0}
+.rv-rp b{display:block;font-size:12.5px;color:var(--amber2)}
+.rv-rp span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-rp button{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.rv-rp button svg{width:18px;height:18px}
+.ch-q{border-left:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.22);border-radius:8px;padding:4px 8px;margin-bottom:5px;max-width:100%}
+.ch-q b{display:block;font-size:12px;font-weight:800}
+.ch-q span{display:block;font-size:12.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me .ch-q{border-left-color:rgba(0,0,0,.5);background:rgba(0,0,0,.12)}
+#rRoom .ch-m{cursor:pointer}
+#rRoom.typing .rv-mem,#rRoom.typing .rv-act{display:none}
 </style>
 </head>
 <body>
@@ -583,7 +643,6 @@ body.inchat #nav{display:none}
       <div><h1>Dengar Bersama</h1><small><span class="ch-dot"></span><span id="chWho"></span></small></div>
       <button class="ch-ib" id="chRules" aria-label="Aturan chat"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 11v5M12 8h.01"/></svg></button>
     </div>
-    <div class="seg" id="chTabs"><button class="on" data-t="r">Ruang</button><button data-t="g">Obrolan umum</button></div>
     <div class="pane" id="paneG" hidden>
     <div class="ch-list" id="chList"><div class="ch-empty">Memuat pesan…</div></div>
     <div class="ch-send">
@@ -599,16 +658,35 @@ body.inchat #nav{display:none}
         <div class="ch-list" id="rRooms"><div class="ch-empty">Memuat ruang…</div></div>
       </div>
       <div class="pane" id="rRoom" hidden>
-        <div class="rm-top"><div><b id="rName"></b><small id="rRole"></small></div><button class="lnk" id="rLeave">Keluar</button></div>
-        <div class="rm-np"><div class="cover" id="rCov"></div><div style="min-width:0"><b id="rT">Belum ada lagu</b><small id="rA"></small><small class="st" id="rSt"></small></div></div>
-        <div class="seg" id="rTabs" style="margin-bottom:10px"><button class="on" data-r="c">Chat Room</button><button data-r="q">Request <span id="rQn"></span></button></div>
+        <div class="rv-top">
+          <button class="rv-ib" id="rBack" aria-label="Kembali ke daftar ruang"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="rv-tt"><h1 id="rName"></h1><small id="rRole"></small></div>
+          <button class="rv-ib" id="rMore" aria-label="Menu ruang"><svg class="f" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+          <div class="rv-menu" id="rMenu" hidden><button id="rLeave"><span>Keluar</span><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></button></div>
+        </div>
+        <div class="rv-np">
+          <div class="cover" id="rCov"></div>
+          <div class="rv-in">
+            <h2 id="rT">Belum ada lagu</h2>
+            <div class="rv-ar" id="rA"></div>
+            <div class="rv-by" id="rBy" style="display:none"><i class="rv-bd"></i><span id="rByN"></span></div>
+            <div class="rv-bar"><i id="rBar"></i></div>
+            <div class="rv-tm"><span id="rPos">0:00</span><span id="rDur"></span></div>
+            <small class="rv-st" id="rSt"></small>
+          </div>
+        </div>
+        <div class="rv-mem" id="rMem"></div>
+        <div class="rv-act">
+          <button class="rv-a" id="rNextB"><i><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg></i><span>Berikutnya <em id="rQn"></em></span></button>
+          <button class="rv-a" id="rReqBtn"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Minta lagu</span></button>
+          <button class="rv-a" id="rInv"><i><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg></i><span>Undang</span></button>
+        </div>
+        <div class="rv-pin" id="rPin" hidden><svg viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 6 3 3H7l3-3z"/></svg><div><b id="rPinN"></b><span id="rPinT"></span></div></div>
+        <button class="rv-ch" id="rChH"><span>Obrolan ruang</span><svg id="rChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="pane" id="rChat">
           <div class="ch-list" id="rList"></div>
-          <div class="ch-send"><input id="rIn" maxlength="300" autocomplete="off" placeholder="Chat di room…"><button id="rSend" aria-label="Kirim"><svg class="f" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button></div>
-        </div>
-        <div class="pane" id="rReq" hidden>
-          <button class="btn pri" id="rReqBtn" style="width:100%;flex:none">Request lagu</button>
-          <div class="ch-list" id="rQList" style="margin-top:10px"></div>
+          <div class="rv-rp" id="rRp" hidden><div><b id="rRpN"></b><span id="rRpT"></span></div><button id="rRpX" aria-label="Batalkan balasan"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <div class="ch-send"><input id="rIn" maxlength="300" autocomplete="off" placeholder="Tulis pesan"><button id="rSend" aria-label="Kirim"><svg class="f" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button></div>
         </div>
       </div>
     </div>
@@ -629,6 +707,15 @@ body.inchat #nav{display:none}
       <li><div><b>Hormati sesama</b><span>Pesan yang melanggar dapat dihapus dan akun pelanggar dapat diblokir.</span></div></li>
     </ol>
     <button class="btn pri" id="chRoX" style="width:100%">Saya mengerti</button>
+  </div>
+</div>
+
+<div class="ch-ro" id="rQSheet" role="dialog" aria-label="Antrean lagu">
+  <div class="ch-rb">
+    <h2>Berikutnya</h2>
+    <p>Lagu yang diminta pendengar. Owner bisa memutar langsung atau memasukkan ke antrean berikutnya.</p>
+    <div class="ch-list" id="rQList" style="overflow:visible;margin-bottom:14px"></div>
+    <button class="btn pri" id="rQX">Tutup</button>
   </div>
 </div>
 
@@ -3769,8 +3856,8 @@ function show(){
   q('#lgBox').hidden = on; q('#lgBox').style.display = on ? 'none' : '';
   const b = q('#chBox'); b.hidden = !on; b.style.display = on ? 'flex' : 'none';
   q('#chOut').hidden = !on; q('#meUser').textContent = me ? '@' + me.user : '';
-  if(on && curV === 'chat' && !room && !q('#paneR').hidden) startLobby(); q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
-  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else stop();
+  if(on && curV === 'chat' && (!room || room.bg) && !q('#paneR').hidden) startLobby(); q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
+  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; } else stop();
 }
 function stop(){ if(unsub){ unsub(); unsub = null } }
 
@@ -3812,11 +3899,11 @@ function paintPh(av){
   else { av.style.backgroundImage = ''; av.classList.remove('ph') }
 }
 function paintAll(){
-  document.querySelectorAll('.ch-list .ch-av').forEach(paintPh);
+  document.querySelectorAll('.ch-list .ch-av, .rv-mem .ch-av').forEach(paintPh);
   document.querySelectorAll('.ch-list .nm').forEach(e => { const v = names.get(e.dataset.u); if(v) e.textContent = v });
 }
 async function loadPhotos(){
-  const need = [...new Set([...document.querySelectorAll('.ch-list .ch-av')].map(a => a.dataset.u))].filter(u => !photos.has(u) && !pend.has(u));
+  const need = [...new Set([...document.querySelectorAll('.ch-list .ch-av, .rv-mem .ch-av')].map(a => a.dataset.u))].filter(u => !photos.has(u) && !pend.has(u));
   need.forEach(u => pend.add(u));
   await Promise.all(need.map(async u => {
     try{ const d = await getDoc(doc(db, 'usernames', u)); photos.set(u, d.exists() ? (d.data().photo || '') : ''); if(d.exists() && d.data().name) names.set(u, d.data().name) }catch(e){}
@@ -3871,7 +3958,7 @@ async function openProfile(u, nm){
 setInterval(() => { if(me) syncPhoto() }, 300000);
 function bubble(m){
   const mine = m.username === me.user, el = document.createElement('div');
-  el.className = 'ch-m' + (mine ? ' me' : '');
+  el.className = 'ch-m' + (mine ? ' me' : ''); el.dataset.mu = m.username || ''; el.dataset.mn = m.name || ''; el.dataset.mt = (m.text || '').slice(0, 100);
   const t = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate() : new Date();
   const hm = t.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
   const av = document.createElement('div'); av.className = 'ch-av'; av.dataset.u = m.username; av.dataset.n = m.name;
@@ -3882,6 +3969,7 @@ function bubble(m){
     const n = document.createElement('div'); n.className = 'ch-n';
     const nm = document.createElement('span'); nm.className = 'nm'; nm.dataset.u = m.username; nm.textContent = names.get(m.username) || m.name; n.appendChild(nm); const u = document.createElement('i'); u.textContent = '@' + m.username; n.appendChild(u); b.appendChild(n);
   }
+  if(m.reply){ const rq = document.createElement('div'); rq.className = 'ch-q'; const rb = document.createElement('b'); rb.textContent = m.reply.name || ''; const rs = document.createElement('span'); rs.textContent = m.reply.text || ''; rq.appendChild(rb); rq.appendChild(rs); b.appendChild(rq); }
   const x = document.createElement('div'); x.className = 'ch-t'; x.textContent = m.text; b.appendChild(x);
   const tm = document.createElement('div'); tm.className = 'ch-tm'; tm.textContent = hm; b.appendChild(tm);
   el.appendChild(b); return el;
@@ -3954,6 +4042,9 @@ q('#rename').onclick = async () => {
 
 /* ================= DENGAR BERSAMA (room) ================= */
 let room = null, rUn = [], rTimer = null, lobUn = null;
+const reqBy = {}; /* id lagu -> nama peminta (untuk tulisan 'Diminta ...') */
+let rReply = null, rHold = false, rHT = null;
+const curDur = () => { const t = cur(); if(!t) return 0; if(isYt()) return (ytOk && yp.getDuration && yp.getDuration()) || t.duration || 0; return (t.src && au.src && isFinite(au.duration)) ? au.duration : (t.duration || 0) };
 const clean = o => JSON.parse(JSON.stringify(o));
 const curPos = () => { const t = cur(); if(!t) return 0; if(isYt()) return (ytOk && yp.getCurrentTime && yp.getCurrentTime()) || 0; return t.src ? au.currentTime : pos };
 function seekTo(t){
@@ -3996,7 +4087,8 @@ function startLobby(){
       covSet(b.querySelector('.cover'), r.track);
       b.querySelector('b').textContent = r.name;
       b.querySelector('.o').textContent = '@' + (r.ownerUser || '?') + ' · ' + (r.listeners || 0) + ' pendengar';
-      b.onclick = () => enterRoom(d.id, mine ? 'owner' : 'guest', r.name, r.code);
+      if(room && room.id === d.id){ const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = 'Di sini'; b.appendChild(tg) }
+      b.onclick = () => openRoom(d.id, mine ? 'owner' : 'guest', r.name, r.code);
       L.appendChild(b);
     });
     if(!n) L.innerHTML = '<div class="ch-empty">Belum ada ruang aktif.<br>Buka ruang dan ajak teman dengar bareng</div>';
@@ -4005,42 +4097,137 @@ function startLobby(){
 function stopLobby(){ if(lobUn){ lobUn(); lobUn = null } }
 
 /* --- masuk / keluar room --- */
+async function switchOk(){
+  if(!room) return true;
+  if(!confirm('Kamu masih ada di ruang "' + room.name + '".' + (room.role === 'owner' ? ' Ruang itu akan ditutup.' : '') + ' Lanjut pindah?')) return false;
+  await exitRoom(true); return true;
+}
+async function openRoom(id, role, name, code){
+  if(room && room.id === id){ showRoomView(); return }
+  if(!(await switchOk())) return;
+  enterRoom(id, role, name, code);
+}
+/* Back kiri atas: hanya kembali ke daftar ruang, room tetap berjalan */
+function hideRoomView(){
+  if(!room) return;
+  room.bg = true; q('#rMenu').hidden = true;
+  q('#rRoom').hidden = true; q('#rLobby').hidden = false; q('#chBox').classList.remove('inroom');
+  startLobby();
+}
+function showRoomView(){
+  if(!room) return;
+  room.bg = false; stopLobby();
+  q('#rLobby').hidden = true; q('#rRoom').hidden = false; q('#chBox').classList.add('inroom');
+  const l = q('#rList'); l.scrollTop = l.scrollHeight; rProg();
+}
+/* Titik tiga > Keluar: benar-benar keluar dari room (owner = menutup room) */
+async function exitRoom(skipConfirm){
+  if(!room) return;
+  if(room.role === 'owner'){
+    if(!skipConfirm && !confirm('Keluar akan menutup ruang dan semua pendengar ikut keluar. Lanjutkan?')) return;
+    try{ await updateDoc(doc(db, 'rooms', room.id), { closed: true }) }catch(e){}
+  }
+  leaveRoom();
+}
 function enterRoom(id, role, name, code){
   leaveRoom(true);
-  room = { id, role, name, code, prev: null, last: null, mem: [] };
-  q('#rLobby').hidden = true; q('#rRoom').hidden = false; stopLobby();
+  room = { id, role, name, code, prev: null, last: null, mem: [], bg: false, sync: null, msig: '', ownerUser: role === 'owner' ? me.user : '' };
+  q('#rLobby').hidden = true; q('#rRoom').hidden = false; q('#chBox').classList.add('inroom'); stopLobby();
   q('#rName').textContent = name;
   rInfo({});
-  q('#rLeave').textContent = role === 'owner' ? 'Tutup' : 'Keluar';
   q('#rReqBtn').hidden = role === 'owner';
-  q('#rList').dataset.init = ''; q('#rList').innerHTML = ''; q('#rQList').innerHTML = '';
+  q('#rList').dataset.init = ''; q('#rList').innerHTML = ''; q('#rQList').innerHTML = ''; q('#rMem').innerHTML = '';
+  q('#rChat').hidden = false; q('#rChev').classList.remove('c'); q('#rMenu').hidden = true; q('#rQSheet').classList.remove('on');
+  setReply(null); paintPin(null); paintProg(0, 0); paintNP(null, false);
   rUn.push(onSnapshot(doc(db, 'rooms', id), s => {
     if(!room || room.id !== id) return;
     if(!s.exists()){ say('Ruang sudah tidak ada'); leaveRoom(); return }
     const d = s.data();
     if(d.closed && role === 'guest'){ say('Ruang ditutup oleh owner'); leaveRoom(); return }
-    if(d.code) room.code = d.code; rInfo(d);
+    if(d.code) room.code = d.code; if(d.ownerUser) room.ownerUser = d.ownerUser;
+    rInfo(d); paintPin(d.pin); paintMem();
     if(role === 'guest') applyRoom(d);
   }));
   rUn.push(onSnapshot(query(collection(db, 'rooms', id, 'chat'), orderBy('createdAt', 'asc'), limitToLast(80)),
-    snap => paintChat(q('#rList'), snap, 'Belum ada obrolan di room ini')));
+    snap => paintChat(q('#rList'), snap, 'Belum ada obrolan di ruang ini')));
   rUn.push(onSnapshot(query(collection(db, 'rooms', id, 'requests'), orderBy('createdAt', 'asc')), snap => paintReq(snap)));
-  if(role === 'owner'){
-    rUn.push(onSnapshot(collection(db, 'rooms', id, 'members'), snap => { room.mem = snap.docs.map(x => x.data()); recount() }));
-    rTimer = setInterval(ownerTick, 2000); ownerTick(true); paintNP(cur(), playing);
-  }else{
-    room.memRef = doc(db, 'rooms', id, 'members', me.uid);
-    const beat = () => setDoc(room.memRef, { user: me.user, name: me.name, at: serverTimestamp() }).catch(() => {});
-    beat(); room.beat = setInterval(beat, 30000);
-  }
+  rUn.push(onSnapshot(collection(db, 'rooms', id, 'members'), snap => { room.mem = snap.docs.map(x => x.data()); recount(); paintMem() }));
+  if(role === 'owner'){ rTimer = setInterval(ownerTick, 2000); ownerTick(true); paintNP(cur(), playing) }
+  room.memRef = doc(db, 'rooms', id, 'members', me.uid);
+  const beat = () => setDoc(room.memRef, { user: me.user, name: me.name, at: serverTimestamp() }).catch(() => {});
+  beat(); room.beat = setInterval(beat, 30000);
+  room.pt = setInterval(rProg, 500);
 }
 function leaveRoom(quiet){
   rUn.forEach(u => u()); rUn = []; clearInterval(rTimer); rTimer = null;
+  if(room && room.pt) clearInterval(room.pt);
   if(room && room.beat){ clearInterval(room.beat); deleteDoc(room.memRef).catch(() => {}) }
   if(room && room.role === 'guest' && playing) pause();
   room = null;
-  q('#rRoom').hidden = true; q('#rLobby').hidden = false;
+  q('#rRoom').hidden = true; q('#rLobby').hidden = false; q('#chBox').classList.remove('inroom');
+  q('#rMenu').hidden = true; q('#rQSheet').classList.remove('on');
   if(!quiet && !q('#paneR').hidden) startLobby();
+}
+
+/* --- progres lagu, anggota, sematan --- */
+function paintProg(p, d){
+  const pr = d > 0 ? Math.min(1, Math.max(0, p / d)) : 0;
+  q('#rBar').style.width = (pr * 100).toFixed(1) + '%';
+  q('#rPos').textContent = fmt(d > 0 ? Math.min(p, d) : p); q('#rDur').textContent = d > 0 ? fmt(d) : '';
+}
+function rProg(){
+  if(!room || room.bg) return;
+  let p = 0, d = 0;
+  if(room.role === 'owner'){
+    const t = cur(); if(t){ p = curPos(); d = curDur() }
+  }else{
+    const t = room.prev && room.prev.track;
+    if(t && room.sync){
+      p = room.sync.base + (room.sync.playing ? (Date.now() - room.sync.at) / 1000 : 0); d = t.duration || 0;
+      const c = cur(); if(c && c.id === t.id){ const x = curDur(); if(x) d = x }
+    }
+  }
+  paintProg(p, d);
+  if(Date.now() - (room.mchk || 0) > 10000){ room.mchk = Date.now(); paintMem() }
+}
+function freshMem(){
+  const now = Date.now();
+  return (room.mem || []).filter(m => !m.at || !m.at.toMillis || now - m.at.toMillis() < 90000);
+}
+function memEl(m, isOwner){
+  const el = document.createElement('div'); el.className = 'rv-m';
+  const av = document.createElement('div'); av.className = 'ch-av'; av.dataset.u = m.user; av.dataset.n = m.name;
+  av.style.backgroundColor = colorOf(m.user || '?'); av.textContent = (m.name || '?')[0].toUpperCase();
+  paintPh(av); el.appendChild(av);
+  const nm = document.createElement('span'); nm.textContent = names.get(m.user) || m.name; el.appendChild(nm);
+  if(isOwner) el.insertAdjacentHTML('beforeend', '<svg class="cr f" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>');
+  return el;
+}
+function paintMem(){
+  const box = q('#rMem'); if(!room || !box) return;
+  const ow = room.ownerUser, list = freshMem().sort((a, b) => (b.user === ow) - (a.user === ow));
+  const sig = list.map(m => m.user + ':' + m.name).join('|') + '#' + ow;
+  if(sig === room.msig) return; room.msig = sig;
+  box.innerHTML = '';
+  list.slice(0, 6).forEach(m => box.appendChild(memEl(m, m.user === ow)));
+  if(list.length > 6){
+    const b = document.createElement('button'); b.className = 'rv-m rv-more';
+    b.innerHTML = '<i>+' + (list.length - 6) + '</i><span>lainnya</span>';
+    b.onclick = () => {
+      const rows = freshMem().map(m => '<div class="pf-t" style="padding:8px 0"><div><b style="font-size:15px">' + esc(names.get(m.user) || m.name) + '</b><small>@' + esc(m.user) + (m.user === ow ? ' · owner' : '') + '</small></div></div>').join('');
+      sheet('<b style="font-size:16px">Di ruang ini (' + list.length + ')</b><div style="margin-top:10px;max-height:50vh;overflow-y:auto">' + rows + '</div><button class="lnk" data-x style="width:100%;margin-top:8px">Tutup</button>');
+    };
+    box.appendChild(b);
+  }
+  loadPhotos();
+}
+function paintPin(p){
+  const el = q('#rPin'); el.hidden = !p;
+  if(p){ q('#rPinN').textContent = p.name || ''; q('#rPinT').textContent = p.text || '' }
+}
+function setReply(r){
+  rReply = r; const bar = q('#rRp'); bar.hidden = !r;
+  if(r){ q('#rRpN').textContent = r.name; q('#rRpT').textContent = r.text; q('#rIn').focus() }
 }
 
 /* --- owner: siarkan lagu & posisi (hanya saat ada perubahan, plus detak tiap 30 dtk) --- */
@@ -4050,13 +4237,14 @@ function rInfo(d){
 }
 function recount(){
   if(!room || room.role !== 'owner') return;
-  const n = (room.mem || []).filter(m => !m.at || !m.at.toMillis || Date.now() - m.at.toMillis() < 90000).length;
+  const n = (room.mem || []).filter(m => m.user !== room.ownerUser && (!m.at || !m.at.toMillis || Date.now() - m.at.toMillis() < 90000)).length;
   if(room.lastN !== n){ room.lastN = n; updateDoc(doc(db, 'rooms', room.id), { listeners: n }).catch(() => {}) }
 }
 function ownerTick(force){
   if(!room || room.role !== 'owner') return;
   recount();
   const t = cur(), tr = t ? clean(mini(t)) : null, p = curPos(), now = Date.now(), l = room.last;
+  if(tr && reqBy[tr.id]) tr.by = reqBy[tr.id];
   paintNP(t, playing);
   const exp = l ? l.pos + (l.playing ? (now - l.at) / 1000 : 0) : 0;
   const changed = force === true || !l || (tr && tr.id) !== l.id || playing !== l.playing || Math.abs(p - exp) > 2.5;
@@ -4069,6 +4257,7 @@ function ownerTick(force){
 function applyRoom(d){
   const tr = d.track, prev = room.prev; room.prev = d;
   paintNP(tr, d.playing);
+  { const m0 = d.updatedAt && d.updatedAt.toMillis ? d.updatedAt.toMillis() : Date.now(); room.sync = { base: d.playing ? d.pos + Math.max(0, Date.now() - m0) / 1000 : d.pos, at: Date.now(), playing: !!d.playing } }
   if(!tr){ if(playing) pause(); return }
   const ms = d.updatedAt && d.updatedAt.toMillis ? d.updatedAt.toMillis() : Date.now();
   const target = d.playing ? d.pos + Math.max(0, Date.now() - ms) / 1000 : d.pos, c = cur();
@@ -4087,6 +4276,8 @@ function paintNP(t, pl){
   q('#rT').textContent = t ? t.title : 'Belum ada lagu';
   q('#rA').textContent = t ? t.artist : (room && room.role === 'owner' ? 'Putar lagu dari Beranda atau Pustaka' : 'Menunggu owner memutar lagu');
   q('#rSt').textContent = !t ? '' : room && room.role === 'owner' ? (pl ? 'Sedang disiarkan' : 'Dijeda') : (pl ? 'Tersinkron dengan owner' : 'Owner menjeda');
+  const by = t ? (t.by || (room && room.role === 'owner' && reqBy[t.id]) || '') : '';
+  q('#rBy').style.display = by ? 'flex' : 'none'; if(by) q('#rByN').textContent = 'Diminta ' + by;
 }
 
 /* --- chat room --- */
@@ -4095,14 +4286,17 @@ async function sendRoom(){
   if(!text || !room) return;
   if(Date.now() - last < 800) return say('Pelan-pelan ya');
   last = Date.now(); inp.value = '';
-  try{ await addDoc(collection(db, 'rooms', room.id, 'chat'), { uid: me.uid, username: me.user, name: me.name, text: text.slice(0, 300), createdAt: serverTimestamp() }) }
+  const msg = { uid: me.uid, username: me.user, name: me.name, text: text.slice(0, 300), createdAt: serverTimestamp() };
+  if(rReply) msg.reply = { user: rReply.user, name: rReply.name, text: rReply.text.slice(0, 100) };
+  setReply(null);
+  try{ await addDoc(collection(db, 'rooms', room.id, 'chat'), msg) }
   catch(e){ inp.value = text; say('Pesan gagal terkirim') }
 }
 
 /* --- request lagu --- */
 function paintReq(snap){
   const L = q('#rQList'); L.innerHTML = ''; q('#rQn').textContent = snap.size ? '(' + snap.size + ')' : '';
-  if(snap.empty){ L.innerHTML = '<div class="ch-empty">Belum ada request lagu.<br>' + (room.role === 'owner' ? 'Request dari pendengar muncul di sini' : 'Tekan Request lagu untuk mengusulkan') + '</div>'; return }
+  if(snap.empty){ L.innerHTML = '<div class="ch-empty">Belum ada request lagu.<br>' + (room.role === 'owner' ? 'Request dari pendengar muncul di sini' : 'Tekan Minta lagu untuk mengusulkan') + '</div>'; return }
   snap.forEach(d => {
     const r = d.data(), t = r.track, row = document.createElement('div'); row.className = 'rq';
     row.innerHTML = '<div class="cover"></div><div><b></b><small></small></div>';
@@ -4111,8 +4305,8 @@ function paintReq(snap){
     row.querySelector('small').textContent = t.artist + ' · oleh ' + r.name;
     const ref = doc(db, 'rooms', room.id, 'requests', d.id), add = (txt, cls, fn) => { const b = document.createElement('button'); b.textContent = txt; if(cls) b.className = cls; b.onclick = fn; row.appendChild(b) };
     if(room.role === 'owner'){
-      add('Putar', '', () => { queue = [t]; load(0); deleteDoc(ref).catch(() => {}) });
-      add('Next', 'g', () => { queue.splice(idx + 1, 0, t); deleteDoc(ref).catch(() => {}); say('Masuk antrean berikutnya') });
+      add('Putar', '', () => { reqBy[t.id] = r.name; queue = [t]; load(0); deleteDoc(ref).catch(() => {}) });
+      add('Next', 'g', () => { reqBy[t.id] = r.name; queue.splice(idx + 1, 0, t); deleteDoc(ref).catch(() => {}); say('Masuk antrean berikutnya') });
       add('✕', 'g', () => deleteDoc(ref).catch(() => {}));
     }else if(r.uid === me.uid) add('Batal', 'g', () => deleteDoc(ref).catch(() => {}));
     L.appendChild(row);
@@ -4156,21 +4350,56 @@ document.addEventListener('click', e => {
   if(guest() && e.target.closest('[data-play]')){ e.stopPropagation(); e.preventDefault(); say('Keluar dari room dulu untuk memutar lagu sendiri') }
 }, true);
 
-/* --- tab & tombol --- */
-q('#chTabs').onclick = e => {
-  const b = e.target.closest('button'); if(!b) return;
-  const r = b.dataset.t === 'r';
-  q('#chTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  q('#paneG').hidden = r; q('#paneR').hidden = !r;
-  if(r && !room) startLobby(); else stopLobby();
+/* --- tombol --- */
+q('#rBack').onclick = hideRoomView;
+q('#rMore').onclick = e => { e.stopPropagation(); const m = q('#rMenu'); m.hidden = !m.hidden };
+document.addEventListener('click', e => { if(!e.target.closest('#rMenu, #rMore')) q('#rMenu').hidden = true });
+q('#rLeave').onclick = () => { q('#rMenu').hidden = true; exitRoom() };
+q('#rChH').onclick = () => { const c = q('#rChat'); c.hidden = !c.hidden; q('#rChev').classList.toggle('c', c.hidden) };
+q('#rNextB').onclick = () => q('#rQSheet').classList.add('on');
+q('#rQX').onclick = () => q('#rQSheet').classList.remove('on');
+q('#rQSheet').onclick = e => { if(e.target === q('#rQSheet')) q('#rQSheet').classList.remove('on') };
+q('#rInv').onclick = () => {
+  if(!room || !room.code) return say('Kode ruang belum tersedia');
+  const code = room.code, link = location.origin + location.pathname;
+  const text = 'Dengar bareng di Findz Music! Buka Dengar Bersama, pilih Gabung dengan kode: ' + code + ' ' + link;
+  const ov = sheet('<b style="font-size:16px">Undang teman</b><div class="s" style="margin-top:4px">' + esc(room.name) + '</div><div style="margin:16px 0 4px;text-align:center;font-size:34px;font-weight:800;letter-spacing:.18em;color:var(--amber2)">' + esc(code) + '</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-copy style="flex:1;justify-content:center">Salin kode</button><button class="btn pri" data-send style="flex:1;justify-content:center">Kirim</button></div><button class="lnk" data-x style="width:100%;margin-top:8px">Tutup</button>');
+  ov.querySelector('[data-copy]').onclick = async () => { try{ await navigator.clipboard.writeText(code); say('Kode disalin') }catch(e){ say('Salin manual: ' + code) } };
+  ov.querySelector('[data-send]').onclick = async () => {
+    if(navigator.share){ try{ await navigator.share({ title: room.name, text }); return }catch(e){ if(e && e.name === 'AbortError') return } }
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  };
 };
-q('#rTabs').onclick = e => {
-  const b = e.target.closest('button'); if(!b) return;
-  q('#rTabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  q('#rChat').hidden = b.dataset.r !== 'c'; q('#rReq').hidden = b.dataset.r !== 'q';
+/* ketuk pesan = balas; tahan lama (owner) = sematkan; ketuk sematan (owner) = lepas */
+const rl = q('#rList');
+rl.addEventListener('pointerdown', () => { rHold = false }, true);
+rl.addEventListener('pointerdown', e => {
+  if(!room || room.role !== 'owner') return;
+  const m = e.target.closest('.ch-m'); if(!m || !m.dataset.mu) return;
+  clearTimeout(rHT);
+  rHT = setTimeout(async () => {
+    rHold = true;
+    if(!room || !confirm('Sematkan pesan ini di atas ruang?')) return;
+    try{ await updateDoc(doc(db, 'rooms', room.id), { pin: { name: names.get(m.dataset.mu) || m.dataset.mn, text: m.dataset.mt } }) }catch(err){ say('Gagal menyematkan pesan') }
+  }, 600);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => rl.addEventListener(ev, () => clearTimeout(rHT)));
+rl.addEventListener('click', e => {
+  if(rHold){ rHold = false; return }
+  if(e.target.closest('.ch-av')) return;
+  const m = e.target.closest('.ch-m'); if(!m || !m.dataset.mu) return;
+  setReply({ user: m.dataset.mu, name: names.get(m.dataset.mu) || m.dataset.mn, text: m.dataset.mt });
+});
+q('#rRpX').onclick = () => setReply(null);
+q('#rPin').onclick = async () => {
+  if(!room || room.role !== 'owner' || !confirm('Lepas pesan sematan?')) return;
+  try{ await updateDoc(doc(db, 'rooms', room.id), { pin: null }) }catch(e){ say('Gagal melepas sematan') }
 };
+q('#rIn').addEventListener('focus', () => q('#rRoom').classList.add('typing'));
+q('#rIn').addEventListener('blur', () => setTimeout(() => q('#rRoom').classList.remove('typing'), 150));
 q('#rNew').onclick = () => ask('Buka ruang', 'Nama ruang, mis. Santai Malam', async name => {
   name = name.slice(0, 30);
+  if(!(await switchOk())) return;
   try{
     const ref = await addDoc(collection(db, 'rooms'), { name, ownerUid: me.uid, ownerUser: me.user, ownerName: me.name, closed: false, code: newCode(), listeners: 0, track: null, playing: false, pos: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), hb: serverTimestamp() });
     const cd = (await getDoc(ref)).data().code;
@@ -4183,17 +4412,9 @@ q('#rJoin').onclick = () => ask('Gabung dengan kode', 'Masukkan kode ruang', asy
     const sn = await getDocs(query(collection(db, 'rooms'), where('code', '==', c), limit(1)));
     if(sn.empty) return say('Ruang tidak ditemukan');
     const d = sn.docs[0], x = d.data(); if(x.closed) return say('Ruang sudah ditutup');
-    enterRoom(d.id, x.ownerUid === me.uid ? 'owner' : 'guest', x.name, x.code);
+    openRoom(d.id, x.ownerUid === me.uid ? 'owner' : 'guest', x.name, x.code);
   }catch(e){ console.error(e); say('Gagal bergabung') }
 }, 'Gabung');
-q('#rLeave').onclick = async () => {
-  if(!room) return;
-  if(room.role === 'owner'){
-    if(!confirm('Tutup ruang? Semua pendengar akan keluar.')) return;
-    try{ await updateDoc(doc(db, 'rooms', room.id), { closed: true }) }catch(e){}
-  }
-  leaveRoom();
-};
 q('#rReqBtn').onclick = openRequest;
 q('#rSend').onclick = sendRoom;
 q('#rIn').onkeydown = e => { if(e.key === 'Enter') sendRoom() };
