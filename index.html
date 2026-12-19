@@ -592,6 +592,9 @@ html.fx-noanim #aLy .n{animation:none}
 .rq small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rq button{flex:none;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800;background:var(--amber);color:#0b0c0e}
 .rq button.g{background:var(--card2);color:var(--text)}
+.rqs{background:none;border:0;padding:7px 2px;border-radius:0}.rqs .cover{width:52px;height:52px;border-radius:10px}.rqs b{font-size:15px}.rqs small{font-size:12.5px}
+.rq-av{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;background-size:cover;background-position:center;font-size:9px;font-style:normal;font-weight:700;color:#fff;text-align:center;line-height:16px}
+.rq-now{border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:4px}
 
 .ch-av.ph{cursor:pointer;color:transparent}
 .ch-pv{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(4px);animation:ovIn .2s ease-out}
@@ -936,7 +939,7 @@ body.typing #v-chat.on{padding-bottom:calc(var(--kbh,0px) + 10px)}
 
 <div class="ch-ro" id="rQSheet" role="dialog" aria-label="Antrean lagu">
   <div class="ch-rb">
-    <h2>Berikutnya</h2>
+    <h2 style="justify-content:space-between"><span>Berikutnya</span><small id="rQCnt" style="font-size:14px;font-weight:600;color:var(--muted)"></small></h2>
     <p>Request pendengar. Owner menekan Acc agar lagu masuk antrian putar sesuai urutan Acc.</p>
     <div class="ch-list" id="rQList" style="overflow:visible;margin-bottom:14px"></div>
     <button class="btn pri" id="rQX">Tutup</button>
@@ -4449,7 +4452,7 @@ async function syncPhoto(){
 window.syncPhoto = syncPhoto;
 const osa = window.setAv;
 if(osa) window.setAv = function(d){ osa(d); syncPhoto() };
-document.addEventListener('click', e => { const a = e.target.closest('.ch-av'); if(a) openProfile(a.dataset.u, a.dataset.n) });
+document.addEventListener('click', e => { const a = e.target.closest('.ch-av, .rq-av[data-u]'); if(a) openProfile(a.dataset.u, a.dataset.n) });
 async function openProfile(u, nm){
   const own = me && me.user === u; let d = {};
   const ov = document.createElement('div'); ov.className = 'pf-ov';
@@ -4541,8 +4544,8 @@ function frBtns(box, u, name){
     if(!document.body.contains(box)){ window.removeEventListener('fr-upd', paint); return }
     const f = FR.docs.find(x => x.id === pairId(me.user, u)), uid = myUid(); box.innerHTML = '';
     const mk = (t, fn, cls, st) => { const b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.style.cssText = 'flex:1;justify-content:center;' + (st || ''); b.textContent = t; b.onclick = fn; box.appendChild(b) };
-    if(!f) mk('Tambah teman', () => frSend(u, name), 'pri');
-    else if(f.status === 'accepted'){ mk('Kirim pesan', () => { const o = box.closest('.pf-ov'); if(o) o.remove(); openDM(u, name) }, 'pri'); mk('Hapus teman', () => frRemove(f, 'Hapus @' + u + ' dari teman?'), '', 'color:#f87171') }
+    if(!f) mk('Add friend', () => frSend(u, name), 'pri');
+    else if(f.status === 'accepted'){ mk('Message', () => { const o = box.closest('.pf-ov'); if(o) o.remove(); openDM(u, name) }, 'pri'); mk('Hapus teman', () => frRemove(f, 'Hapus @' + u + ' dari teman?'), '', 'color:#f87171') }
     else if(f.fromUid === uid) mk('Permintaan terkirim · Batalkan', () => frRemove(f), '');
     else { mk('Terima', () => frAccept(f), 'pri'); mk('Tolak', () => frRemove(f), '', 'color:#f87171') }
   };
@@ -4820,7 +4823,7 @@ q('#rename').onclick = async () => {
 
 /* ================= DENGAR BERSAMA (room) ================= */
 let room = null, rUn = [], rTimer = null, lobUn = null;
-const reqBy = {}; /* id lagu -> nama peminta (untuk tulisan 'Diminta ...') */
+const reqUs = {}, reqBy = {}; /* id lagu -> nama peminta (untuk tulisan 'Diminta ...') */
 let rReply = null, rHold = false, rHT = null;
 const curDur = () => { const t = cur(); if(!t) return 0; if(isYt()) return (ytOk && yp.getDuration && yp.getDuration()) || t.duration || 0; return (t.src && au.src && isFinite(au.duration)) ? au.duration : (t.duration || 0) };
 const clean = o => JSON.parse(JSON.stringify(o));
@@ -5023,7 +5026,7 @@ function ownerTick(force){
   if(!room || room.role !== 'owner') return;
   recount();
   const t = cur(), tr = t ? clean(mini(t)) : null, p = curPos(), now = Date.now(), l = room.last;
-  if(tr && reqBy[tr.id]) tr.by = reqBy[tr.id];
+  if(tr && reqBy[tr.id]){ tr.by = reqBy[tr.id]; if(reqUs[tr.id]) tr.byU = reqUs[tr.id] }
   if(t && room.accMap) for(const [aid, w] of room.accMap) if(w === t){ room.accMap.delete(aid); deleteDoc(doc(db, 'rooms', room.id, 'requests', aid)).catch(() => {}); break }
   paintNP(t, playing);
   const exp = l ? l.pos + (l.playing ? (now - l.at) / 1000 : 0) : 0;
@@ -5058,6 +5061,7 @@ function paintNP(t, pl){
   q('#rSt').textContent = !t ? '' : room && room.role === 'owner' ? (pl ? 'Sedang disiarkan' : 'Dijeda') : (pl ? 'Tersinkron dengan owner' : 'Owner menjeda');
   const by = t ? (t.by || (room && room.role === 'owner' && reqBy[t.id]) || '') : '';
   q('#rBy').style.display = by ? 'flex' : 'none'; if(by) q('#rByN').textContent = 'Diminta ' + by;
+  if(room){ const k = (t ? t.id : '') + '|' + by; if(room.npK !== k){ room.npK = k; room.curT = t; room.curBy = by; room.curByU = t ? (t.byU || (room.role === 'owner' && reqUs[t.id]) || '') : ''; if(room.lastSnap) paintReq() } }
 }
 
 /* --- chat room --- */
@@ -5084,36 +5088,58 @@ function syncAcc(acc){
   }
   acc.forEach(x => {
     const w0 = m.get(x.id); if(w0 && queue.includes(w0)) return;
-    const w = Object.assign({}, x.r.track); reqBy[w.id] = x.r.name; m.set(x.id, w);
+    const w = Object.assign({}, x.r.track); reqBy[w.id] = x.r.name; reqUs[w.id] = x.r.user; m.set(x.id, w);
     const set = new Set(m.values()); let ins = idx + 1; while(queue[ins] && set.has(queue[ins])) ins++;
     queue.splice(ins, 0, w);
   });
 }
+function reqAv(el, u, name){
+  el.style.background = colorOf(u || name || '?'); el.textContent = (name || u || '?')[0].toUpperCase();
+  if(!u) return;
+  el.dataset.u = u; el.dataset.n = name || u; el.style.cursor = 'pointer';
+  const set = () => { const ph = photos.get(u); if(ph){ el.style.backgroundImage = 'url("' + ph + '")'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.textContent = '' } };
+  if(photos.has(u)){ set(); return }
+  getDoc(doc(db, 'usernames', u)).then(d => { const x = d.exists() ? d.data() : {}; photos.set(u, x.photo || x.photoL || ''); set() }).catch(() => {});
+}
 function paintReq(snap){
+  if(snap) room.lastSnap = snap; else snap = room.lastSnap; if(!snap) return;
   const L = q('#rQList'); L.innerHTML = ''; q('#rQn').textContent = snap.size ? '(' + snap.size + ')' : '';
   const own = room.role === 'owner', ms = x => x && x.toMillis ? x.toMillis() : Date.now();
   const all = snap.docs.map(d => ({ id: d.id, r: d.data({ serverTimestamps: 'estimate' }) }));
   const acc = all.filter(x => x.r.status === 'acc').sort((a, b) => ms(a.r.accAt) - ms(b.r.accAt));
   const pend = all.filter(x => x.r.status !== 'acc');
   if(own) syncAcc(acc);
-  if(!all.length){ L.innerHTML = '<div class="ch-empty">Belum ada request lagu.<br>' + (own ? 'Request dari pendengar muncul di sini' : 'Tekan Minta lagu untuk mengusulkan') + '</div>'; return }
-  const head = (txt, n) => { const h = document.createElement('div'); h.className = 's'; h.style.cssText = 'margin:6px 2px 2px;font-weight:800'; h.textContent = txt + ' (' + n + ')'; L.appendChild(h) };
-  const rowOf = (x, no) => {
-    const r = x.r, t = r.track, isAcc = no > 0, row = document.createElement('div'); row.className = 'rq';
-    row.innerHTML = '<div class="cover"></div><div><b></b><small></small></div>';
-    covSet(row.querySelector('.cover'), t);
-    row.querySelector('b').textContent = (isAcc ? no + '. ' : '') + t.title;
-    row.querySelector('small').textContent = t.artist + ' · oleh ' + r.name + (isAcc ? '' : ' · menunggu Acc');
+  q('#rQCnt').textContent = acc.length + ' lagu';
+  const t0 = room.curT;
+  if(!all.length && !t0){ L.innerHTML = '<div class="ch-empty">Belum ada request lagu.<br>' + (own ? 'Request dari pendengar muncul di sini' : 'Tekan Minta lagu untuk mengusulkan') + '</div>'; return }
+  const head = (txt, n) => { const h = document.createElement('div'); h.className = 's'; h.style.cssText = 'margin:6px 2px 2px;font-weight:800'; h.textContent = txt + (n != null ? ' (' + n + ')' : ''); L.appendChild(h) };
+  const rowOf = (x, isAcc) => {
+    const r = x.r, t = r.track, row = document.createElement('div'); row.className = 'rq' + (isAcc ? ' rqs' : '');
+    row.innerHTML = '<div class="cover"></div><div><b></b><small><i class="rq-av"></i><span></span></small></div>';
+    covSet(row.querySelector('.cover'), t); reqAv(row.querySelector('.rq-av'), r.user, r.name);
+    row.querySelector('b').textContent = t.title;
+    row.querySelector('small span').textContent = 'Diminta ' + r.name + ' · ' + t.artist + (isAcc ? '' : ' · menunggu Acc');
     const ref = doc(db, 'rooms', room.id, 'requests', x.id), add = (txt, cls, fn) => { const b = document.createElement('button'); b.textContent = txt; if(cls) b.className = cls; b.onclick = fn; row.appendChild(b) };
     if(own){
       if(!isAcc) add('Acc', '', () => updateDoc(ref, { status: 'acc', accAt: serverTimestamp() }).then(() => say('Di-Acc, masuk antrian')).catch(() => say('Gagal Acc. Cek aturan Firestore')));
-      add('Putar', isAcc ? '' : 'g', () => { reqBy[t.id] = r.name; if(room.accMap) room.accMap.delete(x.id); queue = [t]; load(0); deleteDoc(ref).catch(() => {}) });
+      add('Putar', isAcc ? '' : 'g', () => { reqBy[t.id] = r.name; reqUs[t.id] = r.user; if(room.accMap) room.accMap.delete(x.id); queue = [t]; load(0); deleteDoc(ref).catch(() => {}) });
       add('✕', 'g', () => deleteDoc(ref).catch(() => {}));
     }else if(r.uid === me.uid) add('Batal', 'g', () => deleteDoc(ref).catch(() => {}));
     L.appendChild(row);
   };
-  if(acc.length){ head('Antrian', acc.length); acc.forEach((x, i) => rowOf(x, i + 1)) }
-  if(pend.length){ head('Menunggu Acc', pend.length); pend.forEach(x => rowOf(x, 0)) }
+  /* 1) belum di-Acc di atas */
+  if(pend.length){ head('Menunggu Acc', pend.length); pend.forEach(x => rowOf(x, false)) }
+  /* 2) lagu sekarang */
+  if(t0){
+    const n = document.createElement('div'); n.className = 'rq rqs rq-now';
+    n.innerHTML = '<div class="cover"></div><div><small style="margin-bottom:2px">Lagu sekarang</small><b></b><small><i class="rq-av"></i><span></span></small></div>';
+    covSet(n.querySelector('.cover'), t0); n.querySelector('b').textContent = t0.title;
+    const av = n.querySelector('.rq-av'), sp = n.querySelector('small:last-child span');
+    if(room.curBy){ reqAv(av, room.curByU, room.curBy); sp.textContent = 'Diminta ' + room.curBy + ' · ' + t0.artist } else { av.remove(); sp.textContent = t0.artist }
+    L.appendChild(n);
+  }
+  /* 3) sudah di-Acc di bawah, lengkap dengan peminta dan foto kecil */
+  acc.forEach(x => rowOf(x, true));
 }
 function openRequest(){
   const ov = document.createElement('div');
