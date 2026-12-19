@@ -73,6 +73,28 @@ svg.f{fill:currentColor;stroke:none}
 .chev{transition:translate .22s var(--ease)}
 .row2 .chev{width:20px;height:20px;vertical-align:middle;color:var(--muted)}
 .row2:active .chev{translate:4px 0}
+.sgl{margin:20px 6px 8px;color:var(--muted);font-size:13px;font-weight:700}
+.pw-f label{display:block;text-align:left;font-size:13px;color:var(--muted);margin:12px 4px 6px}
+.pw-f input:not([type=checkbox]){width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:12px 14px;color:inherit;font:inherit;font-size:15px;outline:0}
+.pw-f input:focus{border-color:var(--amber2)}
+.pw-f .pw-sh{display:flex;align-items:center;gap:8px;margin:14px 4px}
+.pw-f .err{min-height:18px;margin:10px 4px;text-align:left}
+.pw-ban{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-bottom:12px;border-radius:16px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:inherit;font:inherit;cursor:pointer}
+.pw-ban[hidden]{display:none}
+.pw-ban b{display:block;font-size:14px;color:var(--amber2)}.pw-ban small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.lo-ic{width:52px;height:52px;margin:14px auto 4px;border-radius:50%;display:grid;place-items:center;background:rgba(251,191,36,.14);color:var(--amber2)}.lo-ic svg{width:26px;height:26px}
+.lo-h{text-align:left;font-size:13px;font-weight:800;margin:16px 4px 6px}
+.lo-h.bad{color:#f87171}.lo-h.ok{color:#4ade80}
+.lo-l{list-style:none;margin:0;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-align:left}
+.lo-l li{position:relative;padding:5px 0 5px 24px;font-size:14px;line-height:1.35}
+.lo-l li::before{position:absolute;left:0;top:5px;font-weight:800}
+.lo-l.bad li::before{content:'\2715';color:#f87171}
+.lo-l.ok li::before{content:'\2713';color:#4ade80}
+.lo-warn{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);text-align:left}
+.lo-warn b{display:block;color:#f87171;font-size:14px;margin-bottom:4px}.lo-warn span{font-size:13px;color:var(--muted)}
+.lo-tip{text-align:left;color:var(--muted);font-size:13px;margin:12px 4px}
+.lo-tip b{color:inherit;color:var(--amber2)}
+
 #albBack:active .chev{translate:-4px 0}
 .plx .ic{width:18px;height:18px;transition:rotate .28s var(--ease),scale .2s var(--ease)}
 .plx:active .ic{rotate:90deg;scale:.8}
@@ -365,7 +387,9 @@ html.fx-noanim #aLy .n{animation:none}
 .rm-lb{font-size:13px;font-weight:700;color:var(--muted);margin:10px 2px 4px;flex:none}
 .pillb{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;border:1px solid var(--border2);background:var(--card);font-weight:700;font-size:14px;margin-bottom:16px}
 .pillb svg{width:18px;height:18px}
-.pillb+.pillb{margin-left:8px}
+.pillb{margin:0 8px 14px 0}
+.bd{min-width:18px;height:18px;border-radius:9px;background:#f43f5e;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.bd[hidden]{display:none}
 .pf-ov{position:fixed;inset:0;z-index:94;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:ovIn .2s ease-out}
 .pf{width:100%;max-width:560px;height:92%;overflow-y:auto;background:var(--surface);border:1px solid var(--border2);border-radius:30px 30px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 24px);animation:sheetUp .38s var(--ease);text-align:center}
 .pf-gr{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin:0 auto 18px;cursor:pointer}
@@ -380,6 +404,27 @@ html.fx-noanim #aLy .n{animation:none}
 .rg-s{inset:calc(-9px - var(--rw,3px));animation:rSpin 9s linear infinite reverse;background:radial-gradient(circle at 50% 0,#fff 0 1.4px,transparent 2.6px),radial-gradient(circle at 100% 50%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 50% 100%,#fff 0 1.4px,transparent 2.6px),radial-gradient(circle at 0 50%,var(--rh) 0 1.2px,transparent 2.4px);filter:drop-shadow(0 0 3px var(--r2))}
 .rg-s.e8{background-image:radial-gradient(circle at 50% 0,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 100% 50%,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 50% 100%,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 0 50%,#fff 0 1.6px,transparent 2.8px),radial-gradient(circle at 15% 15%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 85% 15%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 85% 85%,var(--rh) 0 1.2px,transparent 2.4px),radial-gradient(circle at 15% 85%,var(--rh) 0 1.2px,transparent 2.4px)}
 @keyframes rSpin{to{transform:rotate(360deg)}}
+/* ===== Teman & Pesan ===== */
+.fr-a.fmr{--rw:1.5px!important;--rg:2px!important}.fr-a.fmr::before{inset:-8px;filter:blur(4px)}.fr-a.fmr .rg-o{display:none}.fr-a.fmr .rg-s{inset:-7px}
+.fr-tabs{display:flex;gap:8px;margin:14px 0 8px}
+.fr-tabs button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border2);background:var(--card);color:var(--muted);font:inherit;font-weight:700;font-size:14px}
+.fr-tabs button.on{background:rgba(251,191,36,.14);color:var(--amber2);border-color:rgba(251,191,36,.4)}
+.fr-r{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--border);text-align:left;cursor:pointer}
+.fr-r>div{flex:1;min-width:0}.fr-r b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fr-r small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-a{width:44px;height:44px;flex:none;border-radius:50%;margin:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b0c0e;background-size:cover;background-position:center}
+.fr-dot{width:10px;height:10px;border-radius:50%;background:#f43f5e;flex:none}
+.fr-q{border-bottom:1px solid var(--border)}.fr-q .fr-r{border:0;padding-bottom:4px}
+.fr-qb{display:flex;gap:8px;padding:0 6px 12px 68px}.fr-qb .btn{flex:1;justify-content:center;padding:9px}
+.dm-ov{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:96;background:var(--bg);display:flex;flex-direction:column}
+.dm-h{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;border-bottom:1px solid var(--border)}
+.dm-h>div{min-width:0}.dm-h b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dm-h small{color:var(--muted);font-size:12.5px}
+.dm-av{margin:4px 6px}
+.dm-l{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.dm-m{max-width:78%;align-self:flex-start;background:var(--card2);border-radius:18px 18px 18px 6px;padding:8px 12px;text-align:left;word-break:break-word}
+.dm-m.me{align-self:flex-end;background:linear-gradient(135deg,#fbbf24,#d97706);color:#0b0c0e;border-radius:18px 18px 6px 18px}
+.dm-m span{font-size:15px;line-height:1.35;white-space:pre-wrap}.dm-m small{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:2px}
+.dm-in{display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--border)}
+.dm-in input{flex:1;min-width:0;background:var(--card);border:1px solid var(--border2);border-radius:99px;padding:12px 16px;color:inherit;font:inherit;font-size:15px;outline:0}
 /* ===== Titik Temu ===== */
 .mt-sub{color:var(--muted);font-size:13px;margin:6px 0 14px}
 .mt-search{display:flex;gap:8px;margin-bottom:14px}
@@ -783,11 +828,12 @@ body.typing #v-chat.on{padding-bottom:calc(var(--kbh,0px) + 10px)}
 </section>
 <section class="view" id="v-me">
   <div class="prof"><div class="av big" id="meAv"></div><div><h1 id="meName" style="margin:0"></h1><div id="meUser" style="color:var(--muted);font-size:14px;margin-bottom:2px"></div><button class="lnk" id="rename">Ubah nama</button><span class="lsep">|</span><button class="lnk" id="avEdit">Ganti foto</button><span class="lsep">|</span><button class="lnk" id="ringEdit">Ganti border</button><input type="file" id="avFile" accept="image/*" hidden></div></div>
-  <button class="pillb" id="goTogether"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"/></svg>Dengar Bersama</button><button class="pillb" id="goMatch"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>Titik Temu</button>
+  <button class="pillb" id="goTogether"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M4.9 4.9a10 10 0 000 14.2M19.1 4.9a10 10 0 010 14.2"/></svg>Dengar Bersama</button><button class="pillb" id="goFriends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 010 6.4M18 14.4c2 .8 3.5 2.6 3.5 5.6"/></svg>Teman<span class="bd" id="frBd" hidden></span></button><button class="pillb" id="goMatch"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>Titik Temu</button>
   <div class="stats" id="stats"></div>
   <h2>Tujuh hari terakhir</h2><div class="week" id="week"></div>
   <h2>Pola dengar</h2><div id="pattern"></div>
   <button class="btn pri" data-go="poster" style="margin-top:18px">Buat poster lagu</button>
+  <div id="acctOld" hidden>
   <button class="btn" id="chOut" hidden style="width:100%;margin-top:18px;color:#f87171">Keluar dari akun chat</button>
   <button class="btn" id="chDel" hidden style="width:100%;margin-top:8px;color:#f87171">Hapus akun chat</button>
   <h2>Cadangan data</h2>
@@ -795,6 +841,7 @@ body.typing #v-chat.on{padding-bottom:calc(var(--kbh,0px) + 10px)}
   <button class="btn" id="bkSave" style="width:100%">Unduh cadangan</button>
   <button class="btn" id="bkLoad" style="width:100%;margin-top:8px">Pulihkan dari file</button>
   <input type="file" id="bkFile" accept=".json,application/json" hidden>
+  </div>
 </section>
 
 <section class="view" id="v-chat">
@@ -802,11 +849,13 @@ body.typing #v-chat.on{padding-bottom:calc(var(--kbh,0px) + 10px)}
   <div class="lg" id="lgBox" hidden>
     <div class="lg-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
     <h1>Masuk ke Chat</h1>
-    <p>Cukup username dan nama tampilan, tanpa password.</p>
+    <p>Username dan nama tampilan. Kata sandi bersifat opsional, supaya akunmu bisa dibuka di perangkat lain.</p>
     <label for="lgUser">Username</label>
     <input id="lgUser" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mis. findz_01">
     <label for="lgName">Nama tampilan</label>
     <input id="lgName" maxlength="20" autocomplete="off" placeholder="mis. Findz">
+    <label for="lgPw">Kata sandi (opsional)</label>
+    <input id="lgPw" type="password" maxlength="64" autocomplete="current-password" placeholder="Min. 6 karakter, untuk akun lama atau baru">
     <div class="err" id="lgErr"></div>
     <button class="btn pri" id="lgGo" style="width:100%">Masuk</button>
     <div class="lg-note">Dengan masuk, kamu setuju dengan <button class="lnk" id="lgRules" style="margin:0">aturan chat</button></div>
@@ -3815,7 +3864,7 @@ function fmRing(el,n,pick){
   const t=RING[i],st=el.style;el.classList.add('fmr');el.classList.toggle('fmr-spin',i>=4);el.classList.toggle('fmr-leg',t[4]===8);
   st.setProperty('--r1',t[1]);st.setProperty('--r2',t[2]);st.setProperty('--rh',rgMix(t[2],'#ffffff',.65));st.setProperty('--rd',rgMix(t[1],'#000000',.55));
   st.setProperty('--rw',(2+Math.floor(i*0.6))+'px');st.setProperty('--rg',(i*2)+'px');st.setProperty('--ra',(0.18+i*0.07).toFixed(2));
-  const sz=el.classList.contains('ch-av')?'sm':(el.id==='avBtn'||el.classList.contains('rp-a'))?'md':'bg',key=t[4]+sz;
+  const sz=(el.classList.contains('ch-av')||el.classList.contains('fr-a'))?'sm':(el.id==='avBtn'||el.classList.contains('rp-a'))?'md':'bg',key=t[4]+sz;
   /* efek tidak dibangun ulang kalau tingkatnya sama, supaya animasi tidak tersentak */
   if(el.dataset.rk===key&&el.querySelector(':scope>.rg-fx'))return;
   el.querySelectorAll('.rg-x').forEach(x=>x.remove());el.dataset.rk=key;
@@ -4005,7 +4054,10 @@ const LIC=[['@imgly/background-removal 1.5.5','AGPL-3.0','Hapus latar foto'],['M
 const hd=t=>'<div class="hd"><button class="ico" data-x aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b style="font-size:18px">'+t+'</b></div>';
 function paint(){
   const o=$('#perf');if(!o)return;
-  if(pg==='menu'){o.firstChild.innerHTML=hd('Pengaturan')+'<div class="box"><button class="row2" data-pg="perf"><span>Performa<small>Efek, kaca buram, kualitas video</small></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="row2" data-pg="lic"><span>Lisensi Terbuka<small>Komponen pihak ketiga yang dipakai</small></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>';return}
+  if(pg==='menu'){o.firstChild.innerHTML=hd('Pengaturan')+'<div class="box"><button class="row2" data-pg="perf"><span>Performa<small>Efek, kaca buram, kualitas video</small></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="row2" data-pg="lic"><span>Lisensi Terbuka<small>Komponen pihak ketiga yang dipakai</small></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>'
+    +'<p class="sgl">Cadangan data</p><div class="box"><button class="row2" data-act="bkSave"><span>Unduh cadangan<small>Simpan nama, foto, lagu disukai, playlist, statistik, dan pengaturan ke file JSON</small></span></button><button class="row2" data-act="bkLoad"><span>Pulihkan dari file<small>Kembalikan data dari file cadangan JSON</small></span></button></div>'
+    +($('#chOut')&&!$('#chOut').hidden?'<p class="sgl">Akun chat</p><div class="box"><button class="row2" data-fn="fmPw"><span>Kata sandi akun<small>'+(window.fmHasPw&&fmHasPw()?'Sudah dibuat, ketuk untuk mengubah':'Belum dibuat, agar akun bisa dibuka di perangkat lain')+'</small></span></button><button class="row2" data-act="chOut" style="color:#f87171"><span>Keluar dari akun chat<small>Kamu bisa masuk lagi dengan username yang sama</small></span></button><button class="row2" data-act="chDel" style="color:#f87171"><span>Hapus akun chat<small>Menghapus akun dan pesan milikmu</small></span></button></div>':'')
+    +'<p class="sgl">Keluar total</p><div class="box"><button class="row2" data-fn="fmOut" style="color:#f87171"><span>Keluar dari akun<small>Hapus semua data akun ini dari perangkat, agar akun berikutnya mulai dari nol</small></span></button></div>';return}
   if(pg==='lic'){o.firstChild.innerHTML=hd('Lisensi Terbuka')+'<div class="box">'+LIC.map(l=>'<div class="row2"><span>'+l[0]+'<small>'+l[2]+' · '+l[1]+'</small></span></div>').join('')+'</div><div class="box"><div class="row2"><span>Layanan data<small>YouTube, Spotify, Deezer, iTunes, Audius, Jamendo, Internet Archive, LRCLIB, lyrics.ovh. Musik, sampul, dan lirik tetap milik pemegang haknya.</small></span></div></div>';return}
   const on=FX.map(x=>!!P.f[x[0]]&&(x[0]!=='blur'||canBlur)).concat(vQ===2),n=on.filter(Boolean).length;
   o.firstChild.innerHTML=hd('Performa')
@@ -4033,6 +4085,8 @@ $('#gear').onclick=()=>{
   o.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if('x' in b.dataset){if(pg==='menu')o.remove();else{pg='menu';paint()}}
     else if(b.dataset.pg){pg=b.dataset.pg;o.scrollTop=0;paint()}
+    else if(b.dataset.act){const t=$('#'+b.dataset.act);if(!t)return;if(b.dataset.act==='chOut'||b.dataset.act==='chDel')o.remove();t.click()}
+    else if(b.dataset.fn){const f=window[b.dataset.fn];if(f)Promise.resolve(f()).then(()=>{if(document.body.contains(o)&&pg==='menu')paint()})}
     else if('test' in b.dataset)test();
     else if(b.dataset.f){P.m='kustom';P.f[b.dataset.f]=P.f[b.dataset.f]?0:1;apply();paint()}
   };
@@ -4117,7 +4171,7 @@ draw();setInterval(draw,3000);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, signInAnonymously, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, signInAnonymously, deleteUser, signOut, EmailAuthProvider, linkWithCredential, signInWithEmailAndPassword, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getDoc, getDocs, where, setDoc, updateDoc, deleteDoc, limit, doc, runTransaction, serverTimestamp, collection, addDoc, query, orderBy, limitToLast, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -4160,36 +4214,165 @@ function show(){
   const b = q('#chBox'); b.hidden = !on; b.style.display = on ? 'flex' : 'none';
   q('#chOut').hidden = !on; q('#chDel').hidden = !on; q('#meUser').textContent = me ? '@' + me.user : '';
   if(on && curV === 'chat' && (!room || room.bg) && !q('#paneR').hidden) startLobby(); q('#lgHead').hidden = on; q('#lgHead').style.display = on ? 'none' : 'flex';
-  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); } else { stop(); window.fmRemote = null }
+  if(on){ photos.clear(); names.clear(); syncPhoto(); q('#chWho').textContent = me.name + ' · @' + me.user; listen(); pwCheck(); frStart(); } else { stop(); frStop(); window.fmRemote = null; paintPwBanner() }
 }
 function stop(){ if(unsub){ unsub(); unsub = null } }
 
+const pwEmail = u => u + '@findz.music';
+const hasPw = () => !!(auth.currentUser && auth.currentUser.providerData.some(p => p.providerId === 'password'));
+function pwMsg(e){
+  const c = (e && e.code) || '';
+  if(c === 'auth/operation-not-allowed') return 'Aktifkan Email/Password di Firebase Authentication (Sign-in method)';
+  if(c === 'auth/weak-password') return 'Kata sandi minimal 6 karakter';
+  if(c === 'auth/email-already-in-use' || c === 'auth/credential-already-in-use') return 'Username ini sudah punya kata sandi di akun lain';
+  if(c === 'auth/wrong-password' || c === 'auth/invalid-credential' || c === 'auth/invalid-login-credentials') return 'Kata sandi salah';
+  if(c === 'auth/too-many-requests') return 'Terlalu banyak percobaan, coba lagi nanti';
+  if(c === 'auth/network-request-failed') return 'Jaringan bermasalah, coba lagi';
+  return 'Gagal memproses kata sandi';
+}
 async function login(){
-  const user = q('#lgUser').value.trim().toLowerCase(), name = q('#lgName').value.trim();
+  const user = q('#lgUser').value.trim().toLowerCase(), name = q('#lgName').value.trim(), pw = q('#lgPw').value;
   const err = q('#lgErr'), btn = q('#lgGo'); err.textContent = '';
   if(!/^[a-z0-9_]{3,16}$/.test(user)) return err.textContent = 'Username 3–16 karakter: huruf kecil, angka, atau _';
-  if(!name) return err.textContent = 'Nama tampilan wajib diisi';
+  if(pw && pw.length < 6) return err.textContent = 'Kata sandi minimal 6 karakter';
+  if(!name && !pw) return err.textContent = 'Nama tampilan wajib diisi';
   btn.disabled = true; btn.textContent = 'Memproses…';
   try{
-    const usr = (await authReady) || await signInAnonymously(auth);
-    const uid = (usr.user || usr).uid, ref = doc(db, 'usernames', user);
-    let finalName = name;
+    let usr = (await authReady) || await signInAnonymously(auth); usr = usr.user || usr;
+    const ref = doc(db, 'usernames', user), snap = await getDoc(ref);
+    if(snap.exists() && snap.data().uid !== usr.uid){
+      /* akun sudah ada di perangkat lain: masuk memakai kata sandi */
+      if(!pw) throw new Error('needpw');
+      try{ const c = await signInWithEmailAndPassword(auth, pwEmail(user), pw); usr = c.user; authReady = Promise.resolve(usr) }
+      catch(e){ if(e.code === 'auth/operation-not-allowed') throw e; throw new Error('badpw') }
+      if(snap.data().uid !== usr.uid) throw new Error('badpw');
+    }
+    const uid = usr.uid; let finalName = name, isNew = false;
     await runTransaction(db, async tx => {
       const d = await tx.get(ref);
       if(d.exists() && d.data().uid !== uid) throw new Error('taken');
-      if(d.exists()){ finalName = d.data().name || name; tx.update(ref, { updatedAt: serverTimestamp() }); }
-      else tx.set(ref, { uid, name, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      if(d.exists()){ finalName = d.data().name || name || user; tx.update(ref, { updatedAt: serverTimestamp() }); }
+      else{ if(!name) throw new Error('noname'); isNew = true; tx.set(ref, { uid, name, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }); }
     });
     me = { user, name: finalName, uid };
     localStorage.setItem(KEY, JSON.stringify(me));
-    syncName(); show(); say('Selamat datang, ' + name);
+    let note = '';
+    if(pw && !hasPw()){
+      try{ await linkWithCredential(auth.currentUser, EmailAuthProvider.credential(pwEmail(user), pw)) }
+      catch(e){ console.warn('[kata-sandi]', e); note = ' (kata sandi belum tersimpan: ' + pwMsg(e) + ')' }
+    }
+    window.__pwSkip = 1; syncName(); show(); say('Selamat datang, ' + finalName + note);
+    q('#lgPw').value = '';
   }catch(e){
-    err.textContent = e.message === 'taken' ? 'Username sudah dipakai, coba yang lain'
+    const m = e.message;
+    err.textContent = m === 'taken' ? 'Username sudah dipakai, coba yang lain'
+      : m === 'needpw' ? 'Username ini sudah dipakai. Kalau itu akunmu, isi kata sandi akun tersebut'
+      : m === 'badpw' ? 'Kata sandi salah, atau akun ini belum punya kata sandi'
+      : m === 'noname' ? 'Nama tampilan wajib diisi untuk akun baru'
+      : e.code === 'auth/operation-not-allowed' ? pwMsg(e)
       : 'Gagal masuk. Pastikan Anonymous Auth & Firestore aktif di Firebase.';
     console.error(e);
   }
   btn.disabled = false; btn.textContent = 'Masuk';
 }
+
+/* ---------- Kata sandi akun & keluar total ---------- */
+function openPw(){
+  return new Promise(res => {
+    if(!me){ say('Masuk ke akun chat dulu'); return res() }
+    const linked = hasPw(), ov = document.createElement('div'); ov.className = 'pf-ov';
+    ov.innerHTML = '<div class="pf"><div class="pf-gr"></div><h2 style="font-size:22px">Kata sandi akun</h2><p class="mt-sub">' + (linked ? 'Ubah kata sandi untuk @' + esc(me.user) + '.' : 'Buat kata sandi supaya @' + esc(me.user) + ' bisa dibuka di perangkat lain, atau setelah keluar total.') + '</p><div class="pw-f">' +
+      (linked ? '<label>Kata sandi saat ini</label><input id="pwCur" type="password" autocomplete="current-password">' : '') +
+      '<label>Kata sandi baru</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter"><label>Ulangi kata sandi baru</label><input id="pwNew2" type="password" autocomplete="new-password">' +
+      '<label class="pw-sh"><input type="checkbox" id="pwShow"> Tampilkan kata sandi</label><div class="err" id="pwErr"></div><button class="btn pri" id="pwGo" style="width:100%">' + (linked ? 'Ubah kata sandi' : 'Buat kata sandi') + '</button></div></div>';
+    const close = () => { ov.remove(); res() };
+    ov.onclick = e => { if(e.target === ov || e.target.closest('.pf-gr')) close() };
+    document.body.appendChild(ov);
+    const $i = id => ov.querySelector(id);
+    $i('#pwShow').onchange = e => ov.querySelectorAll('.pw-f input[type=password],.pw-f input[data-pw]').forEach(x => { x.type = e.target.checked ? 'text' : 'password'; x.dataset.pw = 1 });
+    $i('#pwGo').onclick = async () => {
+      const er = $i('#pwErr'), cur = linked ? $i('#pwCur').value : '', n1 = $i('#pwNew').value, n2 = $i('#pwNew2').value; er.textContent = '';
+      if(n1.length < 6) return er.textContent = 'Kata sandi baru minimal 6 karakter';
+      if(n1 !== n2) return er.textContent = 'Pengulangan kata sandi tidak sama';
+      if(linked && !cur) return er.textContent = 'Isi kata sandi saat ini';
+      const b = $i('#pwGo'); b.disabled = true; b.textContent = 'Memproses…';
+      try{
+        await authReady; const usr = auth.currentUser;
+        if(!usr || usr.uid !== me.uid) throw { code: 'x', message: 'uid' };
+        if(linked){ await reauthenticateWithCredential(usr, EmailAuthProvider.credential(pwEmail(me.user), cur)); await updatePassword(usr, n1) }
+        else await linkWithCredential(usr, EmailAuthProvider.credential(pwEmail(me.user), n1));
+        say(linked ? 'Kata sandi diubah' : 'Kata sandi dibuat'); paintPwBanner(); close();
+      }catch(e){ console.error(e); er.textContent = e.message === 'uid' ? 'Sesi akun tidak cocok, keluar lalu masuk lagi' : pwMsg(e); b.disabled = false; b.textContent = linked ? 'Ubah kata sandi' : 'Buat kata sandi' }
+    };
+  });
+}
+/* ---------- Pengingat kata sandi untuk akun yang belum punya ---------- */
+function paintPwBanner(){
+  let b = document.getElementById('pwBanner');
+  const need = !!me && !hasPw();
+  if(!b){
+    if(!need) return;
+    b = document.createElement('button'); b.id = 'pwBanner'; b.className = 'pw-ban';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--amber2);flex:none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span style="flex:1"><b>Akunmu belum punya kata sandi</b><small>Buat sekarang agar akun aman dan bisa dibuka di perangkat lain</small></span><i style="font-style:normal;color:var(--muted);font-size:22px">›</i>';
+    b.onclick = () => openPw();
+    const rk = document.getElementById('rkCard'), pr = document.querySelector('#v-me .prof');
+    if(rk) rk.before(b); else if(pr) pr.after(b); else return;
+  }
+  b.hidden = !need;
+}
+async function pwCheck(){
+  if(!me) return;
+  try{ await authReady }catch(e){}
+  paintPwBanner();
+  if(window.__pwSkip || window.__pwAsked || hasPw()) return;
+  const t = +localStorage.getItem('fm_pwsnooze') || 0; if(Date.now() < t) return;
+  window.__pwAsked = 1;
+  setTimeout(() => {
+    if(!me || hasPw() || document.querySelector('.pf-ov')) return;
+    const ov = document.createElement('div'); ov.className = 'pf-ov';
+    ov.innerHTML = '<div class="pf" style="height:auto;max-height:92%;border-radius:30px 30px 0 0"><div class="pf-gr"></div><div class="lo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h2 style="font-size:22px;margin:6px 0">Buat kata sandi akunmu</h2><p class="mt-sub" style="margin-bottom:6px">Akun <b>@' + esc(me.user) + '</b> belum punya kata sandi. Tanpa itu, kamu tidak bisa masuk ke akun ini dari perangkat lain, dan akun bisa hilang akses kalau data aplikasi terhapus atau kamu keluar total.</p><button class="btn pri" id="prGo" style="width:100%;margin-top:14px">Buat kata sandi</button><button class="btn" id="prNo" style="width:100%;margin-top:8px">Ingatkan nanti</button></div>';
+    const snooze = () => { try{ localStorage.setItem('fm_pwsnooze', String(Date.now() + 3 * 864e5)) }catch(e){} ov.remove() };
+    ov.onclick = e => { if(e.target === ov || e.target.closest('.pf-gr')) snooze() };
+    document.body.appendChild(ov);
+    ov.querySelector('#prNo').onclick = snooze;
+    ov.querySelector('#prGo').onclick = () => { ov.remove(); openPw() };
+  }, 2500);
+}
+function logoutSheet(){
+  return new Promise(res => {
+    const linked = hasPw(), chat = !!me, ov = document.createElement('div'); ov.className = 'pf-ov';
+    const ul = (c, a) => '<ul class="lo-l ' + c + '">' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+    const lost = ['Lagu disukai dan playlist pribadi', 'Riwayat dengar: streak, rank, jam total, dan pola dengar di perangkat ini', 'Pengaturan dan preferensi lainnya (kecuali pengaturan performa)'];
+    const kept = chat ? ['Username dan nama tampilan', 'Foto profil dan pilihan border', 'Pesan chat, ruang, dan playlist yang kamu bagikan', 'Ringkasan streak dan rank terakhir di profil (diperbarui lagi saat kamu mendengar musik)']
+      : ['Tidak ada. Perangkat ini belum punya akun chat, jadi tidak ada data yang bisa dipulihkan dari cloud'];
+    ov.innerHTML = '<div class="pf"><div class="pf-gr"></div><h2 style="font-size:22px">Keluar dari akun?</h2><p class="mt-sub">Berikut yang terjadi pada data kamu.</p>' +
+      '<div class="lo-h bad">Hilang dari perangkat ini</div>' + ul('bad', lost) +
+      '<div class="lo-h ok">' + (chat ? 'Tidak hilang, kembali saat login lagi' : 'Yang bisa dipulihkan') + '</div>' + ul('ok', kept) +
+      (chat && !linked ? '<div class="lo-warn"><b>@' + esc(me.user) + ' belum punya kata sandi</b><span>Setelah keluar, akun ini tidak bisa dimasuki lagi dan username-nya terkunci. Buat kata sandi dulu supaya bisa login kembali.</span><button class="btn" id="loPw" style="width:100%;margin-top:10px">Buat kata sandi dulu</button><label class="pw-sh"><input type="checkbox" id="loOk"> Saya mengerti, tetap keluar</label></div>' : '') +
+      (chat && linked ? '<p class="lo-tip">Untuk masuk lagi: buka Chat, isi username <b>@' + esc(me.user) + '</b> dan kata sandimu.</p>' : '') +
+      '<p class="lo-tip">Yang hilang bisa dikembalikan lewat <b>Pengaturan › Pulihkan dari file</b>, kalau kamu sudah mengunduh cadangan.</p>' +
+      '<button class="btn" id="loBk" style="width:100%">Unduh cadangan dulu</button>' +
+      '<div class="mt-act"><button class="btn" id="loNo">Batal</button><button class="btn" id="loGo" style="color:#f87171"' + (chat && !linked ? ' disabled' : '') + '>Keluar</button></div></div>';
+    const done = v => { ov.remove(); res(v) };
+    ov.onclick = e => { if(e.target === ov || e.target.closest('.pf-gr')) done(false) };
+    document.body.appendChild(ov);
+    const $i = x => ov.querySelector(x);
+    $i('#loNo').onclick = () => done(false); $i('#loGo').onclick = () => done(true);
+    $i('#loBk').onclick = () => { const b = q('#bkSave'); if(b) b.click() };
+    if($i('#loOk')) $i('#loOk').onchange = e => { $i('#loGo').disabled = !e.target.checked };
+    if($i('#loPw')) $i('#loPw').onclick = () => { done(false); openPw() };
+  });
+}
+async function fullLogout(){
+  if(!(await logoutSheet())) return;
+  try{ if(room) await exitRoom(true) }catch(e){}
+  stop(); frStop();
+  try{ await signOut(auth) }catch(e){}
+  try{ const keep = ['fm_perf', 'fm_vq']; Object.keys(localStorage).forEach(k => { if(!keep.includes(k)) localStorage.removeItem(k) }); sessionStorage.clear() }catch(e){}
+  try{ if(indexedDB.databases) (await indexedDB.databases()).forEach(d => { if(d.name && /firestore/i.test(d.name)) indexedDB.deleteDatabase(d.name) }) }catch(e){}
+  location.reload();
+}
+window.fmPw = openPw; window.fmOut = fullLogout; window.fmHasPw = hasPw;
 
 /* ---------- foto profil pengguna lain ---------- */
 const names = new Map();   // username -> display name terbaru
@@ -4251,9 +4434,16 @@ async function syncPhoto(){
     await authReady;
     const ref = doc(db, 'usernames', me.user);
     /* jika dokumen punya field manual:true (diatur lewat Firebase Console), statistik tidak ditimpa dari data lokal */
-    let manual = false; try{ const cur0 = await getDoc(ref); manual = cur0.exists() && cur0.data().manual === true; window.fmRemote = manual ? cur0.data() : null; try{ renderMe(); tickRitme() }catch(e){} }catch(e){}
-    await setDoc(ref, manual ? { photo, photoL, name: me.name, ringTier: myPick() } : { photo, photoL, name: me.name, ringTier: myPick(), ...myStats() }, { merge: true });
-    photos.set(me.user, photo); names.set(me.user, me.name); paintAll();
+    let manual = false, cd = null; try{ const cur0 = await getDoc(ref); cd = cur0.exists() ? cur0.data() : null; manual = !!cd && cd.manual === true; window.fmRemote = manual ? cd : null; try{ renderMe(); tickRitme() }catch(e){} }catch(e){}
+    /* masuk ke akun lama di perangkat bersih: pulihkan foto & pilihan border dari cloud, jangan menimpa dengan data kosong */
+    let photo2 = photo, photoL2 = photoL, restored = false;
+    if(!a && cd && (cd.photoL || cd.photo)){ photoL2 = cd.photoL || cd.photo; photo2 = cd.photo || cd.photoL; try{ localStorage.setItem('fm_avatar', JSON.stringify(photoL2)) }catch(e){} restored = true }
+    if(store.get('fm_ring', null) == null && cd && cd.ringTier != null) store.set('fm_ring', cd.ringTier);
+    const emptyLocal = !Object.keys(stats.plays || {}).length && !!cd && cd.plays > 0;
+    const base = { photo: photo2, photoL: photoL2, name: me.name, ringTier: myPick() };
+    await setDoc(ref, (manual || emptyLocal) ? base : { ...base, ...myStats() }, { merge: true });
+    if(restored){ try{ renderHome(); renderMe() }catch(e){} }
+    photos.set(me.user, photo2); names.set(me.user, me.name); paintAll();
   }catch(e){ console.warn('[foto]', e) }
 }
 window.syncPhoto = syncPhoto;
@@ -4284,9 +4474,145 @@ async function openProfile(u, nm){
     const sync = () => { bb.textContent = blkGet().includes(u) ? 'Buka blokir @' + u : 'Blokir @' + u }; sync();
     bb.onclick = () => { const on = blkToggle(u); say(on ? '@' + u + ' diblokir' : 'Blokir @' + u + ' dibuka'); sync() };
     const mb = document.createElement('button'); mb.className = 'btn'; mb.style.cssText = 'width:100%;margin-top:14px;justify-content:center;color:var(--amber2)'; mb.textContent = 'Cek Titik Temu dengan @' + u; mb.onclick = () => { ov.remove(); openMatch(u) };
-    ov.querySelector('.pf').appendChild(mb); ov.querySelector('.pf').appendChild(bb);
+    const fb = document.createElement('div'); fb.style.cssText = 'display:flex;gap:8px;margin-top:10px'; frBtns(fb, u, name);
+    ov.querySelector('.pf').appendChild(mb); ov.querySelector('.pf').appendChild(fb); ov.querySelector('.pf').appendChild(bb);
   }
 }
+/* ===== Teman & Pesan ===== */
+const FR = { docs: [], un: null };
+const pairId = (a, b) => a < b ? a + '~' + b : b + '~' + a;
+const myUid = () => (auth.currentUser && auth.currentUser.uid) || (me && me.uid);
+const frOther = f => f.from === me.user ? f.to : f.from;
+const frOName = f => (f.from === me.user ? f.toName : f.fromName) || frOther(f);
+function frUnread(f){
+  const uid = myUid(); if(f.status !== 'accepted' || !f.lastBy || f.lastBy === uid || !f.lastAt || !f.lastAt.toMillis) return false;
+  const sn = f.seen && f.seen[uid]; return !sn || !sn.toMillis || f.lastAt.toMillis() > sn.toMillis();
+}
+function frBadge(){
+  const b = document.getElementById('frBd'); if(!b) return;
+  let n = 0; try{ const bl = blkGet(), uid = myUid(); FR.docs.forEach(f => { if(bl.includes(frOther(f))) return; if(f.status === 'pending' && f.toUid === uid) n++; else if(frUnread(f)) n++ }) }catch(e){}
+  b.textContent = n > 9 ? '9+' : n; b.hidden = !n;
+}
+function frStart(){
+  frStop(); if(!me) return;
+  authReady.then(() => {
+    const uid = myUid(); if(!uid || !me) return;
+    FR.un = onSnapshot(query(collection(db, 'friends'), where('uids', 'array-contains', uid)), sn => {
+      FR.docs = sn.docs.map(d => ({ id: d.id, ...d.data() })); frBadge(); window.dispatchEvent(new Event('fr-upd'));
+    }, e => console.warn('[teman]', e));
+  });
+}
+function frStop(){ if(FR.un){ FR.un(); FR.un = null } FR.docs = []; frBadge() }
+async function frAv(el, u, name){
+  el.style.background = colorOf(u); el.textContent = (name || u)[0].toUpperCase();
+  try{
+    if(!photos.has(u)){
+      const d = await getDoc(doc(db, 'usernames', u));
+      if(d.exists()){ const x = d.data(); photos.set(u, x.photo || x.photoL || ''); if(x.streak != null) streaks.set(u, x.streak); rpicks.set(u, x.ringTier) } else photos.set(u, '');
+    }
+    const ph = photos.get(u); if(ph){ el.style.backgroundImage = 'url("' + ph + '")'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center'; el.textContent = '' }
+    if(streaks.has(u)) fmRing(el, streaks.get(u), rpicks.get(u));
+  }catch(e){}
+}
+async function frSend(u, name){
+  if(!me){ say('Masuk ke akun chat dulu'); return }
+  if(u === me.user){ say('Itu akun kamu sendiri'); return }
+  try{
+    const ex = FR.docs.find(x => x.id === pairId(me.user, u));
+    if(ex){ if(ex.status === 'pending' && ex.toUid === myUid()) return frAccept(ex); say(ex.status === 'accepted' ? 'Kalian sudah berteman' : 'Permintaan sudah terkirim'); return }
+    const sn = await getDoc(doc(db, 'usernames', u)); if(!sn.exists()){ say('@' + u + ' tidak ditemukan'); return }
+    const t = sn.data(), uid = myUid();
+    await setDoc(doc(db, 'friends', pairId(me.user, u)), { from: me.user, to: u, fromUid: uid, toUid: t.uid, fromName: me.name, toName: t.name || u, uids: [uid, t.uid], status: 'pending', createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+    say('Permintaan pertemanan dikirim ke @' + u);
+  }catch(e){ console.error(e); say('Gagal mengirim permintaan') }
+}
+async function frAccept(f){
+  try{ await updateDoc(doc(db, 'friends', f.id), { status: 'accepted', updatedAt: serverTimestamp() }); say('Sekarang berteman dengan @' + frOther(f)) }catch(e){ console.error(e); say('Gagal menerima permintaan') }
+}
+async function frRemove(f, ask2){
+  if(ask2 && !confirm(ask2)) return;
+  try{ await deleteDoc(doc(db, 'friends', f.id)) }catch(e){ console.error(e); say('Gagal memproses') }
+}
+/* tombol pertemanan di popup profil */
+function frBtns(box, u, name){
+  const paint = () => {
+    if(!document.body.contains(box)){ window.removeEventListener('fr-upd', paint); return }
+    const f = FR.docs.find(x => x.id === pairId(me.user, u)), uid = myUid(); box.innerHTML = '';
+    const mk = (t, fn, cls, st) => { const b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.style.cssText = 'flex:1;justify-content:center;' + (st || ''); b.textContent = t; b.onclick = fn; box.appendChild(b) };
+    if(!f) mk('Tambah teman', () => frSend(u, name), 'pri');
+    else if(f.status === 'accepted'){ mk('Kirim pesan', () => { const o = box.closest('.pf-ov'); if(o) o.remove(); openDM(u, name) }, 'pri'); mk('Hapus teman', () => frRemove(f, 'Hapus @' + u + ' dari teman?'), '', 'color:#f87171') }
+    else if(f.fromUid === uid) mk('Permintaan terkirim · Batalkan', () => frRemove(f), '');
+    else { mk('Terima', () => frAccept(f), 'pri'); mk('Tolak', () => frRemove(f), '', 'color:#f87171') }
+  };
+  window.addEventListener('fr-upd', paint); paint();
+}
+function openFriends(){
+  if(!me){ say('Masuk ke akun chat dulu'); return }
+  const ov = document.createElement('div'); ov.className = 'pf-ov';
+  ov.innerHTML = '<div class="pf"><div class="pf-gr"></div><h2 style="font-size:22px">Teman</h2><div class="mt-search" style="margin-top:12px"><input id="frIn" placeholder="Tambah teman: @username" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn" id="frAdd">Tambah</button></div><div class="fr-tabs"><button data-t="l" class="on">Teman</button><button data-t="r">Permintaan <span class="bd" id="frRb" hidden></span></button></div><div id="frBody"></div></div>';
+  let tab = 'l'; const body = ov.querySelector('#frBody');
+  const rowHtml = (f, ex) => { const u = frOther(f); return '<div class="fr-r" data-u="' + esc(u) + '" data-n="' + esc(frOName(f)) + '" data-id="' + esc(f.id) + '"><span class="fr-a"></span><div><b>' + esc(frOName(f)) + '</b><small>' + ex + '</small></div>' + (f.status === 'accepted' ? (frUnread(f) ? '<i class="fr-dot"></i>' : '') : '') + '</div>' };
+  const render = () => {
+    const bl = blkGet(), uid = myUid(), all = FR.docs.filter(f => !bl.includes(frOther(f)));
+    const inc = all.filter(f => f.status === 'pending' && f.toUid === uid), out = all.filter(f => f.status === 'pending' && f.fromUid === uid), fr = all.filter(f => f.status === 'accepted');
+    const rb = ov.querySelector('#frRb'); rb.textContent = inc.length; rb.hidden = !inc.length;
+    ov.querySelectorAll('.fr-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    if(tab === 'l'){
+      fr.sort((a, b) => ((b.lastAt && b.lastAt.toMillis ? b.lastAt.toMillis() : 0) - (a.lastAt && a.lastAt.toMillis ? a.lastAt.toMillis() : 0)) || frOName(a).localeCompare(frOName(b)));
+      body.innerHTML = fr.length ? fr.map(f => rowHtml(f, f.lastText ? esc((f.lastBy === uid ? 'Kamu: ' : '') + f.lastText) : '@' + esc(frOther(f)))).join('') : '<div class="ch-empty" style="margin:30px 0">Belum ada teman. Tambahkan lewat username di atas, atau dari profil seseorang di chat.</div>';
+    }else{
+      body.innerHTML = (inc.length ? '<div class="pf-h"><b>Masuk</b><small>' + inc.length + '</small></div>' + inc.map(f => '<div class="fr-q">' + rowHtml(f, '@' + esc(frOther(f)) + ' ingin berteman') + '<div class="fr-qb"><button class="btn pri" data-a="ok" data-id="' + esc(f.id) + '">Terima</button><button class="btn" data-a="no" data-id="' + esc(f.id) + '" style="color:#f87171">Tolak</button></div></div>').join('') : '') +
+        (out.length ? '<div class="pf-h"><b>Terkirim</b><small>' + out.length + '</small></div>' + out.map(f => '<div class="fr-q">' + rowHtml(f, 'Menunggu @' + esc(frOther(f))) + '<div class="fr-qb"><button class="btn" data-a="no" data-id="' + esc(f.id) + '">Batalkan</button></div></div>').join('') : '') +
+        (!inc.length && !out.length ? '<div class="ch-empty" style="margin:30px 0">Tidak ada permintaan</div>' : '');
+    }
+    body.querySelectorAll('.fr-r').forEach(r => frAv(r.querySelector('.fr-a'), r.dataset.u, r.dataset.n));
+  };
+  const h = () => { if(!document.body.contains(ov)){ window.removeEventListener('fr-upd', h); return } render() };
+  window.addEventListener('fr-upd', h);
+  ov.onclick = e => {
+    if(e.target === ov || e.target.closest('.pf-gr')){ ov.remove(); return }
+    const t = e.target.closest('.fr-tabs button'); if(t){ tab = t.dataset.t; render(); return }
+    const a = e.target.closest('[data-a]'); if(a){ const f = FR.docs.find(x => x.id === a.dataset.id); if(f){ if(a.dataset.a === 'ok') frAccept(f); else frRemove(f) } return }
+    const r = e.target.closest('.fr-r'); if(r){ const f = FR.docs.find(x => x.id === r.dataset.id); if(f && f.status === 'accepted'){ ov.remove(); openDM(r.dataset.u, r.dataset.n) } else openProfile(r.dataset.u, r.dataset.n) }
+  };
+  const go = () => { const i = ov.querySelector('#frIn'), u = i.value.trim().replace(/^@/, '').toLowerCase(); if(!/^[a-z0-9_]{3,16}$/.test(u)){ say('Username tidak valid'); return } frSend(u).then(() => { i.value = '' }) };
+  ov.querySelector('#frAdd').onclick = go; ov.querySelector('#frIn').onkeydown = e => { if(e.key === 'Enter') go() };
+  document.body.appendChild(ov); render();
+}
+function openDM(u, name){
+  if(!me) return;
+  const pid = pairId(me.user, u), uid = myUid(), fref = doc(db, 'friends', pid);
+  const ov = document.createElement('div'); ov.className = 'dm-ov';
+  ov.innerHTML = '<div class="dm-h"><button class="ch-ib" id="dmBk" aria-label="Kembali" style="color:var(--text);background:var(--card2)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="fr-a dm-av"></span><div><b>' + esc(name || u) + '</b><small>@' + esc(u) + '</small></div></div><div class="dm-l" id="dmL"></div><div class="dm-in"><input id="dmT" maxlength="500" placeholder="Tulis pesan…" autocomplete="off" enterkeyhint="send"><button class="btn pri" id="dmS">Kirim</button></div>';
+  document.body.appendChild(ov);
+  const vv = window.visualViewport, fit = () => { if(vv){ ov.style.height = vv.height + 'px'; ov.style.top = vv.offsetTop + 'px' } };
+  if(vv){ vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit() }
+  frAv(ov.querySelector('.dm-av'), u, name);
+  const list = ov.querySelector('#dmL'), inp = ov.querySelector('#dmT'); let un = null, seenBusy = false, lastN = 0;
+  const markSeen = () => { if(seenBusy) return; seenBusy = true; updateDoc(fref, { ['seen.' + uid]: serverTimestamp() }).catch(() => {}).finally(() => setTimeout(() => { seenBusy = false }, 1500)) };
+  const close = () => { if(un) un(); window.removeEventListener('fr-upd', chk); if(vv){ vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit) } ov.remove() };
+  const chk = () => { if(!document.body.contains(ov)){ window.removeEventListener('fr-upd', chk); return } const f = FR.docs.find(x => x.id === pid); if(FR.docs.length && (!f || f.status !== 'accepted')){ say('@' + u + ' tidak lagi berteman denganmu'); close() } };
+  window.addEventListener('fr-upd', chk);
+  ov.querySelector('#dmBk').onclick = close;
+  un = onSnapshot(query(collection(db, 'dms', pid, 'msgs'), orderBy('createdAt'), limitToLast(150)), sn => {
+    const msgs = sn.docs.map(d => ({ id: d.id, ...d.data() })), stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80 || !lastN;
+    list.innerHTML = msgs.length ? msgs.map(m => { const t = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : ''; return '<div class="dm-m' + (m.uid === uid ? ' me' : '') + '" data-id="' + esc(m.id) + '"><span>' + esc(m.text) + '</span><small>' + t + '</small></div>' }).join('') : '<div class="ch-empty" style="margin:40px 0">Belum ada pesan. Sapa @' + esc(u) + ' duluan!</div>';
+    if(stick || msgs.length > lastN) list.scrollTop = list.scrollHeight; lastN = msgs.length;
+    if(msgs.length && msgs[msgs.length - 1].uid !== uid) markSeen();
+  }, e => console.warn('[dm]', e));
+  list.onclick = e => { const m = e.target.closest('.dm-m.me'); if(m && confirm('Hapus pesan ini?')) deleteDoc(doc(db, 'dms', pid, 'msgs', m.dataset.id)).catch(() => say('Gagal menghapus')) };
+  const send = async () => {
+    const text = inp.value.trim(); if(!text) return; inp.value = '';
+    try{
+      await addDoc(collection(db, 'dms', pid, 'msgs'), { uid, username: me.user, text: text.slice(0, 500), createdAt: serverTimestamp() });
+      await updateDoc(fref, { lastText: text.slice(0, 60), lastAt: serverTimestamp(), lastBy: uid, ['seen.' + uid]: serverTimestamp() });
+    }catch(e){ console.error(e); say('Pesan gagal terkirim'); inp.value = text }
+  };
+  ov.querySelector('#dmS').onclick = send; inp.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); send() } };
+  markSeen(); setTimeout(() => inp.focus(), 250);
+}
+q('#goFriends').onclick = () => openFriends();
+
 /* ===== Titik Temu: pencocokan selera musik ===== */
 function nrm(x){ return String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') }
 function tkey(t){ return nrm(t && t.title) + '|' + nrm(t && t.artist) }
@@ -4434,7 +4760,7 @@ q('#chRules').onclick = q('#lgRules').onclick = () => ro.classList.add('on');
 q('#chRoX').onclick = () => ro.classList.remove('on');
 ro.onclick = e => { if(e.target === ro) ro.classList.remove('on') };
 q('#lgGo').onclick = login;
-q('#lgName').onkeydown = q('#lgUser').onkeydown = e => { if(e.key === 'Enter') login() };
+q('#lgPw').onkeydown = q('#lgName').onkeydown = q('#lgUser').onkeydown = e => { if(e.key === 'Enter') login() };
 q('#chSend').onclick = send;
 q('#chIn').onkeydown = e => { if(e.key === 'Enter') send() };
 q('#chOut').onclick = () => { if(confirm('Keluar dari akun chat?')){ localStorage.removeItem(KEY); me = null; q('#chList').dataset.init = ''; show(); say('Berhasil keluar'); } };
@@ -4456,6 +4782,7 @@ q('#chDel').onclick = () => {
         catch(e){ console.warn('[hapus-akun]', col, e) }
       };
       await wipe('global_chat', 'uid'); await wipe('rooms', 'ownerUid'); await wipe('shared_playlists', 'ownerUid');
+      try{ const fs = await getDocs(query(collection(db, 'friends'), where('uids', 'array-contains', uid))); await Promise.all(fs.docs.map(d => deleteDoc(d.ref).catch(() => {}))) }catch(e){ console.warn('[hapus-teman]', e) }
       try{ if(auth.currentUser) await deleteUser(auth.currentUser) }catch(e){ console.warn('[hapus-auth]', e) }
       authReady = signInAnonymously(auth).catch(() => null);
       localStorage.removeItem(KEY); me = null; q('#chList').dataset.init = ''; show(); say('Akun berhasil dihapus');
