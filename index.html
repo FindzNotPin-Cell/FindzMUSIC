@@ -4475,7 +4475,7 @@ async function openProfile(u, nm){
     bb.onclick = () => { const on = blkToggle(u); say(on ? '@' + u + ' diblokir' : 'Blokir @' + u + ' dibuka'); sync() };
     const mb = document.createElement('button'); mb.className = 'btn'; mb.style.cssText = 'width:100%;margin-top:14px;justify-content:center;color:var(--amber2)'; mb.textContent = 'Cek Titik Temu dengan @' + u; mb.onclick = () => { ov.remove(); openMatch(u) };
     const fb = document.createElement('div'); fb.style.cssText = 'display:flex;gap:8px;margin-top:10px'; frBtns(fb, u, name);
-    ov.querySelector('.pf').appendChild(mb); ov.querySelector('.pf').appendChild(fb); ov.querySelector('.pf').appendChild(bb);
+    const pj = ov.querySelector('.pf-j'); pj.insertAdjacentElement('afterend', fb); ov.querySelector('.pf').appendChild(mb); ov.querySelector('.pf').appendChild(bb);
   }
 }
 /* ===== Teman & Pesan ===== */
@@ -4522,9 +4522,11 @@ async function frSend(u, name){
     if(ex){ if(ex.status === 'pending' && ex.toUid === myUid()) return frAccept(ex); say(ex.status === 'accepted' ? 'Kalian sudah berteman' : 'Permintaan sudah terkirim'); return }
     const sn = await getDoc(doc(db, 'usernames', u)); if(!sn.exists()){ say('@' + u + ' tidak ditemukan'); return }
     const t = sn.data(), uid = myUid();
+    if(!t.uid){ say('Akun @' + u + ' belum siap menerima teman'); return }
+    if(!uid){ say('Sesi belum siap, coba lagi sebentar'); return }
     await setDoc(doc(db, 'friends', pairId(me.user, u)), { from: me.user, to: u, fromUid: uid, toUid: t.uid, fromName: me.name, toName: t.name || u, uids: [uid, t.uid], status: 'pending', createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
     say('Permintaan pertemanan dikirim ke @' + u);
-  }catch(e){ console.error(e); say('Gagal mengirim permintaan') }
+  }catch(e){ console.error(e); say(e && e.code === 'permission-denied' ? 'Ditolak aturan Firestore, perbarui rules' : 'Gagal mengirim permintaan') }
 }
 async function frAccept(f){
   try{ await updateDoc(doc(db, 'friends', f.id), { status: 'accepted', updatedAt: serverTimestamp() }); say('Sekarang berteman dengan @' + frOther(f)) }catch(e){ console.error(e); say('Gagal menerima permintaan') }
