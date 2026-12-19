@@ -1888,11 +1888,12 @@ function renderLists(){$$('.row[data-play]').forEach(r=>{const t=(lists[r.datase
 function play(){
   const t=cur();if(!t)return;if(pvOn)pvStop();playing=true;
   if(isYt()){const p=$('#player');if(!p.classList.contains('float'))p.classList.add('open');ytStart();paintState();return}
+  ytKeepOff();
   if(t.src){au.play().catch(()=>toast('Audio tidak bisa diputar. Periksa URL src.'))}
   else{clearInterval(timer);timer=setInterval(()=>{pos+=.25;tick()},250)}
   paintState();
 }
-function pause(){playing=false;au.pause();if(yp&&ytOk)yp.pauseVideo();clearInterval(timer);paintState()}
+function pause(){playing=false;ytUserPause=true;ytKeepOff();au.pause();if(yp&&ytOk)yp.pauseVideo();clearInterval(timer);paintState()}
 function paintState(){
   $('#mPlay').innerHTML=$('#pPlay').innerHTML=$('#aPlay').innerHTML=playing?IC.pause:IC.play;
   $('#player').classList.toggle('paused',!playing);
@@ -2072,8 +2073,13 @@ if(PIP_OK){
 /* ---------- YouTube: pemutar resmi (IFrame API). Video harus selalu terlihat, jadi dijeda saat pemutar ditutup ---------- */
 let yp=null,ytOk=false,ytApi=false,ytLoaded='',ytTimer=null,ytRes=[],ytQ='';
 function isYt(){const t=cur();return !!t&&t.prov==='yt'}
+/* latar belakang: audio senyap berulang menjaga sesi media (notifikasi & layar kunci) tetap hidup selama YouTube diputar */
+let ytKA=null,ytUserPause=false,ytRetry=0;
+function ytKeepOn(){try{if(!ytKA){const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,x)=>{for(let i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);ytKA=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));ytKA.loop=true}ytKA.play().catch(()=>{})}catch(e){}}
+function ytKeepOff(){try{if(ytKA)ytKA.pause()}catch(e){}}
 const ytId=()=>String(cur().id).slice(3);
 function ytStart(){
+  ytUserPause=false;ytKeepOn();
   clearInterval(ytTimer);ytTimer=setInterval(()=>{if(isYt())tick();else clearInterval(ytTimer)},250);
   if(ytOk){if(ytLoaded===ytId())yp.playVideo();else{ytLoaded=ytId();yp.loadVideoById(ytLoaded)}return}
   if(ytApi)return;ytApi=true;
@@ -2083,6 +2089,8 @@ function ytStart(){
       onStateChange:e=>{
         if(pvYt){if(e.data===1)pvAnchor();else if(e.data===0)pvStop();return}
         if(!isYt())return;
+        if(e.data===1)ytRetry=0;
+        if(e.data===2&&playing&&!ytUserPause&&document.hidden&&ytRetry<6){ytRetry++;setTimeout(()=>{try{if(playing&&!ytUserPause)yp.playVideo()}catch(x){}},350);return} /* dijeda sistem saat di latar belakang: paksa lanjut */
         if(e.data===1){playing=true;paintState()}else if(e.data===2){playing=false;paintState()}else if(e.data===0)end();
       },
       onError:()=>{if(pvYt){pvStop();toast('Video ini tidak bisa diputar di aplikasi');return}if(isYt()){pause();toast('Video ini tidak bisa diputar di aplikasi')}}
@@ -2093,7 +2101,7 @@ function ytStart(){
   document.head.appendChild(sc);
 }
 $('#ytmode').onclick=e=>{const b=e.target.closest('[data-y]');if(!b)return;$$('#ytmode button').forEach(x=>x.classList.toggle('on',x===b));$('#player').classList.toggle('vmode',b.dataset.y==='video')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&isYt()&&playing)pause()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isYt()&&playing&&yp&&ytOk){try{if(yp.getPlayerState()!==1)yp.playVideo()}catch(e){}}});
 const YT_DEFAULT='AIzaSyA5GZjZdIRboUDL8dKPv8U-2_Y8_Y1Rj9I'; /* API key bawaan, wajib dibatasi ke domain di Google Cloud */
 const ytKey=()=>YT_DEFAULT;
 /* durasi video YouTube: pencarian tidak memberi durasi, padahal slider "Mulai lagu dari detik" butuh durasi. Satu permintaan videos.list cuma 1 unit kuota */
